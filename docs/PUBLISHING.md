@@ -1,14 +1,13 @@
 # Publishing checklist (App Store)
 
-Everything needed to release JSTF Season Tracker (iPhone + independent Apple Watch app) on the App
+Everything needed to release Ski Jackson Trails (iPhone + independent Apple Watch app) on the App
 Store. Tick items as they are done. Drafts of the two required web pages are in this folder.
 
 ## 1. Decide first
 
-- [ ] **Permission from JSTF.** The app uses the JSTF name and its trail names/numbering, and the
-      title "JSTF Trails" suggests an official app. Ask JSTF in writing (a short email is enough)
-      whether they are happy with the name and the data, or rename the app (for example "Ski Trail
-      Tracker for Jackson") and keep "not affiliated with JSTF" in the description. Apple can ask
+- [ ] **JSTF's OK (recommended).** The app name is now "Ski Jackson Trails" (no "JSTF" in the name,
+      so it does not look official), but it still uses the JSTF trail names and numbering. A short
+      email to JSTF saying what the app does and that it is independent is enough. Apple can ask
       about this during review.
 - [ ] **Pick the App Store name** (30 characters, must be unique on the App Store), subtitle, and
       category (suggested: Health & Fitness, or Sports).
@@ -78,7 +77,7 @@ Create the app at <https://appstoreconnect.apple.com> → Apps → +. Bundle ID 
 
 Paste something like this into "App Review Information → Notes":
 
-> JSTF Season Tracker records cross-country ski sessions on the Jackson Ski Touring Foundation trail
+> Ski Jackson Trails records cross-country ski sessions on the Jackson Ski Touring Foundation trail
 > network (Jackson, NH) and tracks which trails the user has skied each season. It uses location
 > (including in the background while a session is being recorded, because skiers put the phone in a
 > pocket) and a Health workout on Apple Watch. All data stays on the device. The map works offline

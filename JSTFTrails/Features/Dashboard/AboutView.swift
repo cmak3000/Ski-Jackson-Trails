@@ -26,7 +26,7 @@ struct AboutView: View {
         NavigationStack {
             List {
                 Section {
-                    LabeledContent("JSTF Season Tracker", value: version)
+                    LabeledContent("Ski Jackson Trails", value: version)
                     Text("An independent app. It is not made, endorsed or supported by the Jackson Ski Touring Foundation. For official trail conditions and maps, see the JSTF.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)

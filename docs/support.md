@@ -1,6 +1,6 @@
-# JSTF Season Tracker — Support
+# Ski Jackson Trails — Support
 
-JSTF Season Tracker is an independent app for recording cross-country ski sessions on the Jackson Ski
+Ski Jackson Trails is an independent app for recording cross-country ski sessions on the Jackson Ski
 Touring Foundation trail network and tracking which trails you have skied each season. It is **not
 affiliated with the JSTF**; for official trail conditions, maps and information, see the JSTF.
 
@@ -20,7 +20,7 @@ on the Season tab.
 the map). The standard map needs a connection.
 
 **Recording stopped when I put the phone away.** Allow location access "Always" or "While Using" in
-Settings → JSTF Trails → Location, and keep Precise Location on.
+Settings → Ski Jackson Trails → Location, and keep Precise Location on.
 
 **Can I use the Apple Watch without my iPhone?** Yes. The Watch records the session, credits trails,
 and keeps its own season checklist. Sessions are sent to your iPhone when it is nearby.

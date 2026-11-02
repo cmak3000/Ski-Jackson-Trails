@@ -1,8 +1,8 @@
-# Privacy Policy — JSTF Season Tracker
+# Privacy Policy — Ski Jackson Trails
 
 _Last updated: [DATE]_
 
-JSTF Season Tracker ("the app") is an independent app, not affiliated with the Jackson Ski Touring
+Ski Jackson Trails ("the app") is an independent app, not affiliated with the Jackson Ski Touring
 Foundation. This policy explains what the app does with your information.
 
 ## The short version

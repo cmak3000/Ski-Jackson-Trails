@@ -1,4 +1,4 @@
-# JSTF Season Tracker
+# Ski Jackson Trails
 
 An iPhone and Apple Watch app for recording cross-country ski sessions on the Jackson Ski Touring
 Foundation (JSTF) trail network in Jackson, New Hampshire, and tracking which trails you have

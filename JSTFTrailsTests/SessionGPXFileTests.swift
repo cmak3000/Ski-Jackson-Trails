@@ -68,6 +68,6 @@ struct SessionGPXFileTests {
     @Test("the filename is dated and ends in .gpx")
     func filename() {
         let gpx = SessionGPXFile(date: start, points: track(count: 2, startingAt: start))
-        #expect(gpx.filename.wholeMatch(of: /JSTF-\d{4}-\d{2}-\d{2}-\d{4}\.gpx/) != nil)
+        #expect(gpx.filename.wholeMatch(of: /SkiJackson-\d{4}-\d{2}-\d{2}-\d{4}\.gpx/) != nil)
     }
 }

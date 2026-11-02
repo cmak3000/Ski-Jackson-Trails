@@ -32,7 +32,7 @@ struct SessionShareCard: View {
                 .clipShape(RoundedRectangle(cornerRadius: 12))
 
             VStack(alignment: .leading, spacing: 2) {
-                Text("JSTF TRAILS")
+                Text("SKI JACKSON TRAILS")
                     .font(.caption.weight(.bold))
                     .foregroundStyle(.green)
                 Text(stats.dateText).font(.title3.bold())

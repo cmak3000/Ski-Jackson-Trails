@@ -5,23 +5,23 @@
 	<key>ITSAppUsesNonExemptEncryption</key>
 	<false/>
 	<key>CFBundleDisplayName</key>
-	<string>JSTF Trails</string>
+	<string>Ski Jackson Trails</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
 	<string>com.kleinc.JSTFTrails.watchkitapp</string>
 	<key>CFBundleName</key>
-	<string>JSTF Trails</string>
+	<string>Ski Jackson Trails</string>
 	<key>CFBundleShortVersionString</key>
 	<string>1.0</string>
 	<key>CFBundleVersion</key>
 	<string>1</string>
 	<key>NSHealthShareUsageDescription</key>
-	<string>JSTF Trails reads your heart rate during ski sessions to show it on your watch.</string>
+	<string>Ski Jackson Trails reads your heart rate during ski sessions to show it on your watch.</string>
 	<key>NSHealthUpdateUsageDescription</key>
-	<string>JSTF Trails can save your ski sessions as workouts to Health.</string>
+	<string>Ski Jackson Trails can save your ski sessions as workouts to Health.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>JSTF Trails uses your location to record your route, distance and speed while you ski.</string>
+	<string>Ski Jackson Trails uses your location to record your route, distance and speed while you ski.</string>
 	<key>WKApplication</key>
 	<true/>
 	<key>WKBackgroundModes</key>

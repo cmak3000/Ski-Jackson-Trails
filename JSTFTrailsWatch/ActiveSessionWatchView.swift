@@ -105,7 +105,7 @@ struct ActiveSessionWatchView: View {
                 Image(systemName: "figure.skiing.crosscountry")
                     .font(.title2)
                     .foregroundStyle(.green)
-                Text("JSTF Trails").font(.headline)
+                Text("Ski Jackson Trails").font(.headline).multilineTextAlignment(.center)
 
                 Button {
                     Task { await manager.start() }

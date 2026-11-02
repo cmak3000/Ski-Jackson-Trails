@@ -20,12 +20,12 @@ struct SessionGPXFile: Transferable {
         let stamp = DateFormatter()
         stamp.locale = Locale(identifier: "en_US_POSIX")
         stamp.dateFormat = "yyyy-MM-dd-HHmm"
-        filename = "JSTF-\(stamp.string(from: date)).gpx"
+        filename = "SkiJackson-\(stamp.string(from: date)).gpx"
 
         let day = DateFormatter()
         day.locale = Locale(identifier: "en_US_POSIX")
         day.dateFormat = "yyyy-MM-dd"
-        xml = Self.makeGPX(name: "JSTF Trails \(day.string(from: date))", date: date, points: points)
+        xml = Self.makeGPX(name: "Ski Jackson Trails \(day.string(from: date))", date: date, points: points)
     }
 
     static var transferRepresentation: some TransferRepresentation {
@@ -39,7 +39,7 @@ struct SessionGPXFile: Transferable {
     private static func makeGPX(name: String, date: Date, points: [TrackPoint]) -> String {
         var lines = [
             #"<?xml version="1.0" encoding="UTF-8"?>"#,
-            #"<gpx version="1.1" creator="JSTF Trails" xmlns="http://www.topografix.com/GPX/1/1">"#,
+            #"<gpx version="1.1" creator="Ski Jackson Trails" xmlns="http://www.topografix.com/GPX/1/1">"#,
             "  <metadata><name>\(name)</name><time>\(date.formatted(.iso8601))</time></metadata>",
             "  <trk>",
             "    <name>\(name)</name>",

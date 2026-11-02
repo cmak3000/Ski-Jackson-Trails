@@ -7,9 +7,9 @@
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleName</key>
-	<string>JSTF Trails</string>
+	<string>Ski Jackson Trails</string>
 	<key>CFBundleDisplayName</key>
-	<string>JSTF Trails</string>
+	<string>Ski Jackson Trails</string>
 	<key>CFBundleIdentifier</key>
 	<string>com.kleinc.JSTFTrails</string>
 	<key>CFBundleShortVersionString</key>
@@ -19,13 +19,13 @@
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
 	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>JSTF Trails tracks your location in the background to record your ski session distance and speed.</string>
+	<string>Ski Jackson Trails tracks your location in the background to record your ski session distance and speed.</string>
 	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>JSTF Trails uses your location to show your position on the trail map.</string>
+	<string>Ski Jackson Trails uses your location to show your position on the trail map.</string>
 	<key>NSHealthShareUsageDescription</key>
-	<string>JSTF Trails reads heart rate data from Apple Watch during ski sessions.</string>
+	<string>Ski Jackson Trails reads heart rate data from Apple Watch during ski sessions.</string>
 	<key>NSHealthUpdateUsageDescription</key>
-	<string>JSTF Trails saves ski sessions as workouts to Health.</string>
+	<string>Ski Jackson Trails saves ski sessions as workouts to Health.</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>location</string>
