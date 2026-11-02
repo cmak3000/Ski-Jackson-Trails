@@ -1,0 +1,120 @@
+import SwiftUI
+import SwiftData
+
+/// Cross-tab navigation: lets the Season tab jump to the Map and focus a trail.
+@Observable
+final class AppRouter {
+    var selectedTab = 0
+    var focusTrailName: String?
+}
+
+struct ContentView: View {
+    @Environment(\.modelContext) private var modelContext
+    @Environment(\.scenePhase) private var scenePhase
+    @State private var tracker = SessionTracker()
+    @State private var router = AppRouter()
+    private let locationService = LocationService.shared
+    @State private var showingSession = false
+    @State private var completedSession: Session?
+    @State private var summarySession: Session?
+    @State private var recoveryDeferred = false
+
+    /// Offer recovery only while idle. Recover/Discard clear the checkpoint, which hides
+    /// the alert; "Not Now" hides it for this launch.
+    private var showingRecovery: Binding<Bool> {
+        Binding(
+            get: { tracker.recoverableCheckpoint != nil && !tracker.isActive && !recoveryDeferred },
+            set: { _ in }
+        )
+    }
+
+    var body: some View {
+        TabView(selection: $router.selectedTab) {
+            TrailMapView()
+                .tabItem { Label("Map", systemImage: "map") }
+                .tag(0)
+                .overlay(alignment: .bottom) {
+                    if !tracker.isActive {
+                        StartSessionButton(tracker: tracker, showingSession: $showingSession)
+                            // The overlay already sits above the tab bar (safe area); no magic offset.
+                            .padding(.bottom, 24)
+                    }
+                }
+
+            DashboardView()
+                .tabItem { Label("Season", systemImage: "chart.bar") }
+                .tag(1)
+        }
+        .environment(router)
+        .fullScreenCover(isPresented: $showingSession, onDismiss: {
+            // Present the summary only once the session screen has fully dismissed.
+            summarySession = completedSession
+            completedSession = nil
+        }) {
+            ActiveSessionView(tracker: tracker, isPresented: $showingSession, completedSession: $completedSession)
+        }
+        .sheet(item: $summarySession) { session in
+            SessionSummaryView(session: session)
+        }
+        .alert("Unfinished Session", isPresented: showingRecovery, presenting: tracker.recoverableCheckpoint) { _ in
+            Button("Recover") {
+                Task { summarySession = await tracker.recoverCheckpoint(in: modelContext) }
+            }
+            Button("Discard", role: .destructive) { tracker.discardRecoverableCheckpoint() }
+            // The checkpoint stays on disk, so this just asks again next launch.
+            Button("Not Now", role: .cancel) { recoveryDeferred = true }
+        } message: { checkpoint in
+            Text("The app closed during a session (\(String(format: "%.2f", checkpoint.distanceKm * 0.621371)) mi). Recover it?")
+        }
+        .onChange(of: scenePhase) { _, phase in
+            if phase == .background { tracker.writeCheckpoint() }
+            if phase == .active { importWatchSessions() }
+        }
+        .onAppear {
+            if locationService.authorizationStatus == .notDetermined {
+                locationService.requestPermission()
+            }
+            // Sessions recorded on the Apple Watch arrive as files; import them as they land,
+            // and any that arrived while the app wasn't running.
+            WatchBridge.shared.onSessionReceived = { importWatchSessions() }
+            importWatchSessions()
+        }
+    }
+
+    /// Saves any sessions recorded on the Watch, and shows the newest one's summary (unless the
+    /// user is mid-session or already looking at a summary).
+    private func importWatchSessions() {
+        Task {
+            let imported = await WatchSessionImporter.importPending(into: modelContext)
+            if let newest = imported.last, !showingSession, summarySession == nil {
+                summarySession = newest
+            }
+        }
+    }
+}
+
+private struct StartSessionButton: View {
+    let tracker: SessionTracker
+    @Binding var showingSession: Bool
+
+    var body: some View {
+        Button {
+            tracker.start()
+            showingSession = true
+        } label: {
+            HStack {
+                Image(systemName: "play.fill")
+                Text("Start Skiing")
+                    .fontWeight(.semibold)
+            }
+            .padding(.horizontal, 28)
+            .padding(.vertical, 14)
+            .background(Color.green)
+            .foregroundStyle(.white)
+            .clipShape(Capsule())
+            .shadow(radius: 4, y: 2)
+        }
+        // A floating map control: let it grow, but not so far it covers the locate button.
+        .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+    }
+}

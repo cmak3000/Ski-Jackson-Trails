@@ -1,0 +1,771 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 70;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		055C8670029DEB5FF81DAA31 /* ContentView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BCC4ED853F33B19C1147B186 /* ContentView.swift */; };
+		39600CF0AA8DCE8A54B45B22 /* TrailProgressList.swift in Sources */ = {isa = PBXBuildFile; fileRef = BD9B71A67DAFF1F27DDD0CC3 /* TrailProgressList.swift */; };
+		440312316792460248BC1F74 /* MapViewRepresentable.swift in Sources */ = {isa = PBXBuildFile; fileRef = B72E507D881BC12DBAE03461 /* MapViewRepresentable.swift */; };
+		5059E1149E74B1857D594D37 /* TrackPoint.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48F10E220CD77FB0B5843752 /* TrackPoint.swift */; };
+		60C8A624F1D7A4B97DF6563B /* Trail.swift in Sources */ = {isa = PBXBuildFile; fileRef = 148D880F3DA6EC81A5B1317D /* Trail.swift */; };
+		6D63C47804E152ACDB5950F0 /* Session.swift in Sources */ = {isa = PBXBuildFile; fileRef = F7131AB96A0AB2DB7B1C4F1A /* Session.swift */; };
+		7487AC593F0A7F30C29FB3C0 /* TrailDetailSheet.swift in Sources */ = {isa = PBXBuildFile; fileRef = C3DE8D147AA0A528201C820B /* TrailDetailSheet.swift */; };
+		7BBBF777985F2C05121DF743 /* LocationService.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFF1272DB865A9C2F933ED40 /* LocationService.swift */; };
+		7C30124D33BB4A71692C73A6 /* JSTFTrailsWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 701FB8FFC2FA8B881B45485C /* JSTFTrailsWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		8D9A15CD2B2FF35BA818FCEF /* WatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70FB5BFA25569D4B30520CD5 /* WatchApp.swift */; };
+		96B683DD00948E7416F2F7E6 /* TrailMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7758C2A9E0B998181B2DE9F7 /* TrailMapView.swift */; };
+		A1BACA7AFF057E84F4D31AA9 /* ActiveSessionWatchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B75889467E8BFAFDE756C968 /* ActiveSessionWatchView.swift */; };
+		ABC77E4E3096444500633399 /* TrailMatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC77E4D3096444500633399 /* TrailMatcher.swift */; };
+		ABC77E503096468000633399 /* SessionCheckpoint.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC77E4F3096468000633399 /* SessionCheckpoint.swift */; };
+		ABC77E5230964FA900633399 /* SeasonProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC77E5130964FA900633399 /* SeasonProgress.swift */; };
+		ABC77E543096539000633399 /* SessionGPXFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC77E533096539000633399 /* SessionGPXFile.swift */; };
+		ABC77E563096539700633399 /* SessionReplayView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC77E553096539700633399 /* SessionReplayView.swift */; };
+		ABC77E58309653B000633399 /* SessionRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC77E57309653B000633399 /* SessionRowView.swift */; };
+		ABC77E5A309653B500633399 /* SessionHistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC77E59309653B500633399 /* SessionHistoryView.swift */; };
+		ABC77E5C309653C700633399 /* SessionShareCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC77E5B309653C700633399 /* SessionShareCard.swift */; };
+		ABC77E6930966D5C00633399 /* GPSDriftFilter.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC77E6830966D5C00633399 /* GPSDriftFilter.swift */; };
+		ABC77E7B3097A5EF00633399 /* TrailRedetection.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC77E7A3097A5EF00633399 /* TrailRedetection.swift */; };
+		ABC77E813097AF0D00633399 /* SessionMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC77E803097AF0D00633399 /* SessionMapView.swift */; };
+		ABC77E833097B32D00633399 /* WatchSessionPayload.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC77E823097B32D00633399 /* WatchSessionPayload.swift */; };
+		ABC77E853097B33600633399 /* WatchSessionImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC77E843097B33600633399 /* WatchSessionImporter.swift */; };
+		ABC77E893097B41500633399 /* WatchSessionPayload.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC77E883097B41500633399 /* WatchSessionPayload.swift */; };
+		ABC77E8B3097B41A00633399 /* SessionOutbox.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC77E8A3097B41A00633399 /* SessionOutbox.swift */; };
+		ABC77E8D3097B42E00633399 /* WorkoutManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC77E8C3097B42E00633399 /* WorkoutManager.swift */; };
+		B9E12F983ABC57ADB71052A9 /* TopoTileOverlay.swift in Sources */ = {isa = PBXBuildFile; fileRef = 19E0AB569FAAE43A4EE86B9D /* TopoTileOverlay.swift */; };
+		C9683C24CF01C3EB90187E14 /* JSTFTrailsApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3345D530F85A9527EC9102F5 /* JSTFTrailsApp.swift */; };
+		D073032530032F4200B59C7C /* WatchBridge.swift in Sources */ = {isa = PBXBuildFile; fileRef = C8BA59372C8E366AACBBD20C /* WatchBridge.swift */; };
+		D7D30E0B359FB5D2274C6172 /* jstf_trails.geojson in Resources */ = {isa = PBXBuildFile; fileRef = 29F1FDBA80ED5A2C3FD4E47A /* jstf_trails.geojson */; };
+		D939D87A6ACE3A579EF9E57D /* ActiveSessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDF42C05F9D87D4D50E90982 /* ActiveSessionView.swift */; };
+		DA85BE40FB8C968B1E7A974E /* SessionTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29B2FD48241960634F560EED /* SessionTracker.swift */; };
+		F801DF8C029C502688DAC6FB /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 59E3CF874A62310BE246FBAE /* DashboardView.swift */; };
+		F89BD9B8838F83581348E67B /* TrailDataService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E105E5CA599E2548CA9CCB5 /* TrailDataService.swift */; };
+		F92270CEC14597430002F967 /* TrailMark.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84AE5CE97F6DF7CAC6FB57E2 /* TrailMark.swift */; };
+		FECABD0DC89C0470DF5F4678 /* SessionSummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FEB28EEDE7C95A5CC82BF38 /* SessionSummaryView.swift */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		A6364A1EE5D42FD08053C524 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F4A4ED13D590CA66313D74D8 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 2E738C204AB393B0A232CA52;
+			remoteInfo = JSTFTrailsWatch;
+		};
+		ABC77E78309775C800633399 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = F4A4ED13D590CA66313D74D8 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 80F2EF52C11BF38E0A7CAAE5;
+			remoteInfo = JSTFTrails;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		027689C1C9FBD6313F1BF495 /* Embed Watch Content */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "$(CONTENTS_FOLDER_PATH)/Watch";
+			dstSubfolderSpec = 16;
+			files = (
+				7C30124D33BB4A71692C73A6 /* JSTFTrailsWatch.app in Embed Watch Content */,
+			);
+			name = "Embed Watch Content";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		148D880F3DA6EC81A5B1317D /* Trail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Trail.swift; sourceTree = "<group>"; };
+		19E0AB569FAAE43A4EE86B9D /* TopoTileOverlay.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TopoTileOverlay.swift; sourceTree = "<group>"; };
+		29B2FD48241960634F560EED /* SessionTracker.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionTracker.swift; sourceTree = "<group>"; };
+		29F1FDBA80ED5A2C3FD4E47A /* jstf_trails.geojson */ = {isa = PBXFileReference; lastKnownFileType = text; path = jstf_trails.geojson; sourceTree = "<group>"; };
+		3345D530F85A9527EC9102F5 /* JSTFTrailsApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = JSTFTrailsApp.swift; sourceTree = "<group>"; };
+		48F10E220CD77FB0B5843752 /* TrackPoint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrackPoint.swift; sourceTree = "<group>"; };
+		59E3CF874A62310BE246FBAE /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DashboardView.swift; sourceTree = "<group>"; };
+		701FB8FFC2FA8B881B45485C /* JSTFTrailsWatch.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = JSTFTrailsWatch.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		70FB5BFA25569D4B30520CD5 /* WatchApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchApp.swift; sourceTree = "<group>"; };
+		7758C2A9E0B998181B2DE9F7 /* TrailMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrailMapView.swift; sourceTree = "<group>"; };
+		84AE5CE97F6DF7CAC6FB57E2 /* TrailMark.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrailMark.swift; sourceTree = "<group>"; };
+		8FEB28EEDE7C95A5CC82BF38 /* SessionSummaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionSummaryView.swift; sourceTree = "<group>"; };
+		9E105E5CA599E2548CA9CCB5 /* TrailDataService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrailDataService.swift; sourceTree = "<group>"; };
+		ABC77E4D3096444500633399 /* TrailMatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrailMatcher.swift; sourceTree = "<group>"; };
+		ABC77E4F3096468000633399 /* SessionCheckpoint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionCheckpoint.swift; sourceTree = "<group>"; };
+		ABC77E5130964FA900633399 /* SeasonProgress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeasonProgress.swift; sourceTree = "<group>"; };
+		ABC77E533096539000633399 /* SessionGPXFile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionGPXFile.swift; sourceTree = "<group>"; };
+		ABC77E553096539700633399 /* SessionReplayView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionReplayView.swift; sourceTree = "<group>"; };
+		ABC77E57309653B000633399 /* SessionRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionRowView.swift; sourceTree = "<group>"; };
+		ABC77E59309653B500633399 /* SessionHistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionHistoryView.swift; sourceTree = "<group>"; };
+		ABC77E5B309653C700633399 /* SessionShareCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionShareCard.swift; sourceTree = "<group>"; };
+		ABC77E6130966C8900633399 /* JSTFTrailsTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = JSTFTrailsTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+		ABC77E6830966D5C00633399 /* GPSDriftFilter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = GPSDriftFilter.swift; sourceTree = "<group>"; };
+		ABC77E7A3097A5EF00633399 /* TrailRedetection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrailRedetection.swift; sourceTree = "<group>"; };
+		ABC77E803097AF0D00633399 /* SessionMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionMapView.swift; sourceTree = "<group>"; };
+		ABC77E823097B32D00633399 /* WatchSessionPayload.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchSessionPayload.swift; sourceTree = "<group>"; };
+		ABC77E843097B33600633399 /* WatchSessionImporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchSessionImporter.swift; sourceTree = "<group>"; };
+		ABC77E883097B41500633399 /* WatchSessionPayload.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchSessionPayload.swift; sourceTree = "<group>"; };
+		ABC77E8A3097B41A00633399 /* SessionOutbox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionOutbox.swift; sourceTree = "<group>"; };
+		ABC77E8C3097B42E00633399 /* WorkoutManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutManager.swift; sourceTree = "<group>"; };
+		B72E507D881BC12DBAE03461 /* MapViewRepresentable.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MapViewRepresentable.swift; sourceTree = "<group>"; };
+		B75889467E8BFAFDE756C968 /* ActiveSessionWatchView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActiveSessionWatchView.swift; sourceTree = "<group>"; };
+		BCC4ED853F33B19C1147B186 /* ContentView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
+		BD9B71A67DAFF1F27DDD0CC3 /* TrailProgressList.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrailProgressList.swift; sourceTree = "<group>"; };
+		BFD99F81E76778D350B1D726 /* JSTFTrails.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = JSTFTrails.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		BFF1272DB865A9C2F933ED40 /* LocationService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LocationService.swift; sourceTree = "<group>"; };
+		C3DE8D147AA0A528201C820B /* TrailDetailSheet.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrailDetailSheet.swift; sourceTree = "<group>"; };
+		C8BA59372C8E366AACBBD20C /* WatchBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchBridge.swift; sourceTree = "<group>"; };
+		EDF42C05F9D87D4D50E90982 /* ActiveSessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActiveSessionView.swift; sourceTree = "<group>"; };
+		F7131AB96A0AB2DB7B1C4F1A /* Session.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Session.swift; sourceTree = "<group>"; };
+/* End PBXFileReference section */
+
+/* Begin PBXFileSystemSynchronizedRootGroup section */
+		ABC77E6230966C8900633399 /* JSTFTrailsTests */ = {isa = PBXFileSystemSynchronizedRootGroup; explicitFileTypes = {}; explicitFolders = (); path = JSTFTrailsTests; sourceTree = "<group>"; };
+/* End PBXFileSystemSynchronizedRootGroup section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		ABC77E5E30966C8900633399 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		4C8177606196D91B1525DE71 /* Features */ = {
+			isa = PBXGroup;
+			children = (
+				815E666068E175C664070E39 /* Dashboard */,
+				DB89647BDF940D58F72164A0 /* Map */,
+				747B01FB2B6845F6093C4FEE /* Tracking */,
+			);
+			path = Features;
+			sourceTree = "<group>";
+		};
+		52BABCE868EB63B54D1EDC76 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				BFF1272DB865A9C2F933ED40 /* LocationService.swift */,
+				9E105E5CA599E2548CA9CCB5 /* TrailDataService.swift */,
+				C8BA59372C8E366AACBBD20C /* WatchBridge.swift */,
+				ABC77E4D3096444500633399 /* TrailMatcher.swift */,
+				ABC77E533096539000633399 /* SessionGPXFile.swift */,
+				ABC77E7A3097A5EF00633399 /* TrailRedetection.swift */,
+				ABC77E823097B32D00633399 /* WatchSessionPayload.swift */,
+				ABC77E843097B33600633399 /* WatchSessionImporter.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		5C893A1D935D5B871FD16848 /* JSTFTrailsWatch */ = {
+			isa = PBXGroup;
+			children = (
+				B75889467E8BFAFDE756C968 /* ActiveSessionWatchView.swift */,
+				70FB5BFA25569D4B30520CD5 /* WatchApp.swift */,
+				ABC77E883097B41500633399 /* WatchSessionPayload.swift */,
+				ABC77E8A3097B41A00633399 /* SessionOutbox.swift */,
+				ABC77E8C3097B42E00633399 /* WorkoutManager.swift */,
+			);
+			path = JSTFTrailsWatch;
+			sourceTree = "<group>";
+		};
+		747B01FB2B6845F6093C4FEE /* Tracking */ = {
+			isa = PBXGroup;
+			children = (
+				EDF42C05F9D87D4D50E90982 /* ActiveSessionView.swift */,
+				8FEB28EEDE7C95A5CC82BF38 /* SessionSummaryView.swift */,
+				ABC77E553096539700633399 /* SessionReplayView.swift */,
+				ABC77E57309653B000633399 /* SessionRowView.swift */,
+				ABC77E5B309653C700633399 /* SessionShareCard.swift */,
+				ABC77E803097AF0D00633399 /* SessionMapView.swift */,
+			);
+			path = Tracking;
+			sourceTree = "<group>";
+		};
+		7BA2EF97BAC9D1A20F504FDE /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				BFD99F81E76778D350B1D726 /* JSTFTrails.app */,
+				701FB8FFC2FA8B881B45485C /* JSTFTrailsWatch.app */,
+				ABC77E6130966C8900633399 /* JSTFTrailsTests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		815E666068E175C664070E39 /* Dashboard */ = {
+			isa = PBXGroup;
+			children = (
+				59E3CF874A62310BE246FBAE /* DashboardView.swift */,
+				BD9B71A67DAFF1F27DDD0CC3 /* TrailProgressList.swift */,
+				ABC77E59309653B500633399 /* SessionHistoryView.swift */,
+			);
+			path = Dashboard;
+			sourceTree = "<group>";
+		};
+		81A771103CDCB3895070A369 /* Resources */ = {
+			isa = PBXGroup;
+			children = (
+				29F1FDBA80ED5A2C3FD4E47A /* jstf_trails.geojson */,
+			);
+			path = Resources;
+			sourceTree = "<group>";
+		};
+		81B21EE1E6171220C327D68A = {
+			isa = PBXGroup;
+			children = (
+				C6939F71AB517EDCD2E95527 /* JSTFTrails */,
+				5C893A1D935D5B871FD16848 /* JSTFTrailsWatch */,
+				ABC77E6230966C8900633399 /* JSTFTrailsTests */,
+				7BA2EF97BAC9D1A20F504FDE /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		C6939F71AB517EDCD2E95527 /* JSTFTrails */ = {
+			isa = PBXGroup;
+			children = (
+				BCC4ED853F33B19C1147B186 /* ContentView.swift */,
+				3345D530F85A9527EC9102F5 /* JSTFTrailsApp.swift */,
+				4C8177606196D91B1525DE71 /* Features */,
+				FE63F2BD879BEDA8E4CB1C46 /* Models */,
+				81A771103CDCB3895070A369 /* Resources */,
+				52BABCE868EB63B54D1EDC76 /* Services */,
+				FF61F2126DB79D6C03A6691E /* Tracking */,
+			);
+			path = JSTFTrails;
+			sourceTree = "<group>";
+		};
+		DB89647BDF940D58F72164A0 /* Map */ = {
+			isa = PBXGroup;
+			children = (
+				B72E507D881BC12DBAE03461 /* MapViewRepresentable.swift */,
+				19E0AB569FAAE43A4EE86B9D /* TopoTileOverlay.swift */,
+				C3DE8D147AA0A528201C820B /* TrailDetailSheet.swift */,
+				7758C2A9E0B998181B2DE9F7 /* TrailMapView.swift */,
+			);
+			path = Map;
+			sourceTree = "<group>";
+		};
+		FE63F2BD879BEDA8E4CB1C46 /* Models */ = {
+			isa = PBXGroup;
+			children = (
+				F7131AB96A0AB2DB7B1C4F1A /* Session.swift */,
+				48F10E220CD77FB0B5843752 /* TrackPoint.swift */,
+				148D880F3DA6EC81A5B1317D /* Trail.swift */,
+				84AE5CE97F6DF7CAC6FB57E2 /* TrailMark.swift */,
+				ABC77E5130964FA900633399 /* SeasonProgress.swift */,
+			);
+			path = Models;
+			sourceTree = "<group>";
+		};
+		FF61F2126DB79D6C03A6691E /* Tracking */ = {
+			isa = PBXGroup;
+			children = (
+				29B2FD48241960634F560EED /* SessionTracker.swift */,
+				ABC77E4F3096468000633399 /* SessionCheckpoint.swift */,
+				ABC77E6830966D5C00633399 /* GPSDriftFilter.swift */,
+			);
+			path = Tracking;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		2E738C204AB393B0A232CA52 /* JSTFTrailsWatch */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 301E5F397A79E052B1C9310F /* Build configuration list for PBXNativeTarget "JSTFTrailsWatch" */;
+			buildPhases = (
+				0144DC5E3A3ADD1F00D890AF /* Sources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = JSTFTrailsWatch;
+			productName = JSTFTrailsWatch;
+			productReference = 701FB8FFC2FA8B881B45485C /* JSTFTrailsWatch.app */;
+			productType = "com.apple.product-type.application";
+		};
+		80F2EF52C11BF38E0A7CAAE5 /* JSTFTrails */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 07DE3BC3A2FEECBDF26F33AD /* Build configuration list for PBXNativeTarget "JSTFTrails" */;
+			buildPhases = (
+				7E9AD72C8938E449D728CC4D /* Sources */,
+				7084FFADD964B2EE9B5AB6C5 /* Resources */,
+				027689C1C9FBD6313F1BF495 /* Embed Watch Content */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				DE1CD0293164C7F388B7075D /* PBXTargetDependency */,
+			);
+			name = JSTFTrails;
+			productName = JSTFTrails;
+			productReference = BFD99F81E76778D350B1D726 /* JSTFTrails.app */;
+			productType = "com.apple.product-type.application";
+		};
+		ABC77E6030966C8900633399 /* JSTFTrailsTests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = ABC77E6530966C8900633399 /* Build configuration list for PBXNativeTarget "JSTFTrailsTests" */;
+			buildPhases = (
+				ABC77E5D30966C8900633399 /* Sources */,
+				ABC77E5E30966C8900633399 /* Frameworks */,
+				ABC77E5F30966C8900633399 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				ABC77E79309775C800633399 /* PBXTargetDependency */,
+			);
+			fileSystemSynchronizedGroups = (
+				ABC77E6230966C8900633399 /* JSTFTrailsTests */,
+			);
+			name = JSTFTrailsTests;
+			packageProductDependencies = (
+			);
+			productName = JSTFTrailsTests;
+			productReference = ABC77E6130966C8900633399 /* JSTFTrailsTests.xctest */;
+			productType = "com.apple.product-type.bundle.unit-test";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		F4A4ED13D590CA66313D74D8 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = YES;
+				LastSwiftUpdateCheck = 2710;
+				LastUpgradeCheck = 2710;
+				TargetAttributes = {
+					2E738C204AB393B0A232CA52 = {
+						ProvisioningStyle = Automatic;
+					};
+					80F2EF52C11BF38E0A7CAAE5 = {
+						ProvisioningStyle = Automatic;
+					};
+					ABC77E6030966C8900633399 = {
+						CreatedOnToolsVersion = 27.1;
+					};
+				};
+			};
+			buildConfigurationList = A7BBC23BEFB79632DB279FE8 /* Build configuration list for PBXProject "JSTFTrails" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				Base,
+				en,
+			);
+			mainGroup = 81B21EE1E6171220C327D68A;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				80F2EF52C11BF38E0A7CAAE5 /* JSTFTrails */,
+				2E738C204AB393B0A232CA52 /* JSTFTrailsWatch */,
+				ABC77E6030966C8900633399 /* JSTFTrailsTests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		7084FFADD964B2EE9B5AB6C5 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D7D30E0B359FB5D2274C6172 /* jstf_trails.geojson in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		ABC77E5F30966C8900633399 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		0144DC5E3A3ADD1F00D890AF /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1BACA7AFF057E84F4D31AA9 /* ActiveSessionWatchView.swift in Sources */,
+				ABC77E8B3097B41A00633399 /* SessionOutbox.swift in Sources */,
+				ABC77E893097B41500633399 /* WatchSessionPayload.swift in Sources */,
+				8D9A15CD2B2FF35BA818FCEF /* WatchApp.swift in Sources */,
+				ABC77E8D3097B42E00633399 /* WorkoutManager.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		7E9AD72C8938E449D728CC4D /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				ABC77E5C309653C700633399 /* SessionShareCard.swift in Sources */,
+				D939D87A6ACE3A579EF9E57D /* ActiveSessionView.swift in Sources */,
+				055C8670029DEB5FF81DAA31 /* ContentView.swift in Sources */,
+				F801DF8C029C502688DAC6FB /* DashboardView.swift in Sources */,
+				ABC77E813097AF0D00633399 /* SessionMapView.swift in Sources */,
+				C9683C24CF01C3EB90187E14 /* JSTFTrailsApp.swift in Sources */,
+				7BBBF777985F2C05121DF743 /* LocationService.swift in Sources */,
+				440312316792460248BC1F74 /* MapViewRepresentable.swift in Sources */,
+				ABC77E543096539000633399 /* SessionGPXFile.swift in Sources */,
+				ABC77E853097B33600633399 /* WatchSessionImporter.swift in Sources */,
+				6D63C47804E152ACDB5950F0 /* Session.swift in Sources */,
+				ABC77E6930966D5C00633399 /* GPSDriftFilter.swift in Sources */,
+				FECABD0DC89C0470DF5F4678 /* SessionSummaryView.swift in Sources */,
+				DA85BE40FB8C968B1E7A974E /* SessionTracker.swift in Sources */,
+				B9E12F983ABC57ADB71052A9 /* TopoTileOverlay.swift in Sources */,
+				ABC77E503096468000633399 /* SessionCheckpoint.swift in Sources */,
+				ABC77E833097B32D00633399 /* WatchSessionPayload.swift in Sources */,
+				5059E1149E74B1857D594D37 /* TrackPoint.swift in Sources */,
+				60C8A624F1D7A4B97DF6563B /* Trail.swift in Sources */,
+				ABC77E58309653B000633399 /* SessionRowView.swift in Sources */,
+				F89BD9B8838F83581348E67B /* TrailDataService.swift in Sources */,
+				ABC77E563096539700633399 /* SessionReplayView.swift in Sources */,
+				7487AC593F0A7F30C29FB3C0 /* TrailDetailSheet.swift in Sources */,
+				96B683DD00948E7416F2F7E6 /* TrailMapView.swift in Sources */,
+				F92270CEC14597430002F967 /* TrailMark.swift in Sources */,
+				ABC77E5A309653B500633399 /* SessionHistoryView.swift in Sources */,
+				ABC77E7B3097A5EF00633399 /* TrailRedetection.swift in Sources */,
+				ABC77E4E3096444500633399 /* TrailMatcher.swift in Sources */,
+				39600CF0AA8DCE8A54B45B22 /* TrailProgressList.swift in Sources */,
+				ABC77E5230964FA900633399 /* SeasonProgress.swift in Sources */,
+				D073032530032F4200B59C7C /* WatchBridge.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		ABC77E5D30966C8900633399 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		ABC77E79309775C800633399 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 80F2EF52C11BF38E0A7CAAE5 /* JSTFTrails */;
+			targetProxy = ABC77E78309775C800633399 /* PBXContainerItemProxy */;
+		};
+		DE1CD0293164C7F388B7075D /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 2E738C204AB393B0A232CA52 /* JSTFTrailsWatch */;
+			targetProxy = A6364A1EE5D42FD08053C524 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		28809CEF9D3F07A1D11C35E8 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = JSTFTrails/JSTFTrails.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = JSTFTrails/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.kleinc.JSTFTrails;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Release;
+		};
+		2F2F8AEB5126024C73056341 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				DEVELOPMENT_TEAM = BRTBX88K93;
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				MTL_FAST_MATH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_OPTIMIZATION_LEVEL = "-O";
+				SWIFT_VERSION = 5.9;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
+		4E4A8161E0C851A3D1616162 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = JSTFTrails/JSTFTrails.entitlements;
+				CODE_SIGN_IDENTITY = "iPhone Developer";
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = JSTFTrails/Info.plist;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.kleinc.JSTFTrails;
+				SDKROOT = iphoneos;
+				TARGETED_DEVICE_FAMILY = "1,2";
+			};
+			name = Debug;
+		};
+		7350676162F56D410EB2DB9C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ANALYZER_NONNULL = YES;
+				CLANG_ANALYZER_NUMBER_OBJECT_CONVERSION = YES_AGGRESSIVE;
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++14";
+				CLANG_CXX_LIBRARY = "libc++";
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				CLANG_ENABLE_OBJC_WEAK = YES;
+				CLANG_WARN_BLOCK_CAPTURE_AUTORELEASING = YES;
+				CLANG_WARN_BOOL_CONVERSION = YES;
+				CLANG_WARN_COMMA = YES;
+				CLANG_WARN_CONSTANT_CONVERSION = YES;
+				CLANG_WARN_DEPRECATED_OBJC_IMPLEMENTATIONS = YES;
+				CLANG_WARN_DIRECT_OBJC_ISA_USAGE = YES_ERROR;
+				CLANG_WARN_DOCUMENTATION_COMMENTS = YES;
+				CLANG_WARN_EMPTY_BODY = YES;
+				CLANG_WARN_ENUM_CONVERSION = YES;
+				CLANG_WARN_INFINITE_RECURSION = YES;
+				CLANG_WARN_INT_CONVERSION = YES;
+				CLANG_WARN_NON_LITERAL_NULL_CONVERSION = YES;
+				CLANG_WARN_OBJC_IMPLICIT_RETAIN_SELF = YES;
+				CLANG_WARN_OBJC_LITERAL_CONVERSION = YES;
+				CLANG_WARN_OBJC_ROOT_CLASS = YES_ERROR;
+				CLANG_WARN_QUOTED_INCLUDE_IN_FRAMEWORK_HEADER = YES;
+				CLANG_WARN_RANGE_LOOP_ANALYSIS = YES;
+				CLANG_WARN_STRICT_PROTOTYPES = YES;
+				CLANG_WARN_SUSPICIOUS_MOVE = YES;
+				CLANG_WARN_UNGUARDED_AVAILABILITY = YES_AGGRESSIVE;
+				CLANG_WARN_UNREACHABLE_CODE = YES;
+				CLANG_WARN__DUPLICATE_METHOD_MATCH = YES;
+				COPY_PHASE_STRIP = NO;
+				CURRENT_PROJECT_VERSION = 1;
+				DEAD_CODE_STRIPPING = YES;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				DEVELOPMENT_TEAM = BRTBX88K93;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				ENABLE_USER_SCRIPT_SANDBOXING = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu11;
+				GCC_DYNAMIC_NO_PIC = NO;
+				GCC_NO_COMMON_BLOCKS = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"$(inherited)",
+					"DEBUG=1",
+				);
+				GCC_WARN_64_TO_32_BIT_CONVERSION = YES;
+				GCC_WARN_ABOUT_RETURN_TYPE = YES_ERROR;
+				GCC_WARN_UNDECLARED_SELECTOR = YES;
+				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
+				GCC_WARN_UNUSED_FUNCTION = YES;
+				GCC_WARN_UNUSED_VARIABLE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MARKETING_VERSION = 1.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				MTL_FAST_MATH = YES;
+				ONLY_ACTIVE_ARCH = YES;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				STRING_CATALOG_GENERATE_SYMBOLS = YES;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = DEBUG;
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 5.9;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		ABC77E6630966C8900633399 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = BRTBX88K93;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kleinc.JSTFTrailsTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/JSTFTrails.app/JSTFTrails";
+				XROS_DEPLOYMENT_TARGET = 27.0;
+			};
+			name = Debug;
+		};
+		ABC77E6730966C8900633399 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
+				BUNDLE_LOADER = "$(TEST_HOST)";
+				CLANG_CXX_LANGUAGE_STANDARD = "gnu++20";
+				CODE_SIGN_STYLE = Automatic;
+				CURRENT_PROJECT_VERSION = 1;
+				DEVELOPMENT_TEAM = BRTBX88K93;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GENERATE_INFOPLIST_FILE = YES;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				LOCALIZATION_PREFERS_STRING_CATALOGS = YES;
+				MACOSX_DEPLOYMENT_TARGET = 27.0;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kleinc.JSTFTrailsTests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SDKROOT = iphoneos;
+				STRING_CATALOG_GENERATE_SYMBOLS = NO;
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator";
+				SWIFT_APPROACHABLE_CONCURRENCY = YES;
+				SWIFT_EMIT_LOC_STRINGS = NO;
+				SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY = YES;
+				SWIFT_VERSION = 5.0;
+				TARGETED_DEVICE_FAMILY = "1,2";
+				TEST_HOST = "$(BUILT_PRODUCTS_DIR)/JSTFTrails.app/JSTFTrails";
+				XROS_DEPLOYMENT_TARGET = 27.0;
+			};
+			name = Release;
+		};
+		D364BA8966E416B137A16FB7 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = JSTFTrailsWatch/JSTFTrailsWatch.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = JSTFTrailsWatch/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kleinc.JSTFTrails.watchkitapp;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Debug;
+		};
+		E344854A6797FB284569302C /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
+				CODE_SIGN_ENTITLEMENTS = JSTFTrailsWatch/JSTFTrailsWatch.entitlements;
+				CODE_SIGN_STYLE = Automatic;
+				INFOPLIST_FILE = JSTFTrailsWatch/Info.plist;
+				PRODUCT_BUNDLE_IDENTIFIER = com.kleinc.JSTFTrails.watchkitapp;
+				SDKROOT = watchos;
+				SKIP_INSTALL = YES;
+				TARGETED_DEVICE_FAMILY = 4;
+				WATCHOS_DEPLOYMENT_TARGET = 10.0;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		07DE3BC3A2FEECBDF26F33AD /* Build configuration list for PBXNativeTarget "JSTFTrails" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				4E4A8161E0C851A3D1616162 /* Debug */,
+				28809CEF9D3F07A1D11C35E8 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		301E5F397A79E052B1C9310F /* Build configuration list for PBXNativeTarget "JSTFTrailsWatch" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				D364BA8966E416B137A16FB7 /* Debug */,
+				E344854A6797FB284569302C /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		A7BBC23BEFB79632DB279FE8 /* Build configuration list for PBXProject "JSTFTrails" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				7350676162F56D410EB2DB9C /* Debug */,
+				2F2F8AEB5126024C73056341 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		ABC77E6530966C8900633399 /* Build configuration list for PBXNativeTarget "JSTFTrailsTests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				ABC77E6630966C8900633399 /* Debug */,
+				ABC77E6730966C8900633399 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = F4A4ED13D590CA66313D74D8 /* Project object */;
+}

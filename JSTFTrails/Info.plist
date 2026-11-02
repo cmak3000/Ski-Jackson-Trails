@@ -1,0 +1,40 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleName</key>
+	<string>JSTF Trails</string>
+	<key>CFBundleDisplayName</key>
+	<string>JSTF Trails</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.kleinc.JSTFTrails</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>LSRequiresIPhoneOS</key>
+	<true/>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>JSTF Trails tracks your location in the background to record your ski session distance and speed.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>JSTF Trails uses your location to show your position on the trail map.</string>
+	<key>NSHealthShareUsageDescription</key>
+	<string>JSTF Trails reads heart rate data from Apple Watch during ski sessions.</string>
+	<key>NSHealthUpdateUsageDescription</key>
+	<string>JSTF Trails saves ski sessions as workouts to Health.</string>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>location</string>
+	</array>
+	<key>UILaunchScreen</key>
+	<dict/>
+	<key>UISupportedInterfaceOrientations</key>
+	<array>
+		<string>UIInterfaceOrientationPortrait</string>
+		<string>UIInterfaceOrientationLandscapeLeft</string>
+		<string>UIInterfaceOrientationLandscapeRight</string>
+	</array>
+</dict>
+</plist>

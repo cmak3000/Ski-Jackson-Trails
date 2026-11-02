@@ -1,0 +1,150 @@
+import SwiftUI
+
+struct ActiveSessionWatchView: View {
+    let manager: WorkoutManager
+    let outbox: SessionOutbox
+
+    @State private var confirmingEnd = false
+    @State private var confirmingDiscard = false
+
+    var body: some View {
+        if manager.isActive || manager.phase == .ending {
+            activeView
+        } else {
+            idleView
+        }
+    }
+
+    // MARK: - Recording
+
+    private var activeView: some View {
+        ScrollView {
+            VStack(spacing: 6) {
+                // Speed — the dominant stat
+                VStack(spacing: 0) {
+                    Text(String(format: "%.1f", manager.currentSpeedMph))
+                        .font(.system(size: 44, weight: .bold, design: .rounded))
+                        .minimumScaleFactor(0.5)
+                        .lineLimit(1)
+                    Text("mph").font(.caption2).foregroundStyle(.secondary)
+                }
+
+                // Heart rate — second most important while skiing, so it's nearly as large as speed.
+                // Always shown (as "--" until the first reading) so the layout doesn't jump.
+                HStack(alignment: .firstTextBaseline, spacing: 4) {
+                    Image(systemName: "heart.fill")
+                        .font(.system(size: 20))
+                        .foregroundStyle(manager.heartRate > 0 ? .red : .gray)
+                    Text(manager.heartRate > 0 ? "\(Int(manager.heartRate))" : "--")
+                        .font(.system(size: 40, weight: .bold, design: .rounded))
+                        .foregroundStyle(manager.heartRate > 0 ? .red : .gray)
+                        .minimumScaleFactor(0.6)
+                        .lineLimit(1)
+                    Text("bpm").font(.caption2).foregroundStyle(.secondary)
+                }
+                .accessibilityElement(children: .combine)
+                .accessibilityLabel("Heart rate")
+                .accessibilityValue(manager.heartRate > 0 ? "\(Int(manager.heartRate)) beats per minute" : "not available yet")
+
+                HStack {
+                    stat(String(format: "%.2f", manager.distanceKm * 0.621371), "mi")
+                    stat(clock(manager.elapsedSeconds), "time")
+                }
+
+                if manager.locationDenied {
+                    Label("Location is off", systemImage: "location.slash.fill")
+                        .font(.caption2.weight(.semibold))
+                        .foregroundStyle(.orange)
+                }
+
+                if manager.phase == .paused {
+                    Text("PAUSED").font(.caption2.weight(.semibold)).foregroundStyle(.orange)
+                }
+
+                Button {
+                    if manager.phase == .paused { manager.resume() } else { manager.pause() }
+                } label: {
+                    Label(manager.phase == .paused ? "Resume" : "Pause",
+                          systemImage: manager.phase == .paused ? "play.fill" : "pause.fill")
+                }
+                .disabled(manager.phase == .ending)
+
+                Button(role: .destructive) {
+                    confirmingEnd = true
+                } label: {
+                    Text("End")
+                }
+                .disabled(manager.phase == .ending)
+            }
+            .padding(.horizontal, 4)
+        }
+        .confirmationDialog("End session?", isPresented: $confirmingEnd, titleVisibility: .visible) {
+            if manager.hasMovement {
+                Button("Save & End") { Task { await manager.end(save: true) } }
+                Button("Discard", role: .destructive) { confirmingDiscard = true }
+            } else {
+                Button("End", role: .destructive) { Task { await manager.end(save: false) } }
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            if !manager.hasMovement { Text("No movement was recorded, so nothing will be saved.") }
+        }
+        .alert("Discard this session?", isPresented: $confirmingDiscard) {
+            Button("Discard", role: .destructive) { Task { await manager.end(save: false) } }
+            Button("Keep", role: .cancel) {}
+        } message: {
+            Text("\(clock(manager.elapsedSeconds)) and \(String(format: "%.2f", manager.distanceKm * 0.621371)) mi will be lost.")
+        }
+    }
+
+    // MARK: - Idle
+
+    private var idleView: some View {
+        ScrollView {
+            VStack(spacing: 8) {
+                Image(systemName: "figure.skiing.crosscountry")
+                    .font(.title2)
+                    .foregroundStyle(.green)
+                Text("JSTF Trails").font(.headline)
+
+                Button {
+                    Task { await manager.start() }
+                } label: {
+                    Label("Start", systemImage: "play.fill").font(.body.bold())
+                }
+                .tint(.green)
+                .disabled(manager.phase == .starting)
+
+                if let result = manager.lastResult {
+                    Text(result).font(.caption2).foregroundStyle(.secondary).multilineTextAlignment(.center)
+                }
+                if outbox.pendingCount > 0 {
+                    Label("\(outbox.pendingCount) waiting for iPhone", systemImage: "iphone.and.arrow.forward")
+                        .font(.caption2)
+                        .foregroundStyle(.orange)
+                }
+                if let error = manager.errorMessage {
+                    Text(error).font(.caption2).foregroundStyle(.red).multilineTextAlignment(.center)
+                }
+            }
+            .padding(.horizontal, 4)
+        }
+    }
+
+    // MARK: - Pieces
+
+    private func stat(_ value: String, _ label: String) -> some View {
+        VStack(spacing: 2) {
+            Text(value).font(.system(size: 17, weight: .semibold, design: .rounded)).minimumScaleFactor(0.6).lineLimit(1)
+            Text(label).font(.system(size: 10)).foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity)
+    }
+
+    private func clock(_ seconds: Double) -> String {
+        let h = Int(seconds) / 3600
+        let m = (Int(seconds) % 3600) / 60
+        let s = Int(seconds) % 60
+        return h > 0 ? String(format: "%d:%02d:%02d", h, m, s) : String(format: "%d:%02d", m, s)
+    }
+}

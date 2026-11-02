@@ -1,0 +1,300 @@
+import Foundation
+import HealthKit
+import CoreLocation
+import Observation
+
+/// Records a ski session on the Watch by itself: a HealthKit cross-country-skiing workout (which
+/// keeps the app running with the screen off and records heart rate and calories), plus our own
+/// GPS track. When it ends, the workout goes to Health and the session goes to the iPhone.
+@MainActor
+@Observable
+final class WorkoutManager: NSObject {
+    enum Phase { case idle, starting, running, paused, ending }
+
+    private(set) var phase: Phase = .idle
+    private(set) var elapsedSeconds = 0.0
+    private(set) var distanceKm = 0.0
+    private(set) var currentSpeedMph = 0.0
+    private(set) var maxSpeedMph = 0.0
+    private(set) var heartRate = 0.0
+    /// Shown on the idle screen after a session, e.g. "0.91 mi saved — sending to iPhone".
+    private(set) var lastResult: String?
+    private(set) var errorMessage: String?
+    /// True when the user has turned off location for this app, so nothing can be recorded.
+    private(set) var locationDenied = false
+
+    var isActive: Bool { phase == .running || phase == .paused }
+    /// Sessions with less movement than this aren't worth saving (matches the phone).
+    var hasMovement: Bool { distanceKm >= 0.03 }
+
+    @ObservationIgnored private let healthStore = HKHealthStore()
+    @ObservationIgnored private var session: HKWorkoutSession?
+    @ObservationIgnored private var builder: HKLiveWorkoutBuilder?
+    @ObservationIgnored private var routeBuilder: HKWorkoutRouteBuilder?
+    @ObservationIgnored private let locationManager = CLLocationManager()
+    @ObservationIgnored private var points: [WatchTrackPoint] = []
+    @ObservationIgnored private var lastLocation: CLLocation?
+    @ObservationIgnored private var startDate: Date?
+    /// Moving time banked before `resumeDate`; elapsed = accumulated + time since `resumeDate`.
+    @ObservationIgnored private var accumulatedSeconds = 0.0
+    @ObservationIgnored private var resumeDate: Date?
+    @ObservationIgnored private var timer: Timer?
+
+    /// Below this speed (m/s) a fix is drift only if it also stays within GPS noise.
+    /// (Same rule as the phone's `GPSDriftFilter`.)
+    private static let stationarySpeedMps = 0.5
+
+    override init() {
+        super.init()
+        locationManager.delegate = self
+        locationManager.desiredAccuracy = kCLLocationAccuracyBest
+        locationManager.distanceFilter = 5
+        locationManager.activityType = .fitness
+    }
+
+    // MARK: - Controls
+
+    func start() async {
+        guard phase == .idle else { return }
+        phase = .starting
+        errorMessage = nil
+        lastResult = nil
+        resetStats()
+
+        locationManager.requestWhenInUseAuthorization()
+        updateLocationAuthorization()
+        await startWorkout()
+
+        let now = Date()
+        startDate = now
+        resumeDate = now
+        phase = .running
+        locationManager.startUpdatingLocation()
+        timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
+            Task { @MainActor [weak self] in self?.tick() }
+        }
+    }
+
+    func pause() {
+        guard phase == .running, let resume = resumeDate else { return }
+        accumulatedSeconds += Date().timeIntervalSince(resume)
+        elapsedSeconds = accumulatedSeconds
+        resumeDate = nil
+        phase = .paused
+        currentSpeedMph = 0
+        session?.pause()
+        locationManager.stopUpdatingLocation()
+    }
+
+    func resume() {
+        guard phase == .paused else { return }
+        resumeDate = Date()
+        lastLocation = nil   // don't count the straight line between where we paused and resumed
+        phase = .running
+        session?.resume()
+        locationManager.startUpdatingLocation()
+    }
+
+    /// Ends the session. When `save` is true and there was movement, the workout is saved to Health
+    /// and the session is queued for the iPhone; otherwise everything is discarded.
+    func end(save: Bool) async {
+        guard isActive, let startDate else { return }
+        if phase == .running, let resume = resumeDate {
+            accumulatedSeconds += Date().timeIntervalSince(resume)
+        }
+        elapsedSeconds = accumulatedSeconds
+        phase = .ending
+        timer?.invalidate()
+        timer = nil
+        locationManager.stopUpdatingLocation()
+
+        let endDate = Date()
+        let keep = save && hasMovement && points.count >= 2
+        session?.end()
+        await finishWorkout(keep: keep, from: startDate, to: endDate)
+
+        if keep {
+            let payload = WatchSessionPayload(
+                id: UUID(), startDate: startDate, endDate: endDate,
+                elapsedSeconds: elapsedSeconds, distanceKm: distanceKm,
+                maxSpeedMph: maxSpeedMph, points: points
+            )
+            do {
+                try SessionOutbox.shared.enqueue(payload)
+                lastResult = String(format: "%.2f mi saved — sending to iPhone", distanceKm * 0.621371)
+            } catch {
+                errorMessage = "Couldn't queue the session for your iPhone."
+            }
+        } else {
+            lastResult = save ? "No movement recorded — nothing saved" : "Session discarded"
+        }
+        session = nil
+        builder = nil
+        routeBuilder = nil
+        resetStats()
+        phase = .idle
+    }
+
+    // MARK: - HealthKit workout
+
+    /// Starts the workout. If HealthKit isn't available or permission is denied, recording
+    /// carries on without a workout so the session itself isn't lost.
+    private func startWorkout() async {
+        guard HKHealthStore.isHealthDataAvailable() else {
+            errorMessage = "Health isn't available — recording without a workout."
+            return
+        }
+        do {
+            var share: Set<HKSampleType> = [HKObjectType.workoutType(), HKSeriesType.workoutRoute()]
+            if #available(watchOS 11, *) { share.insert(HKQuantityType(.distanceCrossCountrySkiing)) }
+            let read: Set<HKObjectType> = [HKQuantityType(.heartRate), HKQuantityType(.activeEnergyBurned)]
+            try await healthStore.requestAuthorization(toShare: share, read: read)
+
+            let configuration = HKWorkoutConfiguration()
+            configuration.activityType = .crossCountrySkiing
+            configuration.locationType = .outdoor
+
+            let session = try HKWorkoutSession(healthStore: healthStore, configuration: configuration)
+            let builder = session.associatedWorkoutBuilder()
+            builder.dataSource = HKLiveWorkoutDataSource(healthStore: healthStore, workoutConfiguration: configuration)
+            session.delegate = self
+            builder.delegate = self
+            self.session = session
+            self.builder = builder
+            routeBuilder = HKWorkoutRouteBuilder(healthStore: healthStore, device: nil)
+
+            let start = Date()
+            session.startActivity(with: start)
+            try await builder.beginCollection(at: start)
+        } catch {
+            session = nil
+            builder = nil
+            routeBuilder = nil
+            errorMessage = "Couldn't start a Health workout — recording without one."
+        }
+    }
+
+    private func finishWorkout(keep: Bool, from start: Date, to end: Date) async {
+        guard let builder else { return }
+        do {
+            try await builder.endCollection(at: end)
+            guard keep else {
+                builder.discardWorkout()
+                return
+            }
+            if #available(watchOS 11, *) {
+                let distance = HKQuantitySample(
+                    type: HKQuantityType(.distanceCrossCountrySkiing),
+                    quantity: HKQuantity(unit: .meter(), doubleValue: distanceKm * 1000),
+                    start: start, end: end
+                )
+                try? await builder.addSamples([distance])
+            }
+            if let workout = try await builder.finishWorkout() {
+                _ = try? await routeBuilder?.finishRoute(with: workout, metadata: nil)
+            }
+        } catch {
+            // The session itself is still sent to the phone.
+            errorMessage = "Couldn't save the workout to Health."
+            builder.discardWorkout()
+        }
+    }
+
+    // MARK: - Stats
+
+    private func resetStats() {
+        elapsedSeconds = 0
+        distanceKm = 0
+        currentSpeedMph = 0
+        maxSpeedMph = 0
+        heartRate = 0
+        points = []
+        lastLocation = nil
+        startDate = nil
+        resumeDate = nil
+        accumulatedSeconds = 0
+    }
+
+    private func updateLocationAuthorization() {
+        let status = locationManager.authorizationStatus
+        locationDenied = (status == .denied || status == .restricted)
+    }
+
+    private func tick() {
+        guard phase == .running, let resume = resumeDate else { return }
+        elapsedSeconds = accumulatedSeconds + Date().timeIntervalSince(resume)
+    }
+
+    private func handle(_ location: CLLocation) {
+        guard phase == .running, location.horizontalAccuracy >= 0, location.horizontalAccuracy < 20 else { return }
+        // When updates start, iOS can deliver a cached fix from before the session began.
+        if let startDate, location.timestamp < startDate.addingTimeInterval(-5) { return }
+
+        // Ignore GPS drift while standing still (same rule as the phone).
+        let delta = lastLocation.map { $0.distance(from: location) }
+        if let delta, location.speed < Self.stationarySpeedMps, delta < max(5, location.horizontalAccuracy) {
+            currentSpeedMph = 0
+            return
+        }
+
+        points.append(WatchTrackPoint(
+            latitude: location.coordinate.latitude,
+            longitude: location.coordinate.longitude,
+            altitude: location.altitude,
+            speed: location.speed,
+            timestamp: location.timestamp
+        ))
+        let speedMph = max(0, location.speed) * 2.23694
+        currentSpeedMph = speedMph
+        maxSpeedMph = max(maxSpeedMph, speedMph)
+        distanceKm += (delta ?? 0) / 1000
+        lastLocation = location
+
+        routeBuilder?.insertRouteData([location]) { _, _ in }
+    }
+}
+
+// MARK: - HealthKit delegates
+
+extension WorkoutManager: HKWorkoutSessionDelegate {
+    nonisolated func workoutSession(
+        _ workoutSession: HKWorkoutSession,
+        didChangeTo toState: HKWorkoutSessionState,
+        from fromState: HKWorkoutSessionState,
+        date: Date
+    ) {}
+
+    nonisolated func workoutSession(_ workoutSession: HKWorkoutSession, didFailWithError error: Error) {
+        Task { @MainActor in self.errorMessage = "The Health workout stopped unexpectedly." }
+    }
+}
+
+extension WorkoutManager: HKLiveWorkoutBuilderDelegate {
+    nonisolated func workoutBuilderDidCollectEvent(_ workoutBuilder: HKLiveWorkoutBuilder) {}
+
+    nonisolated func workoutBuilder(_ workoutBuilder: HKLiveWorkoutBuilder, didCollectDataOf collectedTypes: Set<HKSampleType>) {
+        let heartRateType = HKQuantityType(.heartRate)
+        guard collectedTypes.contains(heartRateType),
+              let bpm = workoutBuilder.statistics(for: heartRateType)?
+                .mostRecentQuantity()?
+                .doubleValue(for: HKUnit.count().unitDivided(by: .minute()))
+        else { return }
+        Task { @MainActor in self.heartRate = bpm }
+    }
+}
+
+// MARK: - Location
+
+extension WorkoutManager: CLLocationManagerDelegate {
+    nonisolated func locationManager(_ manager: CLLocationManager, didUpdateLocations locations: [CLLocation]) {
+        Task { @MainActor in
+            for location in locations { self.handle(location) }
+        }
+    }
+
+    nonisolated func locationManager(_ manager: CLLocationManager, didFailWithError error: Error) {}
+
+    nonisolated func locationManagerDidChangeAuthorization(_ manager: CLLocationManager) {
+        Task { @MainActor in self.updateLocationAuthorization() }
+    }
+}

@@ -1,0 +1,56 @@
+# JSTF Season Tracker
+
+An iPhone and Apple Watch app for recording cross-country ski sessions on the Jackson Ski Touring
+Foundation (JSTF) trail network in Jackson, New Hampshire, and tracking which trails you have
+skied each season.
+
+> **Status:** a personal project, still in development.
+
+## What it does
+
+- **Record a session** on the iPhone or, on its own, on the Apple Watch (GPS route, distance,
+  speed, heart rate; pause/resume; keeps recording with the screen off).
+- **Trail credit.** Recorded routes are matched against the trail map. A trail counts as skied
+  once you have covered at least 25% of it (or 500 m, whichever is smaller).
+- **Season checklist** with per-trail counts, manual adjustments, search and difficulty filters.
+- **Trail map** that fades the trails you have already skied, plus a live map during a session for
+  checking trail names at crossings.
+- **Session history** with a route replay, GPX export and a shareable summary card.
+- **Apple Health.** Sessions recorded on the Watch are saved as cross-country-skiing workouts.
+
+## Requirements
+
+- Xcode 27 or later; iOS 17+ and watchOS 10+.
+- To run on a device you need your own Apple developer team. Set it under **Signing &
+  Capabilities** for both the `JSTFTrails` and `JSTFTrailsWatch` targets. The Watch app uses the
+  HealthKit capability.
+
+## Build and test
+
+1. Open `JSTFTrails.xcodeproj`.
+2. Select the **JSTFTrails** scheme and an iPhone simulator, then run (⌘R).
+3. Run the unit tests with ⌘U (on a simulator).
+
+The Watch app is the **JSTFTrailsWatch** scheme. Note that Watch-to-iPhone file transfer is not
+supported in the simulator; it needs real, paired devices.
+
+## Project layout
+
+| Folder | Contents |
+|---|---|
+| `JSTFTrails/` | The iPhone app (SwiftUI, SwiftData, MapKit) |
+| `JSTFTrailsWatch/` | The Apple Watch app (HealthKit workout, GPS, WatchConnectivity) |
+| `JSTFTrailsTests/` | Unit tests (Swift Testing) |
+
+## Data and credits
+
+- **Trail data** (`JSTFTrails/Resources/jstf_trails.geojson`) is derived from
+  [OpenStreetMap](https://www.openstreetmap.org/copyright) data, © OpenStreetMap contributors, and
+  is available under the [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/).
+  The MIT license below covers the source code; the trail data remains under the ODbL.
+- Trail names and numbering follow the JSTF trail system.
+- Maps are provided by Apple Maps.
+
+## License
+
+The source code is released under the [MIT License](LICENSE).

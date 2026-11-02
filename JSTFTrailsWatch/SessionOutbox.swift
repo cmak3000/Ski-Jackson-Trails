@@ -1,0 +1,77 @@
+import Foundation
+import WatchConnectivity
+import Observation
+
+/// Holds finished sessions until the iPhone has confirmed it received them.
+///
+/// A session is written to disk first, then queued for transfer. WatchConnectivity delivers
+/// queued files in the background, even when the phone is out of range at the time. The file is
+/// only deleted once the transfer reports success; after a failure, a relaunch, or the phone
+/// becoming reachable, anything still on disk is sent again (the phone ignores duplicates).
+@MainActor
+@Observable
+final class SessionOutbox: NSObject, WCSessionDelegate {
+    static let shared = SessionOutbox()
+
+    /// Sessions saved on the Watch that the iPhone hasn't confirmed yet.
+    private(set) var pendingCount = 0
+
+    @ObservationIgnored private let folder = URL.documentsDirectory
+        .appending(path: "Outbox", directoryHint: .isDirectory)
+
+    private override init() {
+        super.init()
+        pendingCount = pendingFiles().count
+    }
+
+    func activate() {
+        guard WCSession.isSupported() else { return }
+        WCSession.default.delegate = self
+        WCSession.default.activate()
+    }
+
+    /// Saves the session to disk and queues it for the phone.
+    func enqueue(_ payload: WatchSessionPayload) throws {
+        try FileManager.default.createDirectory(at: folder, withIntermediateDirectories: true)
+        let url = folder.appending(path: "\(payload.id.uuidString).json")
+        try JSONEncoder().encode(payload).write(to: url, options: .atomic)
+        pendingCount = pendingFiles().count
+        sendPending()
+    }
+
+    /// Queues every saved session that isn't already being transferred.
+    func sendPending() {
+        guard WCSession.isSupported(), WCSession.default.activationState == .activated else { return }
+        let inFlight = Set(WCSession.default.outstandingFileTransfers.map { $0.file.fileURL.lastPathComponent })
+        for url in pendingFiles() where !inFlight.contains(url.lastPathComponent) {
+            WCSession.default.transferFile(url, metadata: ["kind": "session"])
+        }
+    }
+
+    private func pendingFiles() -> [URL] {
+        let files = (try? FileManager.default.contentsOfDirectory(at: folder, includingPropertiesForKeys: nil)) ?? []
+        return files.filter { $0.pathExtension == "json" }
+    }
+
+    private func removeFile(named name: String) {
+        try? FileManager.default.removeItem(at: folder.appending(path: name))
+        pendingCount = pendingFiles().count
+    }
+
+    // MARK: - WCSessionDelegate
+
+    nonisolated func session(_ session: WCSession, activationDidCompleteWith state: WCSessionActivationState, error: Error?) {
+        Task { @MainActor in self.sendPending() }
+    }
+
+    nonisolated func sessionReachabilityDidChange(_ session: WCSession) {
+        Task { @MainActor in self.sendPending() }
+    }
+
+    nonisolated func session(_ session: WCSession, didFinish fileTransfer: WCSessionFileTransfer, error: Error?) {
+        // On failure the file stays on disk and is sent again later.
+        guard error == nil else { return }
+        let name = fileTransfer.file.fileURL.lastPathComponent
+        Task { @MainActor in self.removeFile(named: name) }
+    }
+}

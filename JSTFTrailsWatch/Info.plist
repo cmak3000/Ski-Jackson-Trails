@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CFBundleDisplayName</key>
+	<string>JSTF Trails</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
+	<key>CFBundleIdentifier</key>
+	<string>com.kleinc.JSTFTrails.watchkitapp</string>
+	<key>CFBundleName</key>
+	<string>JSTF Trails</string>
+	<key>CFBundleShortVersionString</key>
+	<string>1.0</string>
+	<key>CFBundleVersion</key>
+	<string>1</string>
+	<key>NSHealthShareUsageDescription</key>
+	<string>JSTF Trails reads your heart rate during ski sessions to show it on your watch.</string>
+	<key>NSHealthUpdateUsageDescription</key>
+	<string>JSTF Trails can save your ski sessions as workouts to Health.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>JSTF Trails uses your location to record your route, distance and speed while you ski.</string>
+	<key>WKApplication</key>
+	<true/>
+	<key>WKBackgroundModes</key>
+	<array>
+		<string>workout-processing</string>
+	</array>
+	<key>WKCompanionAppBundleIdentifier</key>
+	<string>com.kleinc.JSTFTrails</string>
+	<key>WKRunsIndependentlyOfCompanionApp</key>
+	<true/>
+</dict>
+</plist>

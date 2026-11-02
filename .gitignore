@@ -1,0 +1,20 @@
+# macOS
+.DS_Store
+
+# Xcode
+xcuserdata/
+*.xcuserstate
+DerivedData/
+build/
+*.xcresult
+
+# Local-only files (not part of the app)
+_to_delete/
+# Stale XcodeGen spec from the project's first version; it no longer matches the Xcode project.
+project.yml
+# JSTF's official trail map PDF — not ours to redistribute.
+JSTF-trailsmap2025-3.pdf
+
+# Secrets — never commit (e.g. the Strava API client secret)
+Secrets.xcconfig
+*.secret

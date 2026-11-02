@@ -1,0 +1,28 @@
+import Foundation
+
+/// A GPS fix, in the same JSON shape as the phone's `TrackPoint`.
+struct WatchTrackPoint: Codable, Equatable {
+    let latitude: Double
+    let longitude: Double
+    let altitude: Double
+    let speed: Double       // m/s, negative means invalid
+    let timestamp: Date
+}
+
+/// A finished session, as sent to the phone.
+///
+/// The phone has its own copy of this definition (`WatchSessionPayload` in the phone target)
+/// because the two targets don't share source files. The JSON is the contract: keep these
+/// property names and types identical to the phone's. Dates use the default encoding
+/// (seconds since 2001-01-01). `WatchSessionImporterTests` on the phone pins the format.
+struct WatchSessionPayload: Codable, Equatable {
+    /// Becomes `Session.id` on the phone, so re-delivery never creates a duplicate.
+    var id: UUID
+    var startDate: Date
+    var endDate: Date
+    /// Moving (unpaused) time, as shown on the Watch.
+    var elapsedSeconds: Double
+    var distanceKm: Double
+    var maxSpeedMph: Double
+    var points: [WatchTrackPoint]
+}
