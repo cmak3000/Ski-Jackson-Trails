@@ -24,6 +24,10 @@ struct DashboardView: View {
     @State private var selectedSession: Session?
     @State private var searchText = ""
     @State private var showingAbout = false
+    @State private var goals = SeasonGoals()
+    @State private var editingGoals = false
+    /// Climb per session (meters), worked out in the background the first time it is needed.
+    @State private var climbBySession: [UUID: Double] = [:]
 
     /// Displayed "times skied" = auto-detected sessions + manual adjustment (≥ 0).
     private func displayedCount(_ name: String) -> Int {
@@ -54,9 +58,28 @@ struct DashboardView: View {
         let excludedNames = self.excludedNames
         let seasonTrailCount = counts.filter { !excludedNames.contains($0.key) && $0.value > 0 }.count
 
+        let climbMeters = seasonSessions.reduce(0) { $0 + (climbBySession[$1.id] ?? 0) }
+        let stats = seasonSessions.map { session in
+            SessionStat(
+                date: session.date, distanceKm: session.distanceKm,
+                climbMeters: climbBySession[session.id] ?? 0,
+                trailNames: Set(TrailDataService.shared.namedTrails(forSegmentIDs: session.trailIDs).map(\.name))
+                    .subtracting(excludedNames))
+        }
+        let isCurrentSeason = selectedSeason == .current
+
         NavigationStack {
             List {
                 statsSection(trailCount: seasonTrailCount)
+                SeasonGoalsSection(
+                    progress: GoalProgress.all(
+                        goals: goals, trails: seasonTrailCount, distanceKm: totalDistanceKm,
+                        climbMeters: climbMeters, sessions: seasonSessions.count),
+                    onEdit: { editingGoals = true })
+                SeasonChartsSection(
+                    weeks: SeasonStats.weeklyTotals(stats, through: isCurrentSeason ? Date() : (stats.map(\.date).max() ?? Date())),
+                    trailPoints: SeasonStats.trailsOverTime(stats),
+                    trailTotal: TrailDataService.shared.namedTrails.count - excludedNames.count)
                 TrailProgressList(
                     counts: counts,
                     excludedNames: excludedNames,
@@ -89,6 +112,15 @@ struct DashboardView: View {
                 ToolbarItem(placement: .topBarTrailing) { seasonPicker }
             }
             .sheet(isPresented: $showingAbout) { AboutView() }
+            .sheet(isPresented: $editingGoals) {
+                GoalsEditorSheet(season: selectedSeason, goals: goals) { newGoals in
+                    goals = newGoals
+                    newGoals.save(for: selectedSeason)
+                }
+            }
+            .onAppear { goals = SeasonGoals.load(for: selectedSeason) }
+            .onChange(of: selectedSeason) { _, season in goals = SeasonGoals.load(for: season) }
+            .task(id: seasonSessions.map(\.id)) { await loadClimbs() }
             .sheet(item: $editTarget) { target in
                 TrailActionSheet(
                     name: target.name,
@@ -103,6 +135,24 @@ struct DashboardView: View {
                 )
             }
         }
+    }
+
+    // MARK: - Climb
+
+    /// Works out the climb of any session in the season that isn't known yet, off the main thread
+    /// (it decodes the route and looks up the ground height at every point).
+    private func loadClimbs() async {
+        let missing = seasonSessions
+            .filter { climbBySession[$0.id] == nil }
+            .map { ($0.id, $0.trackPointsData) }
+        guard !missing.isEmpty else { return }
+        let computed = await Task.detached(priority: .utility) {
+            missing.map { id, data -> (UUID, Double) in
+                let points = (try? JSONDecoder().decode([TrackPoint].self, from: data)) ?? []
+                return (id, ElevationGain.compute(from: points).gainMeters)
+            }
+        }.value
+        for (id, climb) in computed { climbBySession[id] = climb }
     }
 
     // MARK: - Marking

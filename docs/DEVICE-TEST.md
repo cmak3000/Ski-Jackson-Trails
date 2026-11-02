@@ -65,6 +65,12 @@ real JSTF trail (at least 25% of it, or 500 m).
 - [ ] Season tab: the session appears under recent sessions; counts per trail went up.
 - [ ] Open the session: replay, share image, GPX export all work. Open the GPX in another app
       (for example Files, Strava's upload page): the track is complete.
+- [ ] **Season Goals:** on the Season tab tap "Set a season goal", switch on goals (trails, distance,
+      climb, days skied), set values, Save. Each goal shows a bar that fills as you ski; a met goal
+      shows a green check. Goals are per season; switching seasons shows that season's goals.
+- [ ] **Season Charts:** the Distance, Climb and Trails tabs show weekly bars and the trail count
+      line for your recorded sessions; weeks with no skiing show as gaps. Climb for old sessions
+      fills in after a moment. Everything follows the Units setting.
 - [ ] A trail's count can be adjusted by hand (+/−) and excluded for the season.
 - [ ] **Re-detect Trails** (History menu) runs and reports a summary.
 - [ ] About (info button, top left of Season): version, credits, links open; donation link opens

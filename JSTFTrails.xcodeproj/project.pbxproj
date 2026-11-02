@@ -65,6 +65,9 @@
 		D0C0FFEE0000000000000033 /* SessionActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0C0FFEE0000000000000021 /* SessionActivityAttributes.swift */; };
 		D0C0FFEE0000000000000042 /* SessionPauseIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0C0FFEE0000000000000041 /* SessionPauseIntent.swift */; };
 		D0C0FFEE0000000000000043 /* SessionPauseIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0C0FFEE0000000000000041 /* SessionPauseIntent.swift */; };
+		D0C0FFEE0000000000000052 /* ElevationGain.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0C0FFEE0000000000000051 /* ElevationGain.swift */; };
+		D0C0FFEE0000000000000062 /* TerrainElevation.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0C0FFEE0000000000000061 /* TerrainElevation.swift */; };
+		D0C0FFEE0000000000000064 /* terrain.pack in Resources */ = {isa = PBXBuildFile; fileRef = D0C0FFEE0000000000000063 /* terrain.pack */; };
 		D7D30E0B359FB5D2274C6172 /* jstf_trails.geojson in Resources */ = {isa = PBXBuildFile; fileRef = 29F1FDBA80ED5A2C3FD4E47A /* jstf_trails.geojson */; };
 		D939D87A6ACE3A579EF9E57D /* ActiveSessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EDF42C05F9D87D4D50E90982 /* ActiveSessionView.swift */; };
 		DA85BE40FB8C968B1E7A974E /* SessionTracker.swift in Sources */ = {isa = PBXBuildFile; fileRef = 29B2FD48241960634F560EED /* SessionTracker.swift */; };
@@ -72,9 +75,10 @@
 		F89BD9B8838F83581348E67B /* TrailDataService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E105E5CA599E2548CA9CCB5 /* TrailDataService.swift */; };
 		F92270CEC14597430002F967 /* TrailMark.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84AE5CE97F6DF7CAC6FB57E2 /* TrailMark.swift */; };
 		FECABD0DC89C0470DF5F4678 /* SessionSummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FEB28EEDE7C95A5CC82BF38 /* SessionSummaryView.swift */; };
-		D0C0FFEE0000000000000052 /* ElevationGain.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0C0FFEE0000000000000051 /* ElevationGain.swift */; };
-		D0C0FFEE0000000000000062 /* TerrainElevation.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0C0FFEE0000000000000061 /* TerrainElevation.swift */; };
-		D0C0FFEE0000000000000064 /* terrain.pack in Resources */ = {isa = PBXBuildFile; fileRef = D0C0FFEE0000000000000063 /* terrain.pack */; };
+		D0C0FFEE0000000000000071 /* SeasonGoals.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0C0FFEE0000000000000070 /* SeasonGoals.swift */; };
+		D0C0FFEE0000000000000073 /* SeasonStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0C0FFEE0000000000000072 /* SeasonStats.swift */; };
+		D0C0FFEE0000000000000075 /* SeasonGoalsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0C0FFEE0000000000000074 /* SeasonGoalsView.swift */; };
+		D0C0FFEE0000000000000077 /* SeasonChartsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0C0FFEE0000000000000076 /* SeasonChartsView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -182,11 +186,15 @@
 		D0C0FFEE0000000000000022 /* SessionLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionLiveActivity.swift; sourceTree = "<group>"; };
 		D0C0FFEE0000000000000023 /* HealthWorkoutSaver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthWorkoutSaver.swift; sourceTree = "<group>"; };
 		D0C0FFEE0000000000000041 /* SessionPauseIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionPauseIntent.swift; sourceTree = "<group>"; };
-		EDF42C05F9D87D4D50E90982 /* ActiveSessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActiveSessionView.swift; sourceTree = "<group>"; };
-		F7131AB96A0AB2DB7B1C4F1A /* Session.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Session.swift; sourceTree = "<group>"; };
 		D0C0FFEE0000000000000051 /* ElevationGain.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ElevationGain.swift; sourceTree = "<group>"; };
 		D0C0FFEE0000000000000061 /* TerrainElevation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TerrainElevation.swift; sourceTree = "<group>"; };
 		D0C0FFEE0000000000000063 /* terrain.pack */ = {isa = PBXFileReference; lastKnownFileType = file; path = terrain.pack; sourceTree = "<group>"; };
+		EDF42C05F9D87D4D50E90982 /* ActiveSessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActiveSessionView.swift; sourceTree = "<group>"; };
+		F7131AB96A0AB2DB7B1C4F1A /* Session.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Session.swift; sourceTree = "<group>"; };
+		D0C0FFEE0000000000000070 /* SeasonGoals.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeasonGoals.swift; sourceTree = "<group>"; };
+		D0C0FFEE0000000000000072 /* SeasonStats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeasonStats.swift; sourceTree = "<group>"; };
+		D0C0FFEE0000000000000074 /* SeasonGoalsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeasonGoalsView.swift; sourceTree = "<group>"; };
+		D0C0FFEE0000000000000076 /* SeasonChartsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeasonChartsView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -296,6 +304,8 @@
 				59E3CF874A62310BE246FBAE /* DashboardView.swift */,
 				BD9B71A67DAFF1F27DDD0CC3 /* TrailProgressList.swift */,
 				D0C0FFEE0000000000000005 /* AboutView.swift */,
+				D0C0FFEE0000000000000074 /* SeasonGoalsView.swift */,
+				D0C0FFEE0000000000000076 /* SeasonChartsView.swift */,
 				ABC77E59309653B500633399 /* SessionHistoryView.swift */,
 			);
 			path = Dashboard;
@@ -371,6 +381,8 @@
 				D0C0FFEE0000000000000041 /* SessionPauseIntent.swift */,
 				D0C0FFEE0000000000000051 /* ElevationGain.swift */,
 				D0C0FFEE0000000000000061 /* TerrainElevation.swift */,
+				D0C0FFEE0000000000000070 /* SeasonGoals.swift */,
+				D0C0FFEE0000000000000072 /* SeasonStats.swift */,
 				D0C0FFEE0000000000000011 /* Units.swift */,
 				C0DE00000000000000000002 /* Season.swift */,
 				C0DE00000000000000000004 /* SeasonLog.swift */,
@@ -594,6 +606,10 @@
 				D0C0FFEE0000000000000042 /* SessionPauseIntent.swift in Sources */,
 				D0C0FFEE0000000000000052 /* ElevationGain.swift in Sources */,
 				D0C0FFEE0000000000000062 /* TerrainElevation.swift in Sources */,
+				D0C0FFEE0000000000000071 /* SeasonGoals.swift in Sources */,
+				D0C0FFEE0000000000000073 /* SeasonStats.swift in Sources */,
+				D0C0FFEE0000000000000075 /* SeasonGoalsView.swift in Sources */,
+				D0C0FFEE0000000000000077 /* SeasonChartsView.swift in Sources */,
 				D0C0FFEE0000000000000031 /* SessionLiveActivity.swift in Sources */,
 				D0C0FFEE0000000000000032 /* HealthWorkoutSaver.swift in Sources */,
 				D0C0FFEE0000000000000012 /* Units.swift in Sources */,
