@@ -58,6 +58,9 @@
 		F89BD9B8838F83581348E67B /* TrailDataService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9E105E5CA599E2548CA9CCB5 /* TrailDataService.swift */; };
 		F92270CEC14597430002F967 /* TrailMark.swift in Sources */ = {isa = PBXBuildFile; fileRef = 84AE5CE97F6DF7CAC6FB57E2 /* TrailMark.swift */; };
 		FECABD0DC89C0470DF5F4678 /* SessionSummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FEB28EEDE7C95A5CC82BF38 /* SessionSummaryView.swift */; };
+		D0C0FFEE0000000000000002 /* PrivacyInfo.xcprivacy in Resources */ = {isa = PBXBuildFile; fileRef = D0C0FFEE0000000000000001 /* PrivacyInfo.xcprivacy */; };
+		D0C0FFEE0000000000000004 /* PrivacyInfo.xcprivacy in Resources (Watch) */ = {isa = PBXBuildFile; fileRef = D0C0FFEE0000000000000003 /* PrivacyInfo.xcprivacy */; };
+		D0C0FFEE0000000000000006 /* AboutView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0C0FFEE0000000000000005 /* AboutView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -138,6 +141,9 @@
 		C8BA59372C8E366AACBBD20C /* WatchBridge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchBridge.swift; sourceTree = "<group>"; };
 		EDF42C05F9D87D4D50E90982 /* ActiveSessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActiveSessionView.swift; sourceTree = "<group>"; };
 		F7131AB96A0AB2DB7B1C4F1A /* Session.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Session.swift; sourceTree = "<group>"; };
+		D0C0FFEE0000000000000001 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		D0C0FFEE0000000000000003 /* PrivacyInfo.xcprivacy */ = {isa = PBXFileReference; lastKnownFileType = text.xml; path = PrivacyInfo.xcprivacy; sourceTree = "<group>"; };
+		D0C0FFEE0000000000000005 /* AboutView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AboutView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedRootGroup section */
@@ -188,6 +194,7 @@
 				ABC77E883097B41500633399 /* WatchSessionPayload.swift */,
 				ABC77E8A3097B41A00633399 /* SessionOutbox.swift */,
 				ABC77E8C3097B42E00633399 /* WorkoutManager.swift */,
+				D0C0FFEE0000000000000003 /* PrivacyInfo.xcprivacy */,
 				C0DE00000000000000000006 /* WatchSeasonStore.swift */,
 				C0DE00000000000000000008 /* WatchSeasonView.swift */,
 			);
@@ -222,6 +229,7 @@
 			children = (
 				59E3CF874A62310BE246FBAE /* DashboardView.swift */,
 				BD9B71A67DAFF1F27DDD0CC3 /* TrailProgressList.swift */,
+				D0C0FFEE0000000000000005 /* AboutView.swift */,
 				ABC77E59309653B500633399 /* SessionHistoryView.swift */,
 			);
 			path = Dashboard;
@@ -233,6 +241,7 @@
 				29F1FDBA80ED5A2C3FD4E47A /* jstf_trails.geojson */,
 				A1B2C3D4E5F60718293A4B5D /* topo_tiles.pack */,
 				B1C2D3E4F5A60718293A4B5D /* Assets.xcassets */,
+				D0C0FFEE0000000000000001 /* PrivacyInfo.xcprivacy */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -404,6 +413,7 @@
 				D7D30E0B359FB5D2274C6172 /* jstf_trails.geojson in Resources */,
 				A1B2C3D4E5F60718293A4B5C /* topo_tiles.pack in Resources */,
 				B1C2D3E4F5A60718293A4B5C /* Assets.xcassets in Resources */,
+				D0C0FFEE0000000000000002 /* PrivacyInfo.xcprivacy in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -419,6 +429,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				C0DE0000000000000000006E /* jstf_trails.geojson in Resources */,
+				D0C0FFEE0000000000000004 /* PrivacyInfo.xcprivacy in Resources (Watch) */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -459,6 +470,7 @@
 				440312316792460248BC1F74 /* MapViewRepresentable.swift in Sources */,
 				ABC77E543096539000633399 /* SessionGPXFile.swift in Sources */,
 				ABC77E853097B33600633399 /* WatchSessionImporter.swift in Sources */,
+				D0C0FFEE0000000000000006 /* AboutView.swift in Sources */,
 				C0DE00000000000000000064 /* Season.swift in Sources */,
 				C0DE00000000000000000066 /* SeasonLog.swift in Sources */,
 				6D63C47804E152ACDB5950F0 /* Session.swift in Sources */,

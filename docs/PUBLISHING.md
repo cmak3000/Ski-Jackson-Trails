@@ -14,8 +14,9 @@ Store. Tick items as they are done. Drafts of the two required web pages are in 
       category (suggested: Health & Fitness, or Sports).
 - [ ] **Free, paid or donation?** (A paid app needs the Paid Apps agreement and tax/bank details in
       App Store Connect.)
-- [ ] **Make the GitHub repository public?** Only needed for GitHub Pages (below) and open source.
-      Re-check the data and map rights first (see README, "Data and credits").
+- [ ] **Make the GitHub repository public** before release (planned). That also enables GitHub Pages
+      (below). Re-check the data and map rights first (see README, "Data and credits"); the JSTF map
+      PDF stays out of the repo.
 
 ## 2. Web pages Apple requires
 
@@ -63,11 +64,11 @@ Create the app at <https://appstoreconnect.apple.com> → Apps → +. Bundle ID 
       Workout processing (Watch)
 - [ ] Usage-description texts are accurate and user-friendly (location always/when in use, Health
       share and update) — they are shown to the user and read by the reviewer
-- [ ] **Privacy manifest** (`PrivacyInfo.xcprivacy`) for the app and the Watch app, declaring the
-      "required reason" APIs used (for example UserDefaults via `@AppStorage`, file timestamps).
-      Xcode warns during archive/validation if one is missing
-- [ ] Export compliance: add `ITSAppUsesNonExemptEncryption = NO` to Info.plist (the app uses no
-      custom encryption), so Apple does not ask on every upload
+- [x] **Privacy manifest** (`PrivacyInfo.xcprivacy`) for the app and the Watch app (done: tracking
+      off, no data collected, UserDefaults reason CA92.1). Re-check when adding features such as
+      Strava; Xcode also warns during archive/validation if something is missing
+- [x] Export compliance: `ITSAppUsesNonExemptEncryption = NO` is set in both Info.plists (the app
+      uses no custom encryption), so Apple does not ask on every upload
 - [ ] Remove the leftover development-only items: debug logging, test data
 - [ ] Archive (Product → Archive, destination "Any iOS Device") and **Validate App** before upload
 - [ ] Upload with Distribute App → App Store Connect; test the build through **TestFlight** on the
@@ -91,10 +92,11 @@ Paste something like this into "App Review Information → Notes":
 
 ## 6. In the app (credits and legal)
 
-- [ ] Show attribution in the app (for example an About screen): "Trail data © OpenStreetMap
-      contributors (ODbL); topographic map: USGS National Map; not affiliated with JSTF". The ODbL
-      requires visible credit. **(Not built yet.)**
-- [ ] Link the privacy policy and support pages from the app (an About / Settings screen)
+- [x] Attribution in the app: the About screen (info button, top left of the Season tab) shows the
+      OpenStreetMap (ODbL) and USGS credits and the "not affiliated with JSTF" notice
+- [ ] Link the privacy policy and support pages from the About screen: set `AppLinks.privacyPolicy`
+      and `AppLinks.support` in `AboutView.swift` once the pages are hosted (the links stay hidden
+      until then)
 - [ ] Health disclaimer if wanted: the app is not a medical device
 
 ## 7. After release

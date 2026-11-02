@@ -1,0 +1,64 @@
+import SwiftUI
+
+/// Where the privacy policy and support pages live, once they are hosted (see docs/PUBLISHING.md).
+/// While a link is nil the About screen simply leaves it out.
+enum AppLinks {
+    static let privacyPolicy: URL? = nil
+    static let support: URL? = nil
+    static let source = URL(string: "https://github.com/cmak3000/JSTF-Season-Tracker")
+    static let openStreetMapCopyright = URL(string: "https://www.openstreetmap.org/copyright")!
+    static let usgsNationalMap = URL(string: "https://www.usgs.gov/programs/national-geospatial-program/national-map")!
+}
+
+/// App version, independence notice, and the data credits the OpenStreetMap license requires.
+struct AboutView: View {
+    @Environment(\.dismiss) private var dismiss
+
+    private var version: String {
+        let info = Bundle.main.infoDictionary
+        let short = info?["CFBundleShortVersionString"] as? String ?? "1.0"
+        let build = info?["CFBundleVersion"] as? String ?? "1"
+        return "\(short) (\(build))"
+    }
+
+    var body: some View {
+        NavigationStack {
+            List {
+                Section {
+                    LabeledContent("JSTF Season Tracker", value: version)
+                    Text("An independent app. It is not made, endorsed or supported by the Jackson Ski Touring Foundation. For official trail conditions and maps, see the JSTF.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+
+                Section("Data and maps") {
+                    Text("Trail locations and names © OpenStreetMap contributors, available under the Open Database License.")
+                        .font(.footnote)
+                    Link("OpenStreetMap copyright", destination: AppLinks.openStreetMapCopyright)
+                    Text("Topographic map: USGS National Map (U.S. Geological Survey). Elevations: U.S. government data.")
+                        .font(.footnote)
+                    Link("USGS National Map", destination: AppLinks.usgsNationalMap)
+                }
+
+                Section("Privacy and support") {
+                    Text("Your sessions, routes and season checklist stay on your devices. The app has no accounts and collects no data.")
+                        .font(.footnote)
+                    if let privacy = AppLinks.privacyPolicy { Link("Privacy policy", destination: privacy) }
+                    if let support = AppLinks.support { Link("Support", destination: support) }
+                    if let source = AppLinks.source { Link("Source code (MIT license)", destination: source) }
+                }
+
+                Section {
+                    Text("Recorded distance, speed and heart rate are estimates for recreation and are not medical information.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+            }
+            .navigationTitle("About")
+            .navigationBarTitleDisplayMode(.inline)
+            .toolbar {
+                ToolbarItem(placement: .confirmationAction) { Button("Done") { dismiss() } }
+            }
+        }
+    }
+}

@@ -23,6 +23,7 @@ struct DashboardView: View {
     @State private var editTarget: EditTarget?
     @State private var selectedSession: Session?
     @State private var searchText = ""
+    @State private var showingAbout = false
 
     /// Displayed "times skied" = auto-detected sessions + manual adjustment (≥ 0).
     private func displayedCount(_ name: String) -> Int {
@@ -81,8 +82,13 @@ struct DashboardView: View {
             }
             .navigationTitle("Season Dashboard")
             .toolbar {
+                ToolbarItem(placement: .topBarLeading) {
+                    Button { showingAbout = true } label: { Image(systemName: "info.circle") }
+                        .accessibilityLabel("About")
+                }
                 ToolbarItem(placement: .topBarTrailing) { seasonPicker }
             }
+            .sheet(isPresented: $showingAbout) { AboutView() }
             .sheet(item: $editTarget) { target in
                 TrailActionSheet(
                     name: target.name,
