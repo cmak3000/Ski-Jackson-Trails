@@ -47,8 +47,8 @@ enum UnitSystem: String, CaseIterable, Identifiable, Sendable {
         number(speed(mph: mph), decimals, unit: withUnit ? speedUnit : nil)
     }
 
-    func elevationText(meters: Double) -> String {
-        number(elevation(meters: meters), 0, unit: elevationUnit)
+    func elevationText(meters: Double, withUnit: Bool = true) -> String {
+        number(elevation(meters: meters), 0, unit: withUnit ? elevationUnit : nil)
     }
 
     func elevationText(feet: Double) -> String {

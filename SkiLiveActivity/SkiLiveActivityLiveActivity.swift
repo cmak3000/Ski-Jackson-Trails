@@ -12,8 +12,7 @@ struct SkiLiveActivityLiveActivity: Widget {
                 stat(clock(context.state), context.state.isPaused ? "Paused" : "Time", large: true)
                 stat(context.state.distanceText, "Distance")
                 stat(context.state.speedText, "Speed")
-                Spacer(minLength: 4)
-                pauseButton(context.state)
+                stat(context.state.climbText, "Climb")
             }
             // Generous side padding keeps the first label clear of the rounded corners.
             .padding(.horizontal, 24)
@@ -35,6 +34,8 @@ struct SkiLiveActivityLiveActivity: Widget {
                         stat(context.state.distanceText, "Distance")
                         Spacer()
                         stat(context.state.speedText, "Speed")
+                        Spacer()
+                        stat(context.state.climbText, "Climb")
                         Spacer()
                         pauseButton(context.state)
                     }

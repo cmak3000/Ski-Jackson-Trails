@@ -13,6 +13,7 @@ struct SessionSummaryView: View {
         // groups the session's OSM segments into whole named trails.
         let points = session.trackPoints
         let skiedTrails = TrailDataService.shared.skiedTrails(forSegmentIDs: session.trailIDs)
+        let elevation = ElevationGain.compute(from: points)
 
         NavigationStack {
             ScrollView {
@@ -29,6 +30,10 @@ struct SessionSummaryView: View {
                                  value: UnitSettings.shared.system.speedText(mph: session.maxSpeedMph))
                         statCard(icon: "arrow.triangle.swap", label: "Distance",
                                  value: UnitSettings.shared.system.distanceText(km: session.distanceKm))
+                        statCard(icon: "arrow.up.right", label: "Climb",
+                                 value: UnitSettings.shared.system.elevationText(meters: elevation.gainMeters))
+                        statCard(icon: "arrow.down.right", label: "Descent",
+                                 value: UnitSettings.shared.system.elevationText(meters: elevation.lossMeters))
                         statCard(icon: "clock", label: "Duration",
                                  value: session.formattedDuration)
                         statCard(icon: "mappin.and.ellipse", label: "Trails",

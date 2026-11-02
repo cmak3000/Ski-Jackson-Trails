@@ -64,11 +64,20 @@ struct ActiveSessionView: View {
 
                 Divider().background(.white.opacity(0.2)).padding(.vertical, 16)
 
-                statCell(
-                    value: UnitSettings.shared.system.speedText(mph: tracker.maxSpeedMph, withUnit: false),
-                    unit: UnitSettings.shared.system.speedUnit,
-                    label: "Max Speed"
-                )
+                HStack(spacing: 0) {
+                    statCell(
+                        value: UnitSettings.shared.system.speedText(mph: tracker.maxSpeedMph, withUnit: false),
+                        unit: UnitSettings.shared.system.speedUnit,
+                        label: "Max Speed"
+                    )
+                    Divider().background(.white.opacity(0.2)).frame(height: 80)
+                    statCell(
+                        value: UnitSettings.shared.system.elevationText(meters: tracker.elevation.gainMeters, withUnit: false),
+                        unit: UnitSettings.shared.system.elevationUnit,
+                        label: "Climb"
+                    )
+                }
+                .padding(.horizontal, 8)
 
                 Spacer()
 

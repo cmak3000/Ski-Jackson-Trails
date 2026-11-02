@@ -14,6 +14,8 @@ struct SessionActivityAttributes: ActivityAttributes {
         /// Already formatted in the user's units, e.g. "3.42 mi" and "6.8 mph".
         var distanceText: String
         var speedText: String
+        /// Total climb so far, e.g. "120 ft".
+        var climbText: String
     }
 
     var startDate: Date
