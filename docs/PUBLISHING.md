@@ -9,7 +9,8 @@ Store. Tick items as they are done. Drafts of the two required web pages are in 
       so it does not look official), but it still uses the JSTF trail names and numbering. A short
       email to JSTF saying what the app does and that it is independent is enough. Apple can ask
       about this during review.
-- [ ] **Pick the App Store name** (30 characters, must be unique on the App Store), subtitle, and
+- [x] **App Store name:** "Ski Jackson Trails" (checked: no existing app with that name). Still to
+      pick: subtitle (30 characters) and
       category (suggested: Health & Fitness, or Sports).
 - [ ] **Free, paid or donation?** (A paid app needs the Paid Apps agreement and tax/bank details in
       App Store Connect.)
@@ -30,7 +31,7 @@ Both must be public URLs that load without a login.
 **Where to host them (free):** turn on GitHub Pages for this repository (Settings → Pages → deploy
 from the `main` branch, `/docs` folder). That needs the repo to be public (private repos need a paid
 GitHub plan). The URLs would look like
-`https://cmak3000.github.io/JSTF-Season-Tracker/privacy-policy` and `.../support`. Alternatives: any
+`https://cmak3000.github.io/Ski-Jackson-Trails/privacy-policy` and `.../support`. Alternatives: any
 web host, a Notion/Google Sites page, or a GitHub Gist.
 
 ## 3. App Store Connect record

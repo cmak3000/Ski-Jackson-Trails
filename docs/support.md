@@ -7,7 +7,7 @@ affiliated with the JSTF**; for official trail conditions, maps and information,
 ## Contact
 
 Questions, problems or suggestions: [YOUR EMAIL ADDRESS]
-Bug reports can also be filed at <https://github.com/cmak3000/JSTF-Season-Tracker/issues>.
+Bug reports can also be filed at <https://github.com/cmak3000/Ski-Jackson-Trails/issues>.
 
 ## Common questions
 

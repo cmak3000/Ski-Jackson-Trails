@@ -6,7 +6,7 @@ enum AppLinks {
     static let privacyPolicy: URL? = nil
     static let support: URL? = nil
     static let donateToJSTF = URL(string: "https://www.jacksonxc.org/give-now/")!
-    static let source = URL(string: "https://github.com/cmak3000/JSTF-Season-Tracker")
+    static let source = URL(string: "https://github.com/cmak3000/Ski-Jackson-Trails")
     static let openStreetMapCopyright = URL(string: "https://www.openstreetmap.org/copyright")!
     static let usgsNationalMap = URL(string: "https://www.usgs.gov/programs/national-geospatial-program/national-map")!
 }
