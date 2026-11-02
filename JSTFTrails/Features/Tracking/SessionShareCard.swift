@@ -9,11 +9,12 @@ struct SessionShareStats {
     let maxSpeedText: String
     let trailNames: [String]
 
+    @MainActor
     init(session: Session, trailNames: [String]) {
         dateText = session.date.formatted(date: .long, time: .omitted)
-        distanceText = String(format: "%.2f mi", session.distanceMi)
+        distanceText = UnitSettings.shared.system.distanceText(km: session.distanceKm)
         durationText = session.formattedDuration
-        maxSpeedText = String(format: "%.1f mph", session.maxSpeedMph)
+        maxSpeedText = UnitSettings.shared.system.speedText(mph: session.maxSpeedMph)
         self.trailNames = trailNames
     }
 }

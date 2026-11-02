@@ -20,12 +20,19 @@ struct TrailDetailSheet: View {
         SeasonProgress.excludedNames(marks: marks, season: season).contains(details.name)
     }
 
+    /// The length in the chosen units, with the other system in brackets: "1.2 mi (1.9 km)".
+    private var lengthText: String {
+        let units = UnitSettings.shared.system
+        let other: UnitSystem = units == .imperial ? .metric : .imperial
+        return "\(units.distanceText(miles: details.lengthMi)) (\(other.distanceText(miles: details.lengthMi)))"
+    }
+
     var body: some View {
         NavigationStack {
             List {
                 Section {
                     difficultyRow
-                    statRow(label: "Length", value: String(format: "%.1f mi (%.1f km)", details.lengthMi, details.lengthKm))
+                    statRow(label: "Length", value: lengthText)
                     if !details.grooming.isEmpty {
                         // OSM joins multiple values with ";" (e.g. "classic;skating").
                         statRow(
@@ -118,18 +125,22 @@ private struct ElevationProfileView: View {
 
     private var profile: [ElevationSample] { details.elevationProfile }
 
-    private var minFeet: Double { profile.map(\.elevationFeet).min() ?? 0 }
-    private var maxFeet: Double { profile.map(\.elevationFeet).max() ?? 0 }
-    private var baseline: Double { minFeet - (maxFeet - minFeet) * 0.15 }  // a little headroom below
+    private var units: UnitSystem { UnitSettings.shared.system }
+    private func elevation(_ sample: ElevationSample) -> Double { units.elevation(meters: sample.elevationMeters) }
+    private func distance(_ sample: ElevationSample) -> Double { units.distance(km: sample.distanceMeters / 1000) }
+
+    private var minElevation: Double { profile.map(elevation).min() ?? 0 }
+    private var maxElevation: Double { profile.map(elevation).max() ?? 0 }
+    private var baseline: Double { minElevation - (maxElevation - minElevation) * 0.15 }  // a little headroom below
 
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
             Chart {
                 ForEach(profile) { sample in
                     AreaMark(
-                        x: .value("Distance", sample.distanceMiles),
+                        x: .value("Distance", distance(sample)),
                         yStart: .value("Base", baseline),
-                        yEnd: .value("Elevation", sample.elevationFeet)
+                        yEnd: .value("Elevation", elevation(sample))
                     )
                     .foregroundStyle(
                         LinearGradient(
@@ -140,8 +151,8 @@ private struct ElevationProfileView: View {
                     .interpolationMethod(.catmullRom)
 
                     LineMark(
-                        x: .value("Distance", sample.distanceMiles),
-                        y: .value("Elevation", sample.elevationFeet)
+                        x: .value("Distance", distance(sample)),
+                        y: .value("Elevation", elevation(sample))
                     )
                     .foregroundStyle(.blue)
                     .lineStyle(StrokeStyle(lineWidth: 2))
@@ -150,29 +161,29 @@ private struct ElevationProfileView: View {
 
                 if let first = profile.first {
                     PointMark(
-                        x: .value("Distance", first.distanceMiles),
-                        y: .value("Elevation", first.elevationFeet)
+                        x: .value("Distance", distance(first)),
+                        y: .value("Elevation", elevation(first))
                     )
                     .foregroundStyle(.green)
                     .symbolSize(90)
                 }
                 if let last = profile.last {
                     PointMark(
-                        x: .value("Distance", last.distanceMiles),
-                        y: .value("Elevation", last.elevationFeet)
+                        x: .value("Distance", distance(last)),
+                        y: .value("Elevation", elevation(last))
                     )
                     .foregroundStyle(.red)
                     .symbol(.square)
                     .symbolSize(80)
                 }
             }
-            .chartYScale(domain: baseline...(maxFeet + (maxFeet - minFeet) * 0.1))
+            .chartYScale(domain: baseline...(maxElevation + (maxElevation - minElevation) * 0.1))
             .chartYAxis {
                 AxisMarks(position: .leading) { value in
                     AxisGridLine()
                     AxisValueLabel {
                         if let ft = value.as(Double.self) {
-                            Text("\(Int(ft)) ft").font(.caption2)
+                            Text("\(Int(ft)) \(units.elevationUnit)").font(.caption2)
                         }
                     }
                 }
@@ -182,7 +193,7 @@ private struct ElevationProfileView: View {
                     AxisGridLine()
                     AxisValueLabel {
                         if let mi = value.as(Double.self) {
-                            Text(String(format: "%.2f mi", mi)).font(.caption2)
+                            Text(String(format: "%.2f %@", mi, units.distanceUnit)).font(.caption2)
                         }
                     }
                 }
@@ -190,11 +201,11 @@ private struct ElevationProfileView: View {
             .frame(height: 160)
 
             HStack(spacing: 0) {
-                profileStat(value: String(format: "%.1f mi", details.lengthMi), label: "Distance")
+                profileStat(value: units.distanceText(miles: details.lengthMi), label: "Distance")
                 Divider().frame(height: 32)
-                profileStat(value: "\(Int(details.elevationGainFt)) ft", label: "Climb")
+                profileStat(value: units.elevationText(feet: details.elevationGainFt), label: "Climb")
                 Divider().frame(height: 32)
-                profileStat(value: "\(Int(details.elevationLossFt)) ft", label: "Descent")
+                profileStat(value: units.elevationText(feet: details.elevationLossFt), label: "Descent")
             }
         }
     }

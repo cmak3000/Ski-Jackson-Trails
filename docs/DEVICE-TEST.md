@@ -55,6 +55,9 @@ real JSTF trail (at least 25% of it, or 500 m).
 - [ ] About (info button, top left of Season): version, credits, links open; donation link opens
       jacksonxc.org.
 
+- [ ] **Units:** About → Units switches between miles/mph/feet and km/km/h/meters; the Season stats,
+      session screen, history, trail sheets, share card and the elevation chart all follow.
+
 ## 4. Apple Watch: recording on its own
 
 Leave the iPhone at home or switch it to airplane mode with Bluetooth off for the best test of
@@ -73,6 +76,7 @@ Leave the iPhone at home or switch it to airplane mode with Bluetooth off for th
       trails show their count and are brighter.
 - [ ] In the iPhone **Health** app (or Fitness): the session is saved as a *Cross Country Skiing*
       workout with a route map and heart rate.
+- [ ] The **Units** button on the Watch start screen switches miles/km (speed, distance, saved message).
 - [ ] The location permission being denied shows "Location is off" during a session.
 
 ## 5. Watch to iPhone

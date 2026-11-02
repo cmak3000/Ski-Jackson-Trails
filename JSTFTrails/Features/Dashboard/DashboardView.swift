@@ -40,8 +40,8 @@ struct DashboardView: View {
         SeasonProgress.excludedNames(marks: allMarks, season: selectedSeason)
     }
 
-    private var totalDistanceMi: Double {
-        seasonSessions.reduce(0) { $0 + $1.distanceMi }
+    private var totalDistanceKm: Double {
+        seasonSessions.reduce(0) { $0 + $1.distanceKm }
     }
 
     private var maxSpeedMph: Double {
@@ -165,8 +165,9 @@ struct DashboardView: View {
     private func statsSection(trailCount: Int) -> some View {
         Section(selectedSeason == .current ? "This Season" : "Season \(selectedSeason.label)") {
             let sessions = miniStat(value: "\(seasonSessions.count)", label: "Sessions")
-            let distance = miniStat(value: String(format: "%.1f mi", totalDistanceMi), label: "Distance")
-            let topSpeed = miniStat(value: String(format: "%.1f mph", maxSpeedMph), label: "Top Speed")
+            let units = UnitSettings.shared.system
+            let distance = miniStat(value: units.distanceText(km: totalDistanceKm, decimals: 1), label: "Distance")
+            let topSpeed = miniStat(value: units.speedText(mph: maxSpeedMph), label: "Top Speed")
             let trailsSkied = miniStat(value: "\(trailCount)", label: "Trails Skied")
 
             if dynamicTypeSize.isAccessibilitySize {

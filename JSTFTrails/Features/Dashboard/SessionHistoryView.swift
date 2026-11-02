@@ -100,7 +100,7 @@ struct SessionHistoryView: View {
     }
 
     private func footer(for sessions: [Session]) -> some View {
-        let miles = sessions.reduce(0) { $0 + $1.distanceMi }
-        return Text("\(sessions.count) session\(sessions.count == 1 ? "" : "s") · \(String(format: "%.1f", miles)) mi")
+        let km = sessions.reduce(0) { $0 + $1.distanceKm }
+        return Text("\(sessions.count) session\(sessions.count == 1 ? "" : "s") · \(UnitSettings.shared.system.distanceText(km: km, decimals: 1))")
     }
 }

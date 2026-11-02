@@ -56,8 +56,8 @@ struct SessionReplayView: View {
 
             HStack(spacing: 0) {
                 readout(value: elapsedText, label: "Time")
-                readout(value: String(format: "%.1f mph", current.speedMph), label: "Speed")
-                readout(value: "\(Int((current.altitude * 3.28084).rounded())) ft", label: "Elevation")
+                readout(value: UnitSettings.shared.system.speedText(mph: current.speedMph), label: "Speed")
+                readout(value: UnitSettings.shared.system.elevationText(meters: current.altitude), label: "Elevation")
             }
         }
         .task(id: isPlaying) { await play() }

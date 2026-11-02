@@ -143,7 +143,7 @@ private struct TrailProgressRow: View {
 
             VStack(alignment: .leading, spacing: 2) {
                 titleText.font(.subheadline)
-                Text(String(format: "%.1f mi · %@", trail.lengthMi, trail.difficulty.label))
+                Text("\(UnitSettings.shared.system.distanceText(miles: trail.lengthMi)) · \(trail.difficulty.label)")
                     .font(.caption)
                     .foregroundStyle(.secondary)
             }

@@ -64,7 +64,7 @@ struct ContentView: View {
             // The checkpoint stays on disk, so this just asks again next launch.
             Button("Not Now", role: .cancel) { recoveryDeferred = true }
         } message: { checkpoint in
-            Text("The app closed during a session (\(String(format: "%.2f", checkpoint.distanceKm * 0.621371)) mi). Recover it?")
+            Text("The app closed during a session (\(UnitSettings.shared.system.distanceText(km: checkpoint.distanceKm))). Recover it?")
         }
         .onChange(of: scenePhase) { _, phase in
             if phase == .background { tracker.writeCheckpoint() }

@@ -49,14 +49,14 @@ struct ActiveSessionView: View {
                 // Main stats grid
                 HStack(spacing: 0) {
                     statCell(
-                        value: String(format: "%.1f", tracker.currentSpeedMph),
-                        unit: "mph",
+                        value: UnitSettings.shared.system.speedText(mph: tracker.currentSpeedMph, withUnit: false),
+                        unit: UnitSettings.shared.system.speedUnit,
                         label: "Speed"
                     )
                     Divider().background(.white.opacity(0.2)).frame(height: 80)
                     statCell(
-                        value: String(format: "%.2f", tracker.distanceKm * 0.621371),
-                        unit: "mi",
+                        value: UnitSettings.shared.system.distanceText(km: tracker.distanceKm, withUnit: false),
+                        unit: UnitSettings.shared.system.distanceUnit,
                         label: "Distance"
                     )
                 }
@@ -65,8 +65,8 @@ struct ActiveSessionView: View {
                 Divider().background(.white.opacity(0.2)).padding(.vertical, 16)
 
                 statCell(
-                    value: String(format: "%.1f", tracker.maxSpeedMph),
-                    unit: "mph",
+                    value: UnitSettings.shared.system.speedText(mph: tracker.maxSpeedMph, withUnit: false),
+                    unit: UnitSettings.shared.system.speedUnit,
                     label: "Max Speed"
                 )
 
@@ -127,7 +127,7 @@ struct ActiveSessionView: View {
             Button("Discard Session", role: .destructive) { endSession(save: false) }
             Button("Keep Session", role: .cancel) {}
         } message: {
-            Text("\(Session.clockString(tracker.elapsedSeconds)) and \(String(format: "%.2f", tracker.distanceKm * 0.621371)) mi will be permanently lost. This can't be undone.")
+            Text("\(Session.clockString(tracker.elapsedSeconds)) and \(UnitSettings.shared.system.distanceText(km: tracker.distanceKm)) will be permanently lost. This can't be undone.")
         }
         .statusBarHidden()
         // Keep the screen on while recording so the stats stay glanceable.

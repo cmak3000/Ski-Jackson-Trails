@@ -79,7 +79,7 @@ struct SessionMapView: View {
         HStack(spacing: 6) {
             Image(systemName: tracker.isPaused ? "pause.circle.fill" : "record.circle")
                 .foregroundStyle(tracker.isPaused ? .orange : .red)
-            Text("\(Session.clockString(tracker.elapsedSeconds)) · \(String(format: "%.2f", tracker.distanceKm * 0.621371)) mi")
+            Text("\(Session.clockString(tracker.elapsedSeconds)) · \(UnitSettings.shared.system.distanceText(km: tracker.distanceKm))")
                 .font(.subheadline.weight(.semibold).monospacedDigit())
         }
         .padding(.horizontal, 14)
@@ -130,7 +130,7 @@ struct SessionMapView: View {
                 HStack(spacing: 6) {
                     Image(systemName: details.difficulty.symbol)
                         .foregroundStyle(details.difficulty.color)
-                    Text("\(details.difficulty.label) · \(String(format: "%.1f", details.lengthMi)) mi")
+                    Text("\(details.difficulty.label) · \(UnitSettings.shared.system.distanceText(miles: details.lengthMi))")
                 }
                 .font(.subheadline)
                 Label(

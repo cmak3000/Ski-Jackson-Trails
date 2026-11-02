@@ -22,11 +22,11 @@ struct ActiveSessionWatchView: View {
             VStack(spacing: 6) {
                 // Speed — the dominant stat
                 VStack(spacing: 0) {
-                    Text(String(format: "%.1f", manager.currentSpeedMph))
+                    Text(UnitSettings.shared.system.speedText(mph: manager.currentSpeedMph, withUnit: false))
                         .font(.system(size: 44, weight: .bold, design: .rounded))
                         .minimumScaleFactor(0.5)
                         .lineLimit(1)
-                    Text("mph").font(.caption2).foregroundStyle(.secondary)
+                    Text(UnitSettings.shared.system.speedUnit).font(.caption2).foregroundStyle(.secondary)
                 }
 
                 // Heart rate — second most important while skiing, so it's nearly as large as speed.
@@ -47,7 +47,8 @@ struct ActiveSessionWatchView: View {
                 .accessibilityValue(manager.heartRate > 0 ? "\(Int(manager.heartRate)) beats per minute" : "not available yet")
 
                 HStack {
-                    stat(String(format: "%.2f", manager.distanceKm * 0.621371), "mi")
+                    stat(UnitSettings.shared.system.distanceText(km: manager.distanceKm, withUnit: false),
+                         UnitSettings.shared.system.distanceUnit)
                     stat(clock(manager.elapsedSeconds), "time")
                 }
 
@@ -93,7 +94,7 @@ struct ActiveSessionWatchView: View {
             Button("Discard", role: .destructive) { Task { await manager.end(save: false) } }
             Button("Keep", role: .cancel) {}
         } message: {
-            Text("\(clock(manager.elapsedSeconds)) and \(String(format: "%.2f", manager.distanceKm * 0.621371)) mi will be lost.")
+            Text("\(clock(manager.elapsedSeconds)) and \(UnitSettings.shared.system.distanceText(km: manager.distanceKm)) will be lost.")
         }
     }
 
@@ -132,6 +133,15 @@ struct ActiveSessionWatchView: View {
                     WatchSeasonView(store: WatchSeasonStore.shared)
                 } label: {
                     Label("Season", systemImage: "checklist")
+                }
+
+                // Switch between miles/mph/feet and km/km/h/meters.
+                Button {
+                    let units = UnitSettings.shared
+                    units.system = units.system == .imperial ? .metric : .imperial
+                } label: {
+                    Label(UnitSettings.shared.system == .imperial ? "Units: miles" : "Units: km",
+                          systemImage: "ruler")
                 }
 
                 if outbox.pendingCount > 0 {

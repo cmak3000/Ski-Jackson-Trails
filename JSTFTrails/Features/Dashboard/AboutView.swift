@@ -14,6 +14,7 @@ enum AppLinks {
 /// App version, independence notice, and the data credits the OpenStreetMap license requires.
 struct AboutView: View {
     @Environment(\.dismiss) private var dismiss
+    @State private var units = UnitSettings.shared
 
     private var version: String {
         let info = Bundle.main.infoDictionary
@@ -25,6 +26,17 @@ struct AboutView: View {
     var body: some View {
         NavigationStack {
             List {
+                Section("Units") {
+                    Picker("Units", selection: $units.system) {
+                        ForEach(UnitSystem.allCases) { Text($0.label).tag($0) }
+                    }
+                    .pickerStyle(.inline)
+                    .labelsHidden()
+                    Text("Applies to distance, speed and elevation on the iPhone. The Watch has its own setting.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+
                 Section {
                     LabeledContent("Ski Jackson Trails", value: version)
                     Text("An independent app. It is not made, endorsed or supported by the Jackson Ski Touring Foundation. For official trail conditions and maps, see the JSTF.")

@@ -132,7 +132,7 @@ final class WorkoutManager: NSObject {
             do {
                 try SessionOutbox.shared.enqueue(payload)
                 let trailCount = trailNames.count
-                lastResult = String(format: "%.2f mi saved", distanceKm * 0.621371)
+                lastResult = "\(UnitSettings.shared.system.distanceText(km: distanceKm)) saved"
                     + (trailCount > 0 ? " · \(trailCount) trail\(trailCount == 1 ? "" : "s")" : "")
             } catch {
                 errorMessage = "Couldn't queue the session for your iPhone."

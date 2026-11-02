@@ -26,9 +26,9 @@ struct SessionSummaryView: View {
                     // Stats cards
                     LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 12) {
                         statCard(icon: "speedometer", label: "Max Speed",
-                                 value: String(format: "%.1f mph", session.maxSpeedMph))
+                                 value: UnitSettings.shared.system.speedText(mph: session.maxSpeedMph))
                         statCard(icon: "arrow.triangle.swap", label: "Distance",
-                                 value: String(format: "%.2f mi", session.distanceMi))
+                                 value: UnitSettings.shared.system.distanceText(km: session.distanceKm))
                         statCard(icon: "clock", label: "Duration",
                                  value: session.formattedDuration)
                         statCard(icon: "mappin.and.ellipse", label: "Trails",
@@ -51,8 +51,8 @@ struct SessionSummaryView: View {
                                     Spacer()
                                     // "0.7 of 2.9 mi" when only part of the trail was skied
                                     Text(trail.isPartial
-                                         ? String(format: "%.1f of %.1f mi", trail.skiedMi, trail.totalMi)
-                                         : String(format: "%.1f mi", trail.totalMi))
+                                         ? "\(UnitSettings.shared.system.distanceText(miles: trail.skiedMi, withUnit: false)) of \(UnitSettings.shared.system.distanceText(miles: trail.totalMi))"
+                                         : UnitSettings.shared.system.distanceText(miles: trail.totalMi))
                                         .foregroundStyle(.secondary)
                                         .font(.caption)
                                 }

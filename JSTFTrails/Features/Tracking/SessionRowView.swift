@@ -14,7 +14,7 @@ struct SessionRowView: View {
             }
             Spacer()
             VStack(alignment: .trailing, spacing: 3) {
-                Text(String(format: "%.1f mi", session.distanceMi)).font(.subheadline)
+                Text(UnitSettings.shared.system.distanceText(km: session.distanceKm, decimals: 1)).font(.subheadline)
                 Text(session.formattedDuration).font(.caption).foregroundStyle(.secondary)
             }
         }
