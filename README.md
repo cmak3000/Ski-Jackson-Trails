@@ -61,6 +61,11 @@ supported in the simulator; it needs real, paired devices.
   service. `Tools/make_topo_pack.py` rebuilds `topo_tiles.pack` for the trail region.
 - JSTF's official trail map is not included in this repository.
 
+## Testing on real devices
+
+The [real-device test checklist](docs/DEVICE-TEST.md) covers what the simulators cannot: background
+GPS, the Watch on its own, Watch-to-iPhone transfer, offline use and battery.
+
 ## Publishing
 
 The [App Store publishing checklist](docs/PUBLISHING.md) lists what is needed to release the app,

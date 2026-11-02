@@ -1,0 +1,101 @@
+# Real-device test checklist
+
+Things the simulators cannot prove. Do this on the real iPhone and Apple Watch, ideally on a real
+walk or ski. Note what you see; anything that fails goes in a GitHub issue or back to the developer.
+
+Not on a trail? A walk along a road works for most items, but trail credit needs a track along a
+real JSTF trail (at least 25% of it, or 500 m).
+
+## 0. Install
+
+- [ ] Rebuild to the **iPhone** from Xcode (scheme `JSTFTrails`, destination: your iPhone). This
+      installs the Watch app too and refreshes the iPhone's 1-year profile.
+- [ ] Rebuild the **Watch app** (scheme `JSTFTrailsWatch`, destination: your Watch) so it has the
+      latest changes (bigger heart rate, trail credit, Season screen).
+- [ ] Both apps show the name **Ski Jackson Trails** and the green skier icon.
+- [ ] Launch screen: green with the skier and the name.
+- [ ] First launch asks for location. Choose **Allow While Using App**, then, if asked later,
+      allow "Always" so recording continues with the screen off.
+
+## 1. iPhone: map and offline
+
+- [ ] The Map tab loads with the trails drawn and your position dot.
+- [ ] Tap a trail: the detail sheet shows name, difficulty, length, elevation chart.
+- [ ] The mountain button turns the offline topo map on and off (off by default).
+- [ ] With the topo map **on**: pan to each edge; the view settles back inside the map, with no
+      blank band. Zoom all the way out and in (a brief flash of the grid when crossing zoom levels
+      is known, task #32).
+- [ ] **Airplane mode, then Wi-Fi off:** turn on airplane mode (leave Location on). The topo map and
+      trails still show, and your dot still moves. (With the topo map off, Apple Maps goes blank
+      offline. That's expected.)
+- [ ] The filter button fades trails already skied and bolds the rest.
+
+## 2. iPhone: recording a session
+
+- [ ] **Start Skiing** opens the session screen; distance, time and speed update as you move.
+- [ ] Lock the phone and put it in a pocket for a few minutes. The session keeps recording (the blue
+      location bar or pill shows). Unlock: the time and distance kept counting.
+- [ ] **View Map** shows your position following you; tap a nearby trail line to see its name card.
+- [ ] **Pause** stops time and distance; walking while paused adds nothing. **Resume** continues
+      without a straight line across the gap.
+- [ ] Standing still for a minute does not add distance (GPS drift filter).
+- [ ] **Stop** shows the summary: distance, time, top speed, and the trails credited with how much
+      of each you skied. Only trails you really skied are listed.
+- [ ] Discard asks for confirmation twice. Cancel keeps the session.
+- [ ] **Crash recovery:** start a session, swipe the app away mid-session, reopen. It offers to
+      **Recover** the session.
+
+## 3. iPhone: history and season
+
+- [ ] Season tab: the session appears under recent sessions; counts per trail went up.
+- [ ] Open the session: replay, share image, GPX export all work. Open the GPX in another app
+      (for example Files, Strava's upload page): the track is complete.
+- [ ] A trail's count can be adjusted by hand (+/−) and excluded for the season.
+- [ ] **Re-detect Trails** (History menu) runs and reports a summary.
+- [ ] About (info button, top left of Season): version, credits, links open; donation link opens
+      jacksonxc.org.
+
+## 4. Apple Watch: recording on its own
+
+Leave the iPhone at home or switch it to airplane mode with Bluetooth off for the best test of
+"Watch-only".
+
+- [ ] **Start** begins a workout. Allow Health and location when asked (first time only).
+- [ ] The screen shows **speed** (large) and **heart rate** (large, red) once the first reading
+      arrives (until then "--"). Check you can read the heart rate at a glance while moving.
+- [ ] Lower your wrist and wait a minute, then raise it: the time and distance kept counting
+      (the workout keeps the app alive with the screen off).
+- [ ] **Pause / Resume** work. **End** asks for confirmation: **Save & End** or **Discard**
+      (Discard asks again).
+- [ ] After a saved session the idle screen shows the distance and a list of **trails credited**
+      (green checks). With no real trail walked, it says no trails.
+- [ ] **Season** screen: "N of 47 skied", every trail listed with its difficulty marker, skied
+      trails show their count and are brighter.
+- [ ] In the iPhone **Health** app (or Fitness): the session is saved as a *Cross Country Skiing*
+      workout with a route map and heart rate.
+- [ ] The location permission being denied shows "Location is off" during a session.
+
+## 5. Watch to iPhone
+
+- [ ] With both devices near each other, the session arrives on the iPhone without opening the
+      Watch app, and the iPhone shows its summary the next time it opens.
+- [ ] Record a session with the iPhone **away** (airplane mode). The Watch idle screen shows
+      "1 waiting for iPhone". Bring the phone back and open the iPhone app: the session arrives, the
+      Watch's waiting count clears.
+- [ ] Import twice is safe: the session is not duplicated in History.
+
+## 6. Battery and robustness
+
+- [ ] Note the Watch battery before and after an hour-long workout. (Typical drain should be
+      comparable to the Workout app's cross-country skiing; report if it is far worse.)
+- [ ] Note the iPhone battery drain over a long recording with the screen off.
+- [ ] Cold weather: the Watch still records with gloves on (the Start/End buttons are big enough).
+- [ ] Heart rate is steady and plausible compared with the Workout app.
+- [ ] GPS accuracy under trees: the recorded route stays close to the trail (compare the replay to
+      the map).
+
+## 7. Report back
+
+For each failed item: what you did, what you expected, what happened, the device and OS version,
+and a screenshot if possible. Copy the console log from Xcode (Window → Devices and Simulators →
+Open Console) if the app crashed.
