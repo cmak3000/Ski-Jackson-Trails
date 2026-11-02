@@ -54,8 +54,9 @@ supported in the simulator; it needs real, paired devices.
   [OpenStreetMap](https://www.openstreetmap.org/copyright), © OpenStreetMap contributors, available
   under the [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/). The MIT
   license below covers the source code; the trail data remains under the ODbL.
-- **Elevation values** in that file come from U.S. government (USGS) elevation data, which is in the
-  public domain.
+- **Elevation values** in that file, and the bundled elevation grid used to compute climb
+  (`terrain.pack`, rebuilt by `Tools/make_dem_pack.py`), come from U.S. government (USGS 3DEP)
+  elevation data, which is in the public domain.
 - **Base map** is the [USGS Topo](https://www.usgs.gov/programs/national-geospatial-program/national-map)
   basemap (U.S. government data, public domain), bundled in the app so the map works without cell
   service. `Tools/make_topo_pack.py` rebuilds `topo_tiles.pack` for the trail region.

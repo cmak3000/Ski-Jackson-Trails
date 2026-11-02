@@ -16,7 +16,7 @@ final class SessionTracker {
     var maxSpeedMph: Double = 0
     private(set) var trackPoints: [TrackPoint] = []
     /// Climb and descent so far (smoothed; see `ElevationGain`).
-    private(set) var elevation = ElevationGain()
+    private(set) var elevation = ElevationGain(threshold: ElevationGain.threshold(usingTerrain: TerrainElevation.bundled != nil))
 
     private(set) var isPaused = false
 
@@ -67,7 +67,7 @@ final class SessionTracker {
         // A new session supersedes any leftover checkpoint (it gets overwritten).
         recoverableCheckpoint = nil
         trackPoints.removeAll()
-        elevation = ElevationGain()
+        elevation = ElevationGain(threshold: ElevationGain.threshold(usingTerrain: TerrainElevation.bundled != nil))
         distanceKm = 0
         maxSpeedMph = 0
         elapsedSeconds = 0
@@ -251,7 +251,11 @@ final class SessionTracker {
         }
 
         trackPoints.append(TrackPoint(location: location))
-        if location.verticalAccuracy >= 0 { elevation.add(altitude: location.altitude) }
+        if let altitude = ElevationGain.altitude(
+            latitude: location.coordinate.latitude, longitude: location.coordinate.longitude,
+            gps: location.verticalAccuracy >= 0 ? location.altitude : nil, terrain: .bundled) {
+            elevation.add(altitude: altitude)
+        }
 
         let speedMph = max(0, location.speed) * 2.23694
         currentSpeedMph = speedMph

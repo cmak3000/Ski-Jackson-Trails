@@ -46,8 +46,9 @@ real JSTF trail (at least 25% of it, or 500 m).
       Stop or Discard the card disappears. (If you turned Live Activities off for the app in
       Settings, nothing shows; that is fine.)
 - [ ] **Climb (elevation gain):** shown on the session screen (next to Max Speed), on the Live Activity
-      and on the summary with Descent. Walk up a real hill or stairs: the climb should rise in steps
-      and roughly match the hill; standing still must not add climb. Compare with the Health app or
+      and on the summary with Descent. Climb uses a bundled USGS elevation grid, not the phone's altitude, so it should be steady and
+      close to the trail's published climb (trail sheet). Walk up a real hill: it should rise smoothly
+      and match the hill; standing still must not add climb. Compare with the Health app or
       a hiking app on the same route.
 - [ ] **Stop** shows the summary: distance, time, top speed, and the trails credited with how much
       of each you skied. Only trails you really skied are listed.
