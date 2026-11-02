@@ -42,7 +42,7 @@ real JSTF trail (at least 25% of it, or 500 m).
 - [ ] **Live Activity:** after Start, lock the phone: the lock screen shows a Ski Jackson Trails card
       with the clock counting up, distance and speed (updating every few seconds). On an iPhone with a
       Dynamic Island, leave the app: the island shows the skier and the clock; touch and hold to
-      expand. **Pause** shows the frozen time and a pause icon; **Resume** restarts the clock. After
+      expand. **The round **Pause/Resume button** on the Live Activity (lock screen and expanded island) pauses and resumes the session without opening the app; the clock freezes and the button turns into a green Play. The app's own Pause button stays in step. Labels ("Distance") are not clipped by the rounded corners. After
       Stop or Discard the card disappears. (If you turned Live Activities off for the app in
       Settings, nothing shows; that is fine.)
 - [ ] **Stop** shows the summary: distance, time, top speed, and the trails credited with how much

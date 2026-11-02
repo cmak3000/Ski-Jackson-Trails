@@ -70,6 +70,8 @@
 		D0C0FFEE0000000000000031 /* SessionLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0C0FFEE0000000000000022 /* SessionLiveActivity.swift */; };
 		D0C0FFEE0000000000000032 /* HealthWorkoutSaver.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0C0FFEE0000000000000023 /* HealthWorkoutSaver.swift */; };
 		D0C0FFEE0000000000000033 /* SessionActivityAttributes.swift in Sources (extension) */ = {isa = PBXBuildFile; fileRef = D0C0FFEE0000000000000021 /* SessionActivityAttributes.swift */; };
+		D0C0FFEE0000000000000042 /* SessionPauseIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0C0FFEE0000000000000041 /* SessionPauseIntent.swift */; };
+		D0C0FFEE0000000000000043 /* SessionPauseIntent.swift in Sources (extension) */ = {isa = PBXBuildFile; fileRef = D0C0FFEE0000000000000041 /* SessionPauseIntent.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -178,6 +180,7 @@
 		D0C0FFEE0000000000000021 /* SessionActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionActivityAttributes.swift; sourceTree = "<group>"; };
 		D0C0FFEE0000000000000022 /* SessionLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionLiveActivity.swift; sourceTree = "<group>"; };
 		D0C0FFEE0000000000000023 /* HealthWorkoutSaver.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthWorkoutSaver.swift; sourceTree = "<group>"; };
+		D0C0FFEE0000000000000041 /* SessionPauseIntent.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionPauseIntent.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -358,6 +361,7 @@
 				84AE5CE97F6DF7CAC6FB57E2 /* TrailMark.swift */,
 				ABC77E5130964FA900633399 /* SeasonProgress.swift */,
 				D0C0FFEE0000000000000021 /* SessionActivityAttributes.swift */,
+				D0C0FFEE0000000000000041 /* SessionPauseIntent.swift */,
 				D0C0FFEE0000000000000011 /* Units.swift */,
 				C0DE00000000000000000002 /* Season.swift */,
 				C0DE00000000000000000004 /* SeasonLog.swift */,
@@ -577,6 +581,7 @@
 				ABC77E543096539000633399 /* SessionGPXFile.swift in Sources */,
 				ABC77E853097B33600633399 /* WatchSessionImporter.swift in Sources */,
 				D0C0FFEE0000000000000030 /* SessionActivityAttributes.swift in Sources */,
+				D0C0FFEE0000000000000042 /* SessionPauseIntent.swift in Sources */,
 				D0C0FFEE0000000000000031 /* SessionLiveActivity.swift in Sources */,
 				D0C0FFEE0000000000000032 /* HealthWorkoutSaver.swift in Sources */,
 				D0C0FFEE0000000000000012 /* Units.swift in Sources */,
@@ -612,6 +617,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				D0C0FFEE0000000000000033 /* SessionActivityAttributes.swift in Sources (extension) */,
+				D0C0FFEE0000000000000043 /* SessionPauseIntent.swift in Sources (extension) */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

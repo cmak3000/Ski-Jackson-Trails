@@ -32,6 +32,12 @@ struct JSTFTrailsApp: App {
         }
     }()
 
+    init() {
+        // The Live Activity's Pause/Resume button runs inside the app, even when it was started in
+        // the background, so this is wired up at launch rather than when a screen appears.
+        SessionControl.handler = { SessionTracker.shared.togglePause() }
+    }
+
     var body: some Scene {
         WindowGroup {
             ContentView()

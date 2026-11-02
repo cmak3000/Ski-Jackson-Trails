@@ -1,4 +1,5 @@
 import ActivityKit
+import AppIntents
 import WidgetKit
 import SwiftUI
 
@@ -7,15 +8,16 @@ struct SkiLiveActivityLiveActivity: Widget {
     var body: some WidgetConfiguration {
         ActivityConfiguration(for: SessionActivityAttributes.self) { context in
             // Lock screen / banner
-            HStack(spacing: 16) {
-                Image(systemName: "figure.skiing.crosscountry")
-                    .font(.title)
-                    .foregroundStyle(.green)
-                stat(clock(context.state), "Time", large: true)
+            HStack(spacing: 14) {
+                stat(clock(context.state), context.state.isPaused ? "Paused" : "Time", large: true)
                 stat(context.state.distanceText, "Distance")
                 stat(context.state.speedText, "Speed")
+                Spacer(minLength: 4)
+                pauseButton(context.state)
             }
-            .padding()
+            // Generous side padding keeps the first label clear of the rounded corners.
+            .padding(.horizontal, 24)
+            .padding(.vertical, 16)
             .activityBackgroundTint(.black.opacity(0.75))
             .activitySystemActionForegroundColor(.white)
             .foregroundStyle(.white)
@@ -33,11 +35,12 @@ struct SkiLiveActivityLiveActivity: Widget {
                         stat(context.state.distanceText, "Distance")
                         Spacer()
                         stat(context.state.speedText, "Speed")
-                        if context.state.isPaused {
-                            Spacer()
-                            Label("Paused", systemImage: "pause.fill").foregroundStyle(.orange)
-                        }
+                        Spacer()
+                        pauseButton(context.state)
                     }
+                    // The expanded island's corners are tightly rounded; keep text off them.
+                    .padding(.horizontal, 12)
+                    .padding(.bottom, 4)
                 }
             } compactLeading: {
                 Image(systemName: context.state.isPaused ? "pause.fill" : "figure.skiing.crosscountry")
@@ -56,6 +59,19 @@ struct SkiLiveActivityLiveActivity: Widget {
     /// Counts up by itself while running (no updates needed); frozen while paused.
     private func clock(_ state: SessionActivityAttributes.ContentState) -> Text {
         state.isPaused ? Text(state.elapsedText) : Text(state.timerStart, style: .timer)
+    }
+
+    /// Pause / Resume without opening the app. The system runs the intent inside the app.
+    private func pauseButton(_ state: SessionActivityAttributes.ContentState) -> some View {
+        Button(intent: ToggleSessionPauseIntent()) {
+            Image(systemName: state.isPaused ? "play.fill" : "pause.fill")
+                .font(.title3.weight(.semibold))
+                .frame(width: 44, height: 44)
+                .background(state.isPaused ? Color.green : Color.orange, in: Circle())
+                .foregroundStyle(.white)
+        }
+        .buttonStyle(.plain)
+        .accessibilityLabel(state.isPaused ? "Resume session" : "Pause session")
     }
 
     private func stat(_ value: String, _ label: String, large: Bool = false) -> some View {

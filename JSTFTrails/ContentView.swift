@@ -11,7 +11,7 @@ final class AppRouter {
 struct ContentView: View {
     @Environment(\.modelContext) private var modelContext
     @Environment(\.scenePhase) private var scenePhase
-    @State private var tracker = SessionTracker()
+    @State private var tracker = SessionTracker.shared
     @State private var router = AppRouter()
     private let locationService = LocationService.shared
     @State private var showingSession = false

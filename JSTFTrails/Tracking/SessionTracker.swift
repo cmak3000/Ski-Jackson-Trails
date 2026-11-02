@@ -6,6 +6,9 @@ import SwiftData
 @MainActor
 @Observable
 final class SessionTracker {
+    /// The one session tracker, shared by the screens and the Live Activity's Pause button.
+    static let shared = SessionTracker()
+
     var isActive = false
     var elapsedSeconds: Double = 0
     var distanceKm: Double = 0
@@ -94,6 +97,11 @@ final class SessionTracker {
         endLocationUpdates()
         writeCheckpoint()
         liveActivity.update(liveActivityState, force: true)
+    }
+
+    /// Pause if running, resume if paused (the Live Activity's button).
+    func togglePause() {
+        if isPaused { resume() } else { pause() }
     }
 
     func resume() {
