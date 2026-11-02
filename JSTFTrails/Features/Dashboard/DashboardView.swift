@@ -7,7 +7,11 @@ struct DashboardView: View {
     @Environment(AppRouter.self) private var router
     @Query(sort: \Session.date, order: .reverse) private var allSessions: [Session]
     @Query private var allMarks: [TrailMark]
-    @State private var selectedSeason: Season = .current
+    /// The season shown here and on the You tab (kept in the router so they stay in step).
+    private var selectedSeason: Season {
+        get { router.selectedSeason }
+        nonmutating set { router.selectedSeason = newValue }
+    }
 
     private var seasonSessions: [Session] {
         allSessions.filter { $0.season == selectedSeason }
@@ -23,11 +27,6 @@ struct DashboardView: View {
     @State private var editTarget: EditTarget?
     @State private var selectedSession: Session?
     @State private var searchText = ""
-    @State private var showingAbout = false
-    @State private var goals = SeasonGoals()
-    @State private var editingGoals = false
-    /// Climb per session (meters), worked out in the background the first time it is needed.
-    @State private var climbBySession: [UUID: Double] = [:]
 
     /// Displayed "times skied" = auto-detected sessions + manual adjustment (≥ 0).
     private func displayedCount(_ name: String) -> Int {
@@ -44,42 +43,13 @@ struct DashboardView: View {
         SeasonProgress.excludedNames(marks: allMarks, season: selectedSeason)
     }
 
-    private var totalDistanceKm: Double {
-        seasonSessions.reduce(0) { $0 + $1.distanceKm }
-    }
-
-    private var maxSpeedMph: Double {
-        seasonSessions.map(\.maxSpeedMph).max() ?? 0
-    }
-
     var body: some View {
-        // Computed once per render and shared by the stats and the list.
+        // Computed once per render and shared by the list.
         let counts = self.counts
         let excludedNames = self.excludedNames
-        let seasonTrailCount = counts.filter { !excludedNames.contains($0.key) && $0.value > 0 }.count
-
-        let climbMeters = seasonSessions.reduce(0) { $0 + (climbBySession[$1.id] ?? 0) }
-        let stats = seasonSessions.map { session in
-            SessionStat(
-                date: session.date, distanceKm: session.distanceKm,
-                climbMeters: climbBySession[session.id] ?? 0,
-                trailNames: Set(TrailDataService.shared.namedTrails(forSegmentIDs: session.trailIDs).map(\.name))
-                    .subtracting(excludedNames))
-        }
-        let isCurrentSeason = selectedSeason == .current
 
         NavigationStack {
             List {
-                statsSection(trailCount: seasonTrailCount)
-                SeasonGoalsSection(
-                    progress: GoalProgress.all(
-                        goals: goals, trails: seasonTrailCount, distanceKm: totalDistanceKm,
-                        climbMeters: climbMeters, sessions: seasonSessions.count),
-                    onEdit: { editingGoals = true })
-                SeasonChartsSection(
-                    weeks: SeasonStats.weeklyTotals(stats, through: isCurrentSeason ? Date() : (stats.map(\.date).max() ?? Date())),
-                    trailPoints: SeasonStats.trailsOverTime(stats),
-                    trailTotal: TrailDataService.shared.namedTrails.count - excludedNames.count)
                 TrailProgressList(
                     counts: counts,
                     excludedNames: excludedNames,
@@ -103,24 +73,10 @@ struct DashboardView: View {
             .sheet(item: $selectedSession) { session in
                 SessionSummaryView(session: session)
             }
-            .navigationTitle("Season Dashboard")
+            .navigationTitle("Season")
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Button { showingAbout = true } label: { Image(systemName: "info.circle") }
-                        .accessibilityLabel("About")
-                }
-                ToolbarItem(placement: .topBarTrailing) { seasonPicker }
+                ToolbarItem(placement: .topBarTrailing) { SeasonPickerMenu(seasons: availableSeasons) }
             }
-            .sheet(isPresented: $showingAbout) { AboutView() }
-            .sheet(isPresented: $editingGoals) {
-                GoalsEditorSheet(season: selectedSeason, goals: goals) { newGoals in
-                    goals = newGoals
-                    newGoals.save(for: selectedSeason)
-                }
-            }
-            .onAppear { goals = SeasonGoals.load(for: selectedSeason) }
-            .onChange(of: selectedSeason) { _, season in goals = SeasonGoals.load(for: season) }
-            .task(id: seasonSessions.map(\.id)) { await loadClimbs() }
             .sheet(item: $editTarget) { target in
                 TrailActionSheet(
                     name: target.name,
@@ -135,24 +91,6 @@ struct DashboardView: View {
                 )
             }
         }
-    }
-
-    // MARK: - Climb
-
-    /// Works out the climb of any session in the season that isn't known yet, off the main thread
-    /// (it decodes the route and looks up the ground height at every point).
-    private func loadClimbs() async {
-        let missing = seasonSessions
-            .filter { climbBySession[$0.id] == nil }
-            .map { ($0.id, $0.trackPointsData) }
-        guard !missing.isEmpty else { return }
-        let computed = await Task.detached(priority: .utility) {
-            missing.map { id, data -> (UUID, Double) in
-                let points = (try? JSONDecoder().decode([TrackPoint].self, from: data)) ?? []
-                return (id, ElevationGain.compute(from: points).gainMeters)
-            }
-        }.value
-        for (id, climb) in computed { climbBySession[id] = climb }
     }
 
     // MARK: - Marking
@@ -190,73 +128,7 @@ struct DashboardView: View {
 
     // MARK: - Sections
 
-    private var seasonPicker: some View {
-        Menu {
-            ForEach(availableSeasons) { season in
-                Button {
-                    selectedSeason = season
-                } label: {
-                    if season == selectedSeason {
-                        Label(season.label, systemImage: "checkmark")
-                    } else {
-                        Text(season.label)
-                    }
-                }
-            }
-        } label: {
-            HStack(spacing: 4) {
-                Text(selectedSeason.label)
-                Image(systemName: "chevron.up.chevron.down").font(.caption2)
-            }
-            .font(.subheadline.weight(.medium))
-        }
-    }
 
-    private func statsSection(trailCount: Int) -> some View {
-        Section(selectedSeason == .current ? "This Season" : "Season \(selectedSeason.label)") {
-            let sessions = miniStat(value: "\(seasonSessions.count)", label: "Sessions")
-            let units = UnitSettings.shared.system
-            let distance = miniStat(value: units.distanceText(km: totalDistanceKm, decimals: 1), label: "Distance")
-            let topSpeed = miniStat(value: units.speedText(mph: maxSpeedMph), label: "Top Speed")
-            let trailsSkied = miniStat(value: "\(trailCount)", label: "Trails Skied")
-
-            if dynamicTypeSize.isAccessibilitySize {
-                // Four columns can't fit large text; stack the stats 2 × 2 instead.
-                LazyVGrid(columns: [GridItem(.flexible()), GridItem(.flexible())], spacing: 16) {
-                    sessions
-                    distance
-                    topSpeed
-                    trailsSkied
-                }
-            } else {
-                HStack(spacing: 0) {
-                    sessions
-                    Divider().frame(height: 40)
-                    distance
-                    Divider().frame(height: 40)
-                    topSpeed
-                    Divider().frame(height: 40)
-                    trailsSkied
-                }
-            }
-        }
-    }
-
-    private func miniStat(value: String, label: String) -> some View {
-        VStack(spacing: 3) {
-            Text(value)
-                .font(.title3.bold())
-                .lineLimit(1)
-                .minimumScaleFactor(0.6)
-            Text(label)
-                .font(.caption2)
-                .foregroundStyle(.secondary)
-                .textCase(.uppercase)
-                .multilineTextAlignment(.center)
-                .minimumScaleFactor(0.7)
-        }
-        .frame(maxWidth: .infinity)
-    }
 
     private var recentSessionsSection: some View {
         Section("Recent Sessions") {

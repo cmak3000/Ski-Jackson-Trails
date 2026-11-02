@@ -110,13 +110,44 @@ struct GoalsEditorSheet: View {
                 Label(kind.title, systemImage: kind.symbol)
             }
             if let target = draft.target(for: kind) {
-                Stepper(value: Binding(
-                    get: { display(kind, stored: target) },
-                    set: { set(kind, to: stored(kind, display: $0)) }
-                ), in: range(kind), step: step(kind)) {
-                    Text(label(kind, stored: target)).font(.headline.monospacedDigit())
-                }
+                valueAdjuster(kind, target: target)
             }
+        }
+    }
+
+    /// The goal's value between a big minus and plus button, kept well apart so they are easy to hit
+    /// and cannot be mistaken for each other.
+    private func valueAdjuster(_ kind: GoalKind, target: Double) -> some View {
+        let shown = display(kind, stored: target)
+        let limits = range(kind)
+        func change(by amount: Double) {
+            let newValue = min(max(shown + amount, limits.lowerBound), limits.upperBound)
+            set(kind, to: stored(kind, display: newValue))
+        }
+        return HStack(spacing: 0) {
+            Button { change(by: -step(kind)) } label: {
+                Image(systemName: "minus").font(.title3.weight(.semibold)).frame(width: 52, height: 44)
+            }
+            .disabled(shown <= limits.lowerBound)
+            Spacer(minLength: 12)
+            Text(label(kind, stored: target))
+                .font(.title3.weight(.semibold).monospacedDigit())
+                .multilineTextAlignment(.center)
+            Spacer(minLength: 12)
+            Button { change(by: step(kind)) } label: {
+                Image(systemName: "plus").font(.title3.weight(.semibold)).frame(width: 52, height: 44)
+            }
+            .disabled(shown >= limits.upperBound)
+        }
+        // Bordered buttons take only their own taps, not the whole form row's.
+        .buttonStyle(.bordered)
+        .controlSize(.large)
+        .padding(.vertical, 4)
+        .accessibilityElement(children: .ignore)
+        .accessibilityLabel(kind.title)
+        .accessibilityValue(label(kind, stored: target))
+        .accessibilityAdjustableAction { direction in
+            change(by: direction == .increment ? step(kind) : -step(kind))
         }
     }
 

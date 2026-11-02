@@ -79,6 +79,7 @@
 		D0C0FFEE0000000000000073 /* SeasonStats.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0C0FFEE0000000000000072 /* SeasonStats.swift */; };
 		D0C0FFEE0000000000000075 /* SeasonGoalsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0C0FFEE0000000000000074 /* SeasonGoalsView.swift */; };
 		D0C0FFEE0000000000000077 /* SeasonChartsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0C0FFEE0000000000000076 /* SeasonChartsView.swift */; };
+		D0C0FFEE0000000000000091 /* YouView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0C0FFEE0000000000000090 /* YouView.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -195,6 +196,7 @@
 		D0C0FFEE0000000000000072 /* SeasonStats.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeasonStats.swift; sourceTree = "<group>"; };
 		D0C0FFEE0000000000000074 /* SeasonGoalsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeasonGoalsView.swift; sourceTree = "<group>"; };
 		D0C0FFEE0000000000000076 /* SeasonChartsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeasonChartsView.swift; sourceTree = "<group>"; };
+		D0C0FFEE0000000000000090 /* YouView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YouView.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -306,6 +308,7 @@
 				D0C0FFEE0000000000000005 /* AboutView.swift */,
 				D0C0FFEE0000000000000074 /* SeasonGoalsView.swift */,
 				D0C0FFEE0000000000000076 /* SeasonChartsView.swift */,
+				D0C0FFEE0000000000000090 /* YouView.swift */,
 				ABC77E59309653B500633399 /* SessionHistoryView.swift */,
 			);
 			path = Dashboard;
@@ -610,6 +613,7 @@
 				D0C0FFEE0000000000000073 /* SeasonStats.swift in Sources */,
 				D0C0FFEE0000000000000075 /* SeasonGoalsView.swift in Sources */,
 				D0C0FFEE0000000000000077 /* SeasonChartsView.swift in Sources */,
+				D0C0FFEE0000000000000091 /* YouView.swift in Sources */,
 				D0C0FFEE0000000000000031 /* SessionLiveActivity.swift in Sources */,
 				D0C0FFEE0000000000000032 /* HealthWorkoutSaver.swift in Sources */,
 				D0C0FFEE0000000000000012 /* Units.swift in Sources */,

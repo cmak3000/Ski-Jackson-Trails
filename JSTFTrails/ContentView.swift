@@ -6,6 +6,8 @@ import SwiftData
 final class AppRouter {
     var selectedTab = 0
     var focusTrailName: String?
+    /// The season shown on the Season and You tabs.
+    var selectedSeason: Season = .current
 }
 
 struct ContentView: View {
@@ -42,8 +44,12 @@ struct ContentView: View {
                 }
 
             DashboardView()
-                .tabItem { Label("Season", systemImage: "chart.bar") }
+                .tabItem { Label("Season", systemImage: "checklist") }
                 .tag(1)
+
+            YouView()
+                .tabItem { Label("You", systemImage: "person.crop.circle") }
+                .tag(2)
         }
         .environment(router)
         .fullScreenCover(isPresented: $showingSession, onDismiss: {
