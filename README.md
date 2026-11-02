@@ -5,6 +5,10 @@ Foundation (JSTF) trail network in Jackson, New Hampshire, and tracking which tr
 skied each season.
 
 > **Status:** a personal project, still in development.
+>
+> **Not affiliated with JSTF.** This is an independent, unofficial app. It is not made, endorsed or
+> supported by the Jackson Ski Touring Foundation. For official trail conditions, maps and
+> information, see the JSTF.
 
 ## What it does
 
@@ -44,12 +48,16 @@ supported in the simulator; it needs real, paired devices.
 
 ## Data and credits
 
-- **Trail data** (`JSTFTrails/Resources/jstf_trails.geojson`) is derived from
-  [OpenStreetMap](https://www.openstreetmap.org/copyright) data, © OpenStreetMap contributors, and
-  is available under the [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/).
-  The MIT license below covers the source code; the trail data remains under the ODbL.
-- Trail names and numbering follow the JSTF trail system.
-- Maps are provided by Apple Maps.
+- **Trail geometry and names** (`JSTFTrails/Resources/jstf_trails.geojson`) come from
+  [OpenStreetMap](https://www.openstreetmap.org/copyright), © OpenStreetMap contributors, available
+  under the [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/). The MIT
+  license below covers the source code; the trail data remains under the ODbL.
+- **Elevation values** in that file come from U.S. government (USGS) elevation data, which is in the
+  public domain.
+- **Topographic overlay** tiles are from [OpenTopoMap](https://opentopomap.org) (map data ©
+  OpenStreetMap contributors, SRTM; style © OpenTopoMap, CC-BY-SA).
+- Base maps are provided by Apple Maps.
+- JSTF's official trail map is not included in this repository.
 
 ## License
 
