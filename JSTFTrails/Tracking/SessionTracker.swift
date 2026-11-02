@@ -24,6 +24,21 @@ final class SessionTracker {
     private var timer: Timer?
     /// Consumes `LocationService`'s update stream while a session is recording.
     private var locationTask: Task<Void, Never>?
+    /// The lock-screen / Dynamic Island view of the session.
+    private let liveActivity = SessionLiveActivity()
+
+    /// Current numbers for the Live Activity. While running, `timerStart` lets the system count
+    /// the clock itself; the text fields are in the user's chosen units.
+    private var liveActivityState: SessionActivityAttributes.ContentState {
+        let units = UnitSettings.shared.system
+        return .init(
+            isPaused: isPaused,
+            timerStart: Date().addingTimeInterval(-elapsedSeconds),
+            elapsedText: Session.clockString(elapsedSeconds),
+            distanceText: units.distanceText(km: distanceKm),
+            speedText: units.speedText(mph: currentSpeedMph)
+        )
+    }
 
     /// Starts (or restarts, after a pause) location updates and feeds them to `handleLocation`.
     private func beginLocationUpdates() {
@@ -57,11 +72,13 @@ final class SessionTracker {
         isActive = true
 
         beginLocationUpdates()
+        if let startDate { liveActivity.start(liveActivityState, startDate: startDate) }
 
         timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
             Task { @MainActor [weak self] in
                 guard let self, !self.isPaused, let resume = self.resumeDate else { return }
                 self.elapsedSeconds = self.accumulatedSeconds + Date().timeIntervalSince(resume)
+                self.liveActivity.update(self.liveActivityState)
                 if Int(self.elapsedSeconds) % Self.checkpointInterval == 0 { self.writeCheckpoint() }
             }
         }
@@ -76,6 +93,7 @@ final class SessionTracker {
         currentSpeedMph = 0
         endLocationUpdates()
         writeCheckpoint()
+        liveActivity.update(liveActivityState, force: true)
     }
 
     func resume() {
@@ -85,6 +103,7 @@ final class SessionTracker {
         lastLocation = nil
         isPaused = false
         beginLocationUpdates()
+        liveActivity.update(liveActivityState, force: true)
     }
 
     // MARK: - Crash recovery
@@ -159,9 +178,16 @@ final class SessionTracker {
             discard()
             return nil
         }
+        let started = startDate ?? Date().addingTimeInterval(-elapsedSeconds)
         let session = await stop()
         context.insert(session)
         try? context.save()
+        // Also record it in Apple Health (best effort; nothing waits on it).
+        let (seconds, distance, points) = (session.durationSeconds, session.distanceKm, session.trackPoints)
+        Task {
+            await HealthWorkoutSaver.save(startDate: started, endDate: Date(), durationSeconds: seconds,
+                                          distanceKm: distance, points: points)
+        }
         // Only drop the checkpoint once the session is safely stored.
         SessionCheckpoint.clear()
         return session
@@ -179,6 +205,7 @@ final class SessionTracker {
         timer?.invalidate()
         timer = nil
         endLocationUpdates()
+        liveActivity.end()
     }
 
     func stop() async -> Session {

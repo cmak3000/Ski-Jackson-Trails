@@ -39,6 +39,12 @@ real JSTF trail (at least 25% of it, or 500 m).
 - [ ] **Pause** stops time and distance; walking while paused adds nothing. **Resume** continues
       without a straight line across the gap.
 - [ ] Standing still for a minute does not add distance (GPS drift filter).
+- [ ] **Live Activity:** after Start, lock the phone: the lock screen shows a Ski Jackson Trails card
+      with the clock counting up, distance and speed (updating every few seconds). On an iPhone with a
+      Dynamic Island, leave the app: the island shows the skier and the clock; touch and hold to
+      expand. **Pause** shows the frozen time and a pause icon; **Resume** restarts the clock. After
+      Stop or Discard the card disappears. (If you turned Live Activities off for the app in
+      Settings, nothing shows; that is fine.)
 - [ ] **Stop** shows the summary: distance, time, top speed, and the trails credited with how much
       of each you skied. Only trails you really skied are listed.
 - [ ] Discard asks for confirmation twice. Cancel keeps the session.
@@ -47,6 +53,10 @@ real JSTF trail (at least 25% of it, or 500 m).
 
 ## 3. iPhone: history and season
 
+- [ ] **Health (phone-only sessions):** the first time you save a session, iOS asks to let the app
+      write workouts to Health. Allow it. In Health/Fitness a *Cross Country Skiing* workout appears
+      with the route (no heart rate, since the phone has none). Sessions that came from the Watch are
+      not duplicated by the phone.
 - [ ] Season tab: the session appears under recent sessions; counts per trail went up.
 - [ ] Open the session: replay, share image, GPX export all work. Open the GPX in another app
       (for example Files, Strava's upload page): the track is complete.
