@@ -2,7 +2,7 @@ import SwiftUI
 import MapKit
 
 /// Wraps an `MKMapView` so we get real polyline tap hit-testing (which SwiftUI's
-/// `Map` can't do) and an `MKTileOverlay` for OpenTopoMap elevation contours.
+/// `Map` can't do) and the bundled USGS topo `MKTileOverlay`.
 struct MapViewRepresentable: UIViewRepresentable {
     @Binding var selectedTrail: Trail?
     @Binding var recenterRequest: Bool
@@ -28,6 +28,11 @@ struct MapViewRepresentable: UIViewRepresentable {
     // Show labels only once zoomed in, so the overview stays uncluttered.
     static let labelZoomThreshold = 0.03
 
+    /// The area the bundled topo tiles cover (the trail network plus a margin).
+    static let topoRegion = MKCoordinateRegion(
+        center: CLLocationCoordinate2D(latitude: 44.194, longitude: -71.203),
+        span: MKCoordinateSpan(latitudeDelta: 0.149, longitudeDelta: 0.168))
+
     func makeCoordinator() -> Coordinator {
         Coordinator(self)
     }
@@ -51,8 +56,17 @@ struct MapViewRepresentable: UIViewRepresentable {
         }
         if followsUser { mapView.setUserTrackingMode(.follow, animated: false) }
 
-        // OpenTopoMap contour basemap disabled for now — using Apple's standard map.
-        // To re-enable: mapView.addOverlay(TopoTileOverlay(), level: .aboveLabels)
+        // USGS topo basemap bundled in the app (no cell service needed on the trails). It replaces
+        // Apple's map, which is blank offline, so keep the camera inside the area the tiles cover.
+        if TopoTilePack.bundled != nil {
+            mapView.addOverlay(TopoTileOverlay(), level: .aboveLabels)
+            mapView.setCameraBoundary(
+                MKMapView.CameraBoundary(coordinateRegion: Self.topoRegion),
+                animated: false)
+            mapView.setCameraZoomRange(
+                MKMapView.CameraZoomRange(minCenterCoordinateDistance: 300),
+                animated: false)
+        }
 
         // One MKPolyline per trail segment; remember which trail each belongs to.
         var polylines: [MKPolyline] = []

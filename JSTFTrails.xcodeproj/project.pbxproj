@@ -18,6 +18,7 @@
 		7C30124D33BB4A71692C73A6 /* JSTFTrailsWatch.app in Embed Watch Content */ = {isa = PBXBuildFile; fileRef = 701FB8FFC2FA8B881B45485C /* JSTFTrailsWatch.app */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
 		8D9A15CD2B2FF35BA818FCEF /* WatchApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70FB5BFA25569D4B30520CD5 /* WatchApp.swift */; };
 		96B683DD00948E7416F2F7E6 /* TrailMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7758C2A9E0B998181B2DE9F7 /* TrailMapView.swift */; };
+		A1B2C3D4E5F60718293A4B5C /* topo_tiles.pack in Resources */ = {isa = PBXBuildFile; fileRef = A1B2C3D4E5F60718293A4B5D /* topo_tiles.pack */; };
 		A1BACA7AFF057E84F4D31AA9 /* ActiveSessionWatchView.swift in Sources */ = {isa = PBXBuildFile; fileRef = B75889467E8BFAFDE756C968 /* ActiveSessionWatchView.swift */; };
 		ABC77E4E3096444500633399 /* TrailMatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC77E4D3096444500633399 /* TrailMatcher.swift */; };
 		ABC77E503096468000633399 /* SessionCheckpoint.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC77E4F3096468000633399 /* SessionCheckpoint.swift */; };
@@ -92,6 +93,7 @@
 		84AE5CE97F6DF7CAC6FB57E2 /* TrailMark.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrailMark.swift; sourceTree = "<group>"; };
 		8FEB28EEDE7C95A5CC82BF38 /* SessionSummaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionSummaryView.swift; sourceTree = "<group>"; };
 		9E105E5CA599E2548CA9CCB5 /* TrailDataService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrailDataService.swift; sourceTree = "<group>"; };
+		A1B2C3D4E5F60718293A4B5D /* topo_tiles.pack */ = {isa = PBXFileReference; lastKnownFileType = file; path = topo_tiles.pack; sourceTree = "<group>"; };
 		ABC77E4D3096444500633399 /* TrailMatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = TrailMatcher.swift; sourceTree = "<group>"; };
 		ABC77E4F3096468000633399 /* SessionCheckpoint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionCheckpoint.swift; sourceTree = "<group>"; };
 		ABC77E5130964FA900633399 /* SeasonProgress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SeasonProgress.swift; sourceTree = "<group>"; };
@@ -210,6 +212,7 @@
 			isa = PBXGroup;
 			children = (
 				29F1FDBA80ED5A2C3FD4E47A /* jstf_trails.geojson */,
+				A1B2C3D4E5F60718293A4B5D /* topo_tiles.pack */,
 			);
 			path = Resources;
 			sourceTree = "<group>";
@@ -376,6 +379,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				D7D30E0B359FB5D2274C6172 /* jstf_trails.geojson in Resources */,
+				A1B2C3D4E5F60718293A4B5C /* topo_tiles.pack in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

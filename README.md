@@ -17,7 +17,7 @@ skied each season.
 - **Trail credit.** Recorded routes are matched against the trail map. A trail counts as skied
   once you have covered at least 25% of it (or 500 m, whichever is smaller).
 - **Season checklist** with per-trail counts, manual adjustments, search and difficulty filters.
-- **Trail map** that fades the trails you have already skied, plus a live map during a session for
+- **Offline trail map** (USGS topo with contour lines) that fades the trails you have already skied, plus a live map during a session for
   checking trail names at crossings.
 - **Session history** with a route replay, GPX export and a shareable summary card.
 - **Apple Health.** Sessions recorded on the Watch are saved as cross-country-skiing workouts.
@@ -54,9 +54,9 @@ supported in the simulator; it needs real, paired devices.
   license below covers the source code; the trail data remains under the ODbL.
 - **Elevation values** in that file come from U.S. government (USGS) elevation data, which is in the
   public domain.
-- **Topographic overlay** tiles are from [OpenTopoMap](https://opentopomap.org) (map data ©
-  OpenStreetMap contributors, SRTM; style © OpenTopoMap, CC-BY-SA).
-- Base maps are provided by Apple Maps.
+- **Base map** is the [USGS Topo](https://www.usgs.gov/programs/national-geospatial-program/national-map)
+  basemap (U.S. government data, public domain), bundled in the app so the map works without cell
+  service. `Tools/make_topo_pack.py` rebuilds `topo_tiles.pack` for the trail region.
 - JSTF's official trail map is not included in this repository.
 
 ## License
