@@ -5,6 +5,7 @@ import SwiftUI
 enum AppLinks {
     static let privacyPolicy: URL? = nil
     static let support: URL? = nil
+    static let donateToJSTF = URL(string: "https://www.jacksonxc.org/give-now/")!
     static let source = URL(string: "https://github.com/cmak3000/JSTF-Season-Tracker")
     static let openStreetMapCopyright = URL(string: "https://www.openstreetmap.org/copyright")!
     static let usgsNationalMap = URL(string: "https://www.usgs.gov/programs/national-geospatial-program/national-map")!
@@ -29,6 +30,14 @@ struct AboutView: View {
                     Text("An independent app. It is not made, endorsed or supported by the Jackson Ski Touring Foundation. For official trail conditions and maps, see the JSTF.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
+                }
+
+                Section("Support the trails") {
+                    Text("The JSTF grooms and maintains the trails this app maps.")
+                        .font(.footnote)
+                    Link(destination: AppLinks.donateToJSTF) {
+                        Label("Give to the Jackson Ski Touring Foundation", systemImage: "heart")
+                    }
                 }
 
                 Section("Data and maps") {

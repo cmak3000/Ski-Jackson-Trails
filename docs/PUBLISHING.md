@@ -97,6 +97,10 @@ Paste something like this into "App Review Information → Notes":
 - [ ] Link the privacy policy and support pages from the About screen: set `AppLinks.privacyPolicy`
       and `AppLinks.support` in `AboutView.swift` once the pages are hosted (the links stay hidden
       until then)
+- [ ] **Donation link (App Review risk).** The About screen links to the JSTF's own donation page
+      (<https://www.jacksonxc.org/give-now/>). Apple's guidelines restrict apps that solicit
+      donations, so a reviewer may object. If so, remove the "Support the trails" section in
+      `AboutView.swift` or mention it in the review notes (it only opens the foundation's website)
 - [ ] Health disclaimer if wanted: the app is not a medical device
 
 ## 7. After release
