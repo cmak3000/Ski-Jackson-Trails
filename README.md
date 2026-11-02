@@ -61,6 +61,12 @@ supported in the simulator; it needs real, paired devices.
   service. `Tools/make_topo_pack.py` rebuilds `topo_tiles.pack` for the trail region.
 - JSTF's official trail map is not included in this repository.
 
+## Publishing
+
+The [App Store publishing checklist](docs/PUBLISHING.md) lists what is needed to release the app,
+with drafts of the required [privacy policy](docs/privacy-policy.md) and
+[support page](docs/support.md).
+
 ## License
 
 The source code is released under the [MIT License](LICENSE).
