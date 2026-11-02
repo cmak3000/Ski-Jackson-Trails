@@ -11,7 +11,7 @@ struct ActiveSessionWatchView: View {
         if manager.isActive || manager.phase == .ending {
             activeView
         } else {
-            idleView
+            NavigationStack { idleView }
         }
     }
 
@@ -118,6 +118,22 @@ struct ActiveSessionWatchView: View {
                 if let result = manager.lastResult {
                     Text(result).font(.caption2).foregroundStyle(.secondary).multilineTextAlignment(.center)
                 }
+                if !manager.lastSkiedTrails.isEmpty {
+                    VStack(alignment: .leading, spacing: 2) {
+                        ForEach(manager.lastSkiedTrails, id: \.self) { name in
+                            Label(name, systemImage: "checkmark")
+                                .font(.caption2)
+                                .foregroundStyle(.green)
+                        }
+                    }
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                }
+                NavigationLink {
+                    WatchSeasonView(store: WatchSeasonStore.shared)
+                } label: {
+                    Label("Season", systemImage: "checklist")
+                }
+
                 if outbox.pendingCount > 0 {
                     Label("\(outbox.pendingCount) waiting for iPhone", systemImage: "iphone.and.arrow.forward")
                         .font(.caption2)

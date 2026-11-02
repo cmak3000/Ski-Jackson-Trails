@@ -19,6 +19,8 @@ final class WorkoutManager: NSObject {
     private(set) var heartRate = 0.0
     /// Shown on the idle screen after a session, e.g. "0.91 mi saved — sending to iPhone".
     private(set) var lastResult: String?
+    /// Trails credited in the session that just ended, for the idle screen.
+    private(set) var lastSkiedTrails: [String] = []
     private(set) var errorMessage: String?
     /// True when the user has turned off location for this app, so nothing can be recorded.
     private(set) var locationDenied = false
@@ -59,6 +61,7 @@ final class WorkoutManager: NSObject {
         phase = .starting
         errorMessage = nil
         lastResult = nil
+        lastSkiedTrails = []
         resetStats()
 
         locationManager.requestWhenInUseAuthorization()
@@ -114,14 +117,23 @@ final class WorkoutManager: NSObject {
         await finishWorkout(keep: keep, from: startDate, to: endDate)
 
         if keep {
+            let sessionID = UUID()
+            // Credit trails right here, so the season checklist works with no iPhone around.
+            let trailNames = await creditTrails()
+            lastSkiedTrails = trailNames
+            WatchSeasonStore.shared.record(SkiRecord(
+                id: sessionID, date: startDate, distanceKm: distanceKm, trailNames: trailNames))
+
             let payload = WatchSessionPayload(
-                id: UUID(), startDate: startDate, endDate: endDate,
+                id: sessionID, startDate: startDate, endDate: endDate,
                 elapsedSeconds: elapsedSeconds, distanceKm: distanceKm,
                 maxSpeedMph: maxSpeedMph, points: points
             )
             do {
                 try SessionOutbox.shared.enqueue(payload)
-                lastResult = String(format: "%.2f mi saved — sending to iPhone", distanceKm * 0.621371)
+                let trailCount = trailNames.count
+                lastResult = String(format: "%.2f mi saved", distanceKm * 0.621371)
+                    + (trailCount > 0 ? " · \(trailCount) trail\(trailCount == 1 ? "" : "s")" : "")
             } catch {
                 errorMessage = "Couldn't queue the session for your iPhone."
             }
@@ -133,6 +145,16 @@ final class WorkoutManager: NSObject {
         routeBuilder = nil
         resetStats()
         phase = .idle
+    }
+
+    /// Names of the trails this session's track earned credit for.
+    private func creditTrails() async -> [String] {
+        let track = points.map {
+            TrackPoint(latitude: $0.latitude, longitude: $0.longitude, altitude: $0.altitude,
+                       speed: $0.speed, timestamp: $0.timestamp)
+        }
+        let segmentIDs = await TrailDataService.shared.detectSkiedTrails(from: track)
+        return TrailDataService.shared.namedTrails(forSegmentIDs: segmentIDs).map(\.name)
     }
 
     // MARK: - HealthKit workout

@@ -14,6 +14,14 @@ struct TrackPoint: Codable {
 
     var speedMph: Double { max(0, speed) * 2.23694 }
 
+    init(latitude: Double, longitude: Double, altitude: Double, speed: Double, timestamp: Date) {
+        self.latitude = latitude
+        self.longitude = longitude
+        self.altitude = altitude
+        self.speed = speed
+        self.timestamp = timestamp
+    }
+
     init(location: CLLocation) {
         self.latitude = location.coordinate.latitude
         self.longitude = location.coordinate.longitude

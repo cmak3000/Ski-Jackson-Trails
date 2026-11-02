@@ -25,7 +25,8 @@ enum Difficulty: String, Codable, CaseIterable {
         }
     }
 
-    /// UIKit equivalent for map overlays (same light/dark behavior).
+    #if !os(watchOS)
+    /// UIKit equivalent for map overlays (same light/dark behavior). The Watch has no map.
     var uiColor: UIColor {
         switch self {
         case .easy: return .systemGreen
@@ -33,6 +34,7 @@ enum Difficulty: String, Codable, CaseIterable {
         case .difficult: return .label
         }
     }
+    #endif
 
     var symbol: String {
         switch self {
