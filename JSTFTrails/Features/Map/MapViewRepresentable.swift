@@ -12,6 +12,8 @@ struct MapViewRepresentable: UIViewRepresentable {
     /// left to ski stand out and the ones already skied fade back.
     let skiedNames: Set<String>
     let highlightUnskied: Bool
+    /// Replace Apple's map with the bundled offline USGS topo map.
+    let showTopo: Bool
     let trails: [Trail]
     let labelProvider: TrailLabelProvider
 
@@ -56,18 +58,6 @@ struct MapViewRepresentable: UIViewRepresentable {
         }
         if followsUser { mapView.setUserTrackingMode(.follow, animated: false) }
 
-        // USGS topo basemap bundled in the app (no cell service needed on the trails). It replaces
-        // Apple's map, which is blank offline, so keep the camera inside the area the tiles cover.
-        if TopoTilePack.bundled != nil {
-            mapView.addOverlay(TopoTileOverlay(), level: .aboveLabels)
-            mapView.setCameraBoundary(
-                MKMapView.CameraBoundary(coordinateRegion: Self.topoRegion),
-                animated: false)
-            mapView.setCameraZoomRange(
-                MKMapView.CameraZoomRange(minCenterCoordinateDistance: 300),
-                animated: false)
-        }
-
         // One MKPolyline per trail segment; remember which trail each belongs to.
         var polylines: [MKPolyline] = []
         for trail in trails {
@@ -91,6 +81,7 @@ struct MapViewRepresentable: UIViewRepresentable {
         context.coordinator.updateSelection(selectedTrail, on: mapView)
         context.coordinator.refreshColors(on: mapView, scheme: colorScheme)
         context.coordinator.updateSkiedStyling(skied: skiedNames, highlight: highlightUnskied, on: mapView)
+        context.coordinator.updateTopo(show: showTopo, on: mapView)
 
         if recenterRequest {
             if followsUser {
@@ -285,9 +276,65 @@ struct MapViewRepresentable: UIViewRepresentable {
             return p.distance(to: proj)
         }
 
+        // MARK: Offline topo basemap
+
+        private var topoOverlay: TopoTileOverlay?
+
+        /// Turns the bundled USGS topo basemap on or off. It sits beneath the trail lines.
+        func updateTopo(show: Bool, on mapView: MKMapView) {
+            if show, topoOverlay == nil, TopoTilePack.bundled != nil {
+                let overlay = TopoTileOverlay()
+                topoOverlay = overlay
+                mapView.insertOverlay(overlay, at: 0, level: .aboveLabels)
+                mapView.setCameraZoomRange(MKMapView.CameraZoomRange(minCenterCoordinateDistance: 300),
+                                           animated: false)
+                keepInsideTopoCoverage(mapView)
+            } else if !show, let overlay = topoOverlay {
+                mapView.removeOverlay(overlay)
+                topoOverlay = nil
+                mapView.setCameraZoomRange(nil, animated: false)
+            }
+        }
+
+        // MARK: Offline topo coverage
+
+        /// The bundled tiles only cover `topoRegion`; outside it the map is blank. Once a pan or
+        /// zoom ends, ease the view back so its whole visible area is inside the coverage.
+        /// (`MKMapView.CameraBoundary` only limits the center, so the edges could still show blank.)
+        private func keepInsideTopoCoverage(_ mapView: MKMapView) {
+            guard topoOverlay != nil else { return }
+            let cover = MapViewRepresentable.topoRegion
+            let region = mapView.region
+            // Shrink both axes by the same factor: the view's shape is fixed, and a region with a
+            // different shape would be widened by MapKit to fit, pushing an edge back out.
+            let scale = min(1, cover.span.latitudeDelta / region.span.latitudeDelta,
+                            cover.span.longitudeDelta / region.span.longitudeDelta)
+            let span = MKCoordinateSpan(latitudeDelta: region.span.latitudeDelta * scale,
+                                        longitudeDelta: region.span.longitudeDelta * scale)
+
+            // Keep the center far enough from each edge that the view stays within the coverage.
+            func clamp(_ value: Double, center: Double, limit: Double, span: Double) -> Double {
+                let room = max(0, limit / 2 - span / 2)
+                return min(max(value, center - room), center + room)
+            }
+            let center = CLLocationCoordinate2D(
+                latitude: clamp(region.center.latitude, center: cover.center.latitude,
+                                limit: cover.span.latitudeDelta, span: span.latitudeDelta),
+                longitude: clamp(region.center.longitude, center: cover.center.longitude,
+                                 limit: cover.span.longitudeDelta, span: span.longitudeDelta))
+
+            let moved = abs(center.latitude - region.center.latitude) > 1e-4
+                || abs(center.longitude - region.center.longitude) > 1e-4
+            let zoomedOutTooFar = span.latitudeDelta < region.span.latitudeDelta - 1e-4
+                || span.longitudeDelta < region.span.longitudeDelta - 1e-4
+            guard moved || zoomedOutTooFar else { return }
+            mapView.setRegion(MKCoordinateRegion(center: center, span: span), animated: true)
+        }
+
         // MARK: Dynamic labels
 
         func mapView(_ mapView: MKMapView, regionDidChangeAnimated animated: Bool) {
+            keepInsideTopoCoverage(mapView)
             let region = mapView.region
             let existing = mapView.annotations.compactMap { $0 as? TrailLabelAnnotation }
 

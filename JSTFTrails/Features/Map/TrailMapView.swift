@@ -11,6 +11,8 @@ struct TrailMapView: View {
     /// Emphasize trails still to ski this season and fade the ones already skied
     /// (user-toggleable, remembered between launches).
     @AppStorage("highlightUnskiedTrails") private var highlightUnskied = true
+    /// Offline USGS topo basemap instead of Apple Maps (off by default).
+    @AppStorage("showTopoMap") private var showTopo = false
 
     private let trails = TrailDataService.shared.trails
     private let labelProvider = TrailLabelProvider(trails: TrailDataService.shared.trails)
@@ -21,6 +23,7 @@ struct TrailMapView: View {
             recenterRequest: $recenterRequest,
             skiedNames: SeasonProgress.skiedNames(sessions: sessions, marks: marks, season: .current),
             highlightUnskied: highlightUnskied,
+            showTopo: showTopo,
             trails: trails,
             labelProvider: labelProvider
         )
@@ -28,6 +31,7 @@ struct TrailMapView: View {
         .overlay(alignment: .topTrailing) { legendOverlay }
         .overlay(alignment: .bottomTrailing) {
             VStack(spacing: 12) {
+                topoToggleButton
                 skiedToggleButton
                 locateButton
             }
@@ -80,6 +84,19 @@ struct TrailMapView: View {
         }
         .accessibilityLabel("Highlight trails still to ski")
         .accessibilityValue(highlightUnskied ? "On" : "Off")
+    }
+
+    private var topoToggleButton: some View {
+        Button {
+            showTopo.toggle()
+        } label: {
+            Image(systemName: showTopo ? "mountain.2.fill" : "mountain.2")
+                .foregroundStyle(showTopo ? .green : .primary)
+                .padding(10)
+                .background(.thinMaterial, in: Circle())
+        }
+        .accessibilityLabel("Offline topo map")
+        .accessibilityValue(showTopo ? "On" : "Off")
     }
 
     private var locateButton: some View {

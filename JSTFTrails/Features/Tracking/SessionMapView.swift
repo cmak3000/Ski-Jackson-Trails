@@ -13,6 +13,7 @@ struct SessionMapView: View {
     @Query private var sessions: [Session]
     @Query private var marks: [TrailMark]
     @AppStorage("highlightUnskiedTrails") private var highlightUnskied = true
+    @AppStorage("showTopoMap") private var showTopo = false
 
     @State private var selectedTrail: Trail?
     @State private var recenterRequest = false
@@ -29,6 +30,7 @@ struct SessionMapView: View {
                 recenterRequest: $recenterRequest,
                 skiedNames: SeasonProgress.skiedNames(sessions: sessions, marks: marks, season: .current),
                 highlightUnskied: highlightUnskied,
+                showTopo: showTopo,
                 trails: trails,
                 labelProvider: labelProvider,
                 followsUser: true,
