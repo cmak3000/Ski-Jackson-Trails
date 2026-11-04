@@ -63,6 +63,11 @@ final class SessionTracker {
         LocationService.shared.stopTracking()
     }
 
+    /// Whether starting here also starts a workout on the Apple Watch (a setting; on by default).
+    private static var alsoRecordOnWatch: Bool {
+        UserDefaults.standard.object(forKey: "alsoRecordOnWatch") as? Bool ?? true
+    }
+
     func start() {
         // A new session supersedes any leftover checkpoint (it gets overwritten).
         recoverableCheckpoint = nil
@@ -81,6 +86,10 @@ final class SessionTracker {
         beginLocationUpdates()
         if let startDate { liveActivity.start(liveActivityState, startDate: startDate) }
         WatchBridge.shared.publishPhoneRecording(since: startDate)
+        // Record on the Watch too (heart rate, and its own track), unless it is already recording.
+        if Self.alsoRecordOnWatch, WatchBridge.shared.watchRecordingSince == nil {
+            WatchBridge.shared.startWatchWorkout()
+        }
 
         timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
             Task { @MainActor [weak self] in
@@ -93,8 +102,10 @@ final class SessionTracker {
     }
 
     /// Freezes the clock and stops recording movement (e.g. while riding a lift or at a break).
-    func pause() {
+    /// `notifyPeer` is false when the Watch asked for this, so the request isn't echoed back.
+    func pause(notifyPeer: Bool = true) {
         guard isActive, !isPaused, let resume = resumeDate else { return }
+        if notifyPeer { WatchBridge.shared.send(.pause) }
         accumulatedSeconds += Date().timeIntervalSince(resume)
         elapsedSeconds = accumulatedSeconds
         isPaused = true
@@ -109,8 +120,9 @@ final class SessionTracker {
         if isPaused { resume() } else { pause() }
     }
 
-    func resume() {
+    func resume(notifyPeer: Bool = true) {
         guard isActive, isPaused else { return }
+        if notifyPeer { WatchBridge.shared.send(.resume) }
         resumeDate = Date()
         // Don't count the straight line between where we paused and where we resumed.
         lastLocation = nil
@@ -186,9 +198,12 @@ final class SessionTracker {
 
     /// Ends the session, saving it to `context` when `save` is true and there was
     /// movement. Returns the saved session, or nil if it was discarded.
-    func finish(save: Bool, in context: ModelContext) async -> Session? {
+    func finish(save: Bool, in context: ModelContext, notifyPeer: Bool = true) async -> Session? {
+        // "Save" tells the other device to end and save too, and it decides for itself whether it
+        // recorded anything worth keeping; only an explicit Discard tells it to throw its recording away.
+        if notifyPeer { WatchBridge.shared.send(save ? .end : .discard) }
         guard save, hasRecordedMovement else {
-            discard()
+            discard(notifyPeer: false)
             return nil
         }
         let started = startDate ?? Date().addingTimeInterval(-elapsedSeconds)
@@ -214,7 +229,8 @@ final class SessionTracker {
     }
 
     /// Ends tracking without producing a session.
-    func discard() {
+    func discard(notifyPeer: Bool = true) {
+        if notifyPeer { WatchBridge.shared.send(.discard) }
         endTracking()
         SessionCheckpoint.clear()
     }

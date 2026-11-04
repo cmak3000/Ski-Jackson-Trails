@@ -9,6 +9,9 @@ import Observation
 @MainActor
 @Observable
 final class WorkoutManager: NSObject {
+    /// The one workout manager, shared by the screens and the iPhone-started launch path.
+    static let shared = WorkoutManager()
+
     enum Phase { case idle, starting, running, paused, ending }
 
     private(set) var phase: Phase = .idle
@@ -18,6 +21,7 @@ final class WorkoutManager: NSObject {
     private(set) var maxSpeedMph = 0.0
     private(set) var heartRate = 0.0
     /// Heart-rate readings taken while running, for the session's average and maximum.
+    @ObservationIgnored private var ticks = 0
     @ObservationIgnored private var heartRateSum = 0.0
     @ObservationIgnored private var heartRateCount = 0
     @ObservationIgnored private var heartRateMax = 0.0
@@ -83,8 +87,10 @@ final class WorkoutManager: NSObject {
         }
     }
 
-    func pause() {
+    /// `notifyPeer` is false when the iPhone asked for this, so the request isn't echoed back.
+    func pause(notifyPeer: Bool = true) {
         guard phase == .running, let resume = resumeDate else { return }
+        if notifyPeer { SessionOutbox.shared.send(.pause) }
         accumulatedSeconds += Date().timeIntervalSince(resume)
         elapsedSeconds = accumulatedSeconds
         resumeDate = nil
@@ -94,8 +100,9 @@ final class WorkoutManager: NSObject {
         locationManager.stopUpdatingLocation()
     }
 
-    func resume() {
+    func resume(notifyPeer: Bool = true) {
         guard phase == .paused else { return }
+        if notifyPeer { SessionOutbox.shared.send(.resume) }
         resumeDate = Date()
         lastLocation = nil   // don't count the straight line between where we paused and resumed
         phase = .running
@@ -105,8 +112,11 @@ final class WorkoutManager: NSObject {
 
     /// Ends the session. When `save` is true and there was movement, the workout is saved to Health
     /// and the session is queued for the iPhone; otherwise everything is discarded.
-    func end(save: Bool) async {
+    func end(save: Bool, notifyPeer: Bool = true) async {
         guard isActive, let startDate else { return }
+        // "Save" asks the phone to end and save too (it decides whether it recorded anything worth
+        // keeping); only an explicit Discard asks it to throw its recording away.
+        if notifyPeer { SessionOutbox.shared.send(save ? .end : .discard) }
         if phase == .running, let resume = resumeDate {
             accumulatedSeconds += Date().timeIntervalSince(resume)
         }
@@ -265,6 +275,14 @@ final class WorkoutManager: NSObject {
     private func tick() {
         guard phase == .running, let resume = resumeDate else { return }
         elapsedSeconds = accumulatedSeconds + Date().timeIntervalSince(resume)
+        ticks += 1
+        if ticks % 5 == 0 { sendLive() }
+    }
+
+    /// Every few seconds, tells the iPhone how the session is going (for its "Watch is recording" card).
+    private func sendLive() {
+        SessionOutbox.shared.sendLive(PeerLive(
+            isPaused: phase == .paused, elapsedSeconds: elapsedSeconds, distanceKm: distanceKm, sent: Date()))
     }
 
     private func handle(_ location: CLLocation) {

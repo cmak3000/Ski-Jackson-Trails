@@ -83,6 +83,9 @@
 		FECABD0DC89C0470DF5F4678 /* SessionSummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8FEB28EEDE7C95A5CC82BF38 /* SessionSummaryView.swift */; };
 		D0C0FFEE00000000000000B1 /* PeerRecording.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0C0FFEE00000000000000B0 /* PeerRecording.swift */; };
 		D0C0FFEE00000000000000B2 /* PeerRecording.swift in Sources (Watch) */ = {isa = PBXBuildFile; fileRef = D0C0FFEE00000000000000B0 /* PeerRecording.swift */; };
+		D0C0FFEE00000000000000C1 /* PeerLink.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0C0FFEE00000000000000C0 /* PeerLink.swift */; };
+		D0C0FFEE00000000000000C2 /* PeerLink.swift in Sources (Watch) */ = {isa = PBXBuildFile; fileRef = D0C0FFEE00000000000000C0 /* PeerLink.swift */; };
+		D0C0FFEE00000000000000C4 /* WatchRecordingCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0C0FFEE00000000000000C3 /* WatchRecordingCard.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -202,6 +205,8 @@
 		EDF42C05F9D87D4D50E90982 /* ActiveSessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ActiveSessionView.swift; sourceTree = "<group>"; };
 		F7131AB96A0AB2DB7B1C4F1A /* Session.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Session.swift; sourceTree = "<group>"; };
 		D0C0FFEE00000000000000B0 /* PeerRecording.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeerRecording.swift; sourceTree = "<group>"; };
+		D0C0FFEE00000000000000C0 /* PeerLink.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PeerLink.swift; sourceTree = "<group>"; };
+		D0C0FFEE00000000000000C3 /* WatchRecordingCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchRecordingCard.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -291,6 +296,7 @@
 				ABC77E57309653B000633399 /* SessionRowView.swift */,
 				ABC77E5B309653C700633399 /* SessionShareCard.swift */,
 				ABC77E803097AF0D00633399 /* SessionMapView.swift */,
+				D0C0FFEE00000000000000C3 /* WatchRecordingCard.swift */,
 			);
 			path = Tracking;
 			sourceTree = "<group>";
@@ -394,6 +400,7 @@
 				D0C0FFEE0000000000000072 /* SeasonStats.swift */,
 				D0C0FFEE0000000000000011 /* Units.swift */,
 				D0C0FFEE00000000000000B0 /* PeerRecording.swift */,
+				D0C0FFEE00000000000000C0 /* PeerLink.swift */,
 				C0DE00000000000000000002 /* Season.swift */,
 				C0DE00000000000000000004 /* SeasonLog.swift */,
 			);
@@ -588,6 +595,7 @@
 				ABC77E8D3097B42E00633399 /* WorkoutManager.swift in Sources */,
 				D0C0FFEE0000000000000013 /* Units.swift in Sources */,
 				D0C0FFEE00000000000000B2 /* PeerRecording.swift in Sources (Watch) */,
+				D0C0FFEE00000000000000C2 /* PeerLink.swift in Sources (Watch) */,
 				C0DE00000000000000000065 /* Season.swift in Sources */,
 				C0DE00000000000000000067 /* SeasonLog.swift in Sources */,
 				C0DE00000000000000000068 /* WatchSeasonStore.swift in Sources */,
@@ -627,6 +635,8 @@
 				D0C0FFEE00000000000000A1 /* SessionMerge.swift in Sources */,
 				D0C0FFEE0000000000000012 /* Units.swift in Sources */,
 				D0C0FFEE00000000000000B1 /* PeerRecording.swift in Sources */,
+				D0C0FFEE00000000000000C1 /* PeerLink.swift in Sources */,
+				D0C0FFEE00000000000000C4 /* WatchRecordingCard.swift in Sources */,
 				D0C0FFEE0000000000000006 /* AboutView.swift in Sources */,
 				C0DE00000000000000000064 /* Season.swift in Sources */,
 				C0DE00000000000000000066 /* SeasonLog.swift in Sources */,

@@ -38,11 +38,16 @@ struct ContentView: View {
                 .tag(0)
                 .overlay(alignment: .bottom) {
                     if !tracker.isActive {
-                        StartSessionButton(tracker: tracker, showingSession: $showingSession,
+                        VStack(spacing: 12) {
+                            if WatchBridge.shared.watchRecordingSince != nil {
+                                WatchRecordingCard(bridge: WatchBridge.shared)
+                            }
+                            StartSessionButton(tracker: tracker, showingSession: $showingSession,
                                            watchIsRecording: WatchBridge.shared.watchRecordingSince != nil,
                                            confirmingStart: $confirmingStartWhileWatchRecords)
-                            // The overlay already sits above the tab bar (safe area); no magic offset.
-                            .padding(.bottom, 24)
+                        }
+                        // The overlay already sits above the tab bar (safe area); no magic offset.
+                        .padding(.bottom, 24)
                     }
                 }
 
@@ -86,7 +91,22 @@ struct ContentView: View {
             // Sessions recorded on the Apple Watch arrive as files; import them as they land,
             // and any that arrived while the app wasn't running.
             WatchBridge.shared.onSessionReceived = { importWatchSessions() }
+            WatchBridge.shared.onCommand = { command in handlePeer(command) }
             importWatchSessions()
+        }
+    }
+
+    /// The Watch asked this phone to pause, resume, end or discard its running session.
+    private func handlePeer(_ command: PeerCommand) {
+        guard tracker.isActive else { return }
+        switch command {
+        case .pause: tracker.pause(notifyPeer: false)
+        case .resume: tracker.resume(notifyPeer: false)
+        case .end, .discard:
+            Task {
+                completedSession = await tracker.finish(save: command == .end, in: modelContext, notifyPeer: false)
+                showingSession = false
+            }
         }
     }
 

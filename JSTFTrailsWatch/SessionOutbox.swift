@@ -17,6 +17,8 @@ final class SessionOutbox: NSObject, WCSessionDelegate {
     private(set) var pendingCount = 0
     /// When the iPhone started a session that is still running, or nil (kept up to date by the phone).
     private(set) var phoneRecordingSince: Date?
+    /// Called when the iPhone asks this Watch to pause, resume, end or discard its session.
+    @ObservationIgnored var onCommand: ((PeerCommand) -> Void)?
 
     @ObservationIgnored private let folder = URL.documentsDirectory
         .appending(path: "Outbox", directoryHint: .isDirectory)
@@ -69,6 +71,24 @@ final class SessionOutbox: NSObject, WCSessionDelegate {
     nonisolated func session(_ session: WCSession, didReceiveApplicationContext applicationContext: [String: Any]) {
         let since = PeerRecording.recordingSince(in: applicationContext, key: PeerRecording.phoneKey)
         Task { @MainActor in self.phoneRecordingSince = since }
+    }
+
+    nonisolated func session(_ session: WCSession, didReceiveMessage message: [String: Any]) {
+        guard let command = PeerMessage.command(in: message) else { return }
+        Task { @MainActor in self.onCommand?(command) }
+    }
+
+    /// Asks the iPhone to pause, resume, end or discard its session. Does nothing if the phone isn't
+    /// reachable right now.
+    func send(_ command: PeerCommand) {
+        guard WCSession.isSupported(), WCSession.default.isReachable else { return }
+        WCSession.default.sendMessage(PeerMessage.message(for: command), replyHandler: nil, errorHandler: nil)
+    }
+
+    /// Shares the running session's numbers with the iPhone so it can show them.
+    func sendLive(_ live: PeerLive) {
+        guard WCSession.isSupported(), WCSession.default.isReachable else { return }
+        WCSession.default.sendMessage(PeerMessage.message(for: live), replyHandler: nil, errorHandler: nil)
     }
 
     /// Tells the iPhone that the Watch started (or stopped) recording a session.

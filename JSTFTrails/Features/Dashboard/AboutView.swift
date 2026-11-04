@@ -15,6 +15,7 @@ enum AppLinks {
 struct AboutView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var units = UnitSettings.shared
+    @AppStorage("alsoRecordOnWatch") private var alsoRecordOnWatch = true
 
     private var version: String {
         let info = Bundle.main.infoDictionary
@@ -33,6 +34,13 @@ struct AboutView: View {
                     .pickerStyle(.inline)
                     .labelsHidden()
                     Text("Applies to distance, speed and elevation on the iPhone. The Watch has its own setting.")
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                }
+
+                Section("Apple Watch") {
+                    Toggle("Also record on Apple Watch", isOn: $alsoRecordOnWatch)
+                    Text("Starting a session on the iPhone also starts one on your Watch for heart rate. Afterwards the two are merged into one session.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
                 }

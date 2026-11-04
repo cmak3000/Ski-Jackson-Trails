@@ -114,6 +114,15 @@ Leave the iPhone at home or switch it to airplane mode with Bluetooth off for th
       Watch is recording" with *Start on iPhone Too*. Do the same the other way (Watch Start while the
       phone records): "iPhone is recording". Ski a short loop with both, end both. You should end up with
       **one** session (the Watch's, with heart rate), named as you named the phone's, not two.
+- [ ] **Start on iPhone starts the Watch too:** tap Start Skiing on the phone: within a few seconds the
+      Watch app opens and starts recording (first time: allow Health/location on the Watch). Turn this
+      off in About → Apple Watch → *Also record on Apple Watch*.
+- [ ] **Start on the Watch shows on the iPhone:** start on the Watch, open the phone app's Map tab: a
+      card "Apple Watch is recording · 12:34 · 1.2 mi" appears and updates every few seconds, with
+      Pause/Resume and End buttons that act on the Watch.
+- [ ] **Pause / Resume / End stay in step:** pause on either device and the other pauses; end with Save
+      on either and the other ends and saves too; Discard on either discards on the other. After ending,
+      you get **one** session (the Watch's, with heart rate).
 - [ ] The Live Activity appears on the Watch's Smart Stack when the iPhone records (system behavior;
       its "continue on iPhone" tap just opens the phone app).
 

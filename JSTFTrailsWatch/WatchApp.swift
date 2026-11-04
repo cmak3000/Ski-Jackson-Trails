@@ -1,14 +1,38 @@
 import SwiftUI
+import WatchKit
+import HealthKit
+
+/// Receives the iPhone's request to start a workout (it launches this app in the background).
+final class WatchAppDelegate: NSObject, WKApplicationDelegate {
+    func handle(_ workoutConfiguration: HKWorkoutConfiguration) {
+        Task { @MainActor in
+            // Already recording here? Then there is nothing to start.
+            if WorkoutManager.shared.phase == .idle { await WorkoutManager.shared.start() }
+        }
+    }
+}
 
 @main
 struct JSTFTrailsWatchApp: App {
-    @State private var manager = WorkoutManager()
+    @WKApplicationDelegateAdaptor private var delegate: WatchAppDelegate
+    private let manager = WorkoutManager.shared
 
     var body: some Scene {
         WindowGroup {
             ActiveSessionWatchView(manager: manager, outbox: SessionOutbox.shared)
                 // Starts the phone link, and re-sends any session the iPhone hasn't confirmed yet.
-                .task { SessionOutbox.shared.activate() }
+                .task {
+                    SessionOutbox.shared.onCommand = { command in
+                        // The iPhone's controls act here without echoing the request back.
+                        switch command {
+                        case .pause: manager.pause(notifyPeer: false)
+                        case .resume: manager.resume(notifyPeer: false)
+                        case .end: Task { await manager.end(save: true, notifyPeer: false) }
+                        case .discard: Task { await manager.end(save: false, notifyPeer: false) }
+                        }
+                    }
+                    SessionOutbox.shared.activate()
+                }
         }
     }
 }
