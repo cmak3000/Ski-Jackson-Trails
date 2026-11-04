@@ -45,3 +45,23 @@ struct UnitsTests {
         #expect(UnitSystem.imperial.elevationUnit == "ft" && UnitSystem.metric.elevationUnit == "m")
     }
 }
+
+struct PaceTests {
+    @Test("pace is time per mile or per kilometer")
+    func pace() {
+        // 1.609344 km (1 mi) in 12 minutes.
+        #expect(UnitSystem.imperial.paceText(distanceKm: 1.609344, seconds: 720) == "12:00 /mi")
+        #expect(UnitSystem.metric.paceText(distanceKm: 2, seconds: 600) == "5:00 /km")
+    }
+
+    @Test("seconds are zero-padded")
+    func padding() {
+        #expect(UnitSystem.metric.paceText(distanceKm: 1, seconds: 425) == "7:05 /km")
+    }
+
+    @Test("too little distance or time gives no pace")
+    func tooLittle() {
+        #expect(UnitSystem.metric.paceText(distanceKm: 0.01, seconds: 60) == nil)
+        #expect(UnitSystem.metric.paceText(distanceKm: 1, seconds: 0) == nil)
+    }
+}

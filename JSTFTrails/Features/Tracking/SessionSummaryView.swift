@@ -4,6 +4,9 @@ import MapKit
 struct SessionSummaryView: View {
     let session: Session
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.modelContext) private var modelContext
+    @State private var renaming = false
+    @State private var draftName = ""
     /// Built once when the screen appears, then offered in the share menu.
     @State private var gpxFile: SessionGPXFile?
     @State private var shareCard: UIImage?
@@ -18,6 +21,7 @@ struct SessionSummaryView: View {
         NavigationStack {
             ScrollView {
                 VStack(spacing: 20) {
+                    titleHeader
                     // Route with a scrubber / play button (needs at least two fixes)
                     if points.count >= 2 {
                         SessionReplayView(points: points)
@@ -36,6 +40,15 @@ struct SessionSummaryView: View {
                                  value: UnitSettings.shared.system.elevationText(meters: elevation.lossMeters))
                         statCard(icon: "clock", label: "Duration",
                                  value: session.formattedDuration)
+                        statCard(icon: "figure.walk.motion", label: "Avg Pace",
+                                 value: UnitSettings.shared.system.paceText(
+                                    distanceKm: session.distanceKm, seconds: session.durationSeconds) ?? "–")
+                        if let avg = session.avgHeartRate {
+                            statCard(icon: "heart.fill", label: "Avg Heart Rate", value: "\(Int(avg.rounded())) bpm")
+                        }
+                        if let max = session.maxHeartRate {
+                            statCard(icon: "heart.fill", label: "Max Heart Rate", value: "\(Int(max.rounded())) bpm")
+                        }
                         statCard(icon: "mappin.and.ellipse", label: "Trails",
                                  value: "\(skiedTrails.count)")
                     }
@@ -78,7 +91,7 @@ struct SessionSummaryView: View {
                     Button("Done") { dismiss() }
                 }
             }
-            .task {
+            .task(id: session.customName) {
                 guard points.count >= 2 else { return }
                 gpxFile = SessionGPXFile(date: session.date, points: points)
                 // The card needs a map snapshot, so it arrives a moment later.
@@ -87,6 +100,45 @@ struct SessionSummaryView: View {
                     stats: SessionShareStats(session: session, trailNames: skiedTrails.map(\.name))
                 )
             }
+        }
+    }
+
+    /// The session's name (or its date) with a button to rename it.
+    private var titleHeader: some View {
+        HStack(alignment: .firstTextBaseline) {
+            VStack(alignment: .leading, spacing: 2) {
+                Text(session.customName ?? session.date.formatted(date: .long, time: .omitted))
+                    .font(.title2.bold())
+                    .fixedSize(horizontal: false, vertical: true)
+                if session.customName != nil {
+                    Text(session.date.formatted(date: .long, time: .shortened))
+                        .font(.subheadline).foregroundStyle(.secondary)
+                } else {
+                    Text(session.date.formatted(date: .omitted, time: .shortened))
+                        .font(.subheadline).foregroundStyle(.secondary)
+                }
+            }
+            Spacer()
+            Button {
+                draftName = session.customName ?? ""
+                renaming = true
+            } label: {
+                Image(systemName: "pencil.circle")
+                    .font(.title2)
+            }
+            .accessibilityLabel("Rename session")
+        }
+        .padding(.horizontal)
+        .alert("Rename Session", isPresented: $renaming) {
+            TextField("Name", text: $draftName)
+            Button("Save") {
+                let trimmed = draftName.trimmingCharacters(in: .whitespacesAndNewlines)
+                session.name = trimmed.isEmpty ? nil : trimmed
+                try? modelContext.save()
+            }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("Leave it empty to show the date instead.")
         }
     }
 

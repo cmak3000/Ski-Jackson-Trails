@@ -17,6 +17,10 @@ final class WorkoutManager: NSObject {
     private(set) var currentSpeedMph = 0.0
     private(set) var maxSpeedMph = 0.0
     private(set) var heartRate = 0.0
+    /// Heart-rate readings taken while running, for the session's average and maximum.
+    @ObservationIgnored private var heartRateSum = 0.0
+    @ObservationIgnored private var heartRateCount = 0
+    @ObservationIgnored private var heartRateMax = 0.0
     /// Shown on the idle screen after a session, e.g. "0.91 mi saved — sending to iPhone".
     private(set) var lastResult: String?
     /// Trails credited in the session that just ended, for the idle screen.
@@ -127,7 +131,9 @@ final class WorkoutManager: NSObject {
             let payload = WatchSessionPayload(
                 id: sessionID, startDate: startDate, endDate: endDate,
                 elapsedSeconds: elapsedSeconds, distanceKm: distanceKm,
-                maxSpeedMph: maxSpeedMph, points: points
+                maxSpeedMph: maxSpeedMph, points: points,
+                avgHeartRate: heartRateCount > 0 ? heartRateSum / Double(heartRateCount) : nil,
+                maxHeartRate: heartRateCount > 0 ? heartRateMax : nil
             )
             do {
                 try SessionOutbox.shared.enqueue(payload)
@@ -224,6 +230,15 @@ final class WorkoutManager: NSObject {
 
     // MARK: - Stats
 
+    /// Shows the reading, and counts it toward the session's average and maximum while running.
+    fileprivate func recordHeartRate(_ bpm: Double) {
+        heartRate = bpm
+        guard phase == .running, bpm > 0 else { return }
+        heartRateSum += bpm
+        heartRateCount += 1
+        heartRateMax = max(heartRateMax, bpm)
+    }
+
     private func resetStats() {
         elapsedSeconds = 0
         distanceKm = 0
@@ -231,6 +246,9 @@ final class WorkoutManager: NSObject {
         maxSpeedMph = 0
         heartRate = 0
         points = []
+        heartRateSum = 0
+        heartRateCount = 0
+        heartRateMax = 0
         lastLocation = nil
         startDate = nil
         resumeDate = nil
@@ -301,7 +319,7 @@ extension WorkoutManager: HKLiveWorkoutBuilderDelegate {
                 .mostRecentQuantity()?
                 .doubleValue(for: HKUnit.count().unitDivided(by: .minute()))
         else { return }
-        Task { @MainActor in self.heartRate = bpm }
+        Task { @MainActor in self.recordHeartRate(bpm) }
     }
 }
 

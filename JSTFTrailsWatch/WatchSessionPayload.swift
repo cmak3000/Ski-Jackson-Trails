@@ -25,4 +25,8 @@ struct WatchSessionPayload: Codable, Equatable {
     var distanceKm: Double
     var maxSpeedMph: Double
     var points: [WatchTrackPoint]
+    /// Heart rate over the session in beats per minute (nil when the Watch had no readings; an
+    /// older Watch app leaves these out entirely).
+    var avgHeartRate: Double? = nil
+    var maxHeartRate: Double? = nil
 }

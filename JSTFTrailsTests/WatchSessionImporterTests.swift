@@ -197,3 +197,24 @@ struct WatchSessionImporterTests {
         #expect(FileManager.default.fileExists(atPath: source.path()), "the original is left alone")
     }
 }
+
+
+struct WatchHeartRateTests {
+    @Test("heart rate sent by the Watch is kept on the session; an older payload without it still decodes")
+    func heartRateOptional() throws {
+        var payload = WatchSessionPayload(
+            id: UUID(), startDate: Date(timeIntervalSince1970: 1_700_000_000),
+            endDate: Date(timeIntervalSince1970: 1_700_000_600), elapsedSeconds: 600,
+            distanceKm: 1, maxSpeedMph: 5, points: [])
+        payload.avgHeartRate = 142
+        payload.maxHeartRate = 171
+        let decoded = try JSONDecoder().decode(WatchSessionPayload.self, from: JSONEncoder().encode(payload))
+        #expect(decoded.avgHeartRate == 142)
+        #expect(decoded.maxHeartRate == 171)
+
+        // The JSON an older Watch app would send has no heart-rate keys at all.
+        let old = #"{"id":"6E1F5E2A-0C7A-4D58-9C0E-3A6B2D5F1A11","startDate":0,"endDate":600,"elapsedSeconds":600,"distanceKm":1,"maxSpeedMph":5,"points":[]}"#
+        let decodedOld = try JSONDecoder().decode(WatchSessionPayload.self, from: Data(old.utf8))
+        #expect(decodedOld.avgHeartRate == nil)
+    }
+}

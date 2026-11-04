@@ -55,6 +55,14 @@ enum UnitSystem: String, CaseIterable, Identifiable, Sendable {
         number(elevation(feet: feet), 0, unit: elevationUnit)
     }
 
+    /// Average pace as "12:34 /mi" or "7:48 /km"; nil when there is too little distance to say.
+    func paceText(distanceKm: Double, seconds: Double) -> String? {
+        let shown = distance(km: distanceKm)
+        guard shown >= 0.05, seconds > 0 else { return nil }
+        let perUnit = Int((seconds / shown).rounded())
+        return String(format: "%d:%02d /%@", perUnit / 60, perUnit % 60, distanceUnit)
+    }
+
     private func number(_ value: Double, _ decimals: Int, unit: String?) -> String {
         let text = String(format: "%.\(decimals)f", value)
         return unit.map { "\(text) \($0)" } ?? text

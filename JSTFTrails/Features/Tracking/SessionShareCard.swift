@@ -4,14 +4,24 @@ import MapKit
 /// The text shown on a session's share card.
 struct SessionShareStats {
     let dateText: String
+    /// The session's own name, when it has one.
+    let title: String?
     let distanceText: String
     let durationText: String
     let maxSpeedText: String
+    let paceText: String
+    /// "142 avg / 171 max", or nil when there was no heart-rate data.
+    let heartRateText: String?
     let trailNames: [String]
 
     @MainActor
     init(session: Session, trailNames: [String]) {
         dateText = session.date.formatted(date: .long, time: .omitted)
+        title = session.customName
+        paceText = UnitSettings.shared.system.paceText(distanceKm: session.distanceKm, seconds: session.durationSeconds) ?? "–"
+        heartRateText = session.avgHeartRate.flatMap { avg in
+            session.maxHeartRate.map { "\(Int(avg.rounded())) avg / \(Int($0.rounded())) max" }
+        }
         distanceText = UnitSettings.shared.system.distanceText(km: session.distanceKm)
         durationText = session.formattedDuration
         maxSpeedText = UnitSettings.shared.system.speedText(mph: session.maxSpeedMph)
@@ -36,13 +46,24 @@ struct SessionShareCard: View {
                 Text("SKI JACKSON TRAILS")
                     .font(.caption.weight(.bold))
                     .foregroundStyle(.green)
-                Text(stats.dateText).font(.title3.bold())
+                if let title = stats.title {
+                    Text(title).font(.title3.bold()).lineLimit(1)
+                    Text(stats.dateText).font(.caption).foregroundStyle(.secondary)
+                } else {
+                    Text(stats.dateText).font(.title3.bold())
+                }
             }
 
             HStack(spacing: 0) {
                 stat(stats.distanceText, "Distance")
                 stat(stats.durationText, "Time")
                 stat(stats.maxSpeedText, "Top Speed")
+            }
+            HStack(spacing: 0) {
+                stat(stats.paceText, "Avg Pace")
+                if let heartRate = stats.heartRateText {
+                    stat(heartRate, "Heart Rate (bpm)")
+                }
             }
 
             if !stats.trailNames.isEmpty {

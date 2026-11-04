@@ -62,7 +62,9 @@ enum WatchSessionImporter {
                 distanceKm: payload.distanceKm,
                 maxSpeedMph: payload.maxSpeedMph,
                 trailIDs: trailIDs,
-                trackPoints: payload.points
+                trackPoints: payload.points,
+                avgHeartRate: payload.avgHeartRate,
+                maxHeartRate: payload.maxHeartRate
             )
             context.insert(session)
             do {

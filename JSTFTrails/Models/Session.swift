@@ -10,6 +10,11 @@ final class Session {
     var maxSpeedMph: Double
     var trailIDs: [String]
     var trackPointsData: Data  // encoded [TrackPoint]
+    /// A name the user gave the session (optional, so existing sessions need no migration).
+    var name: String?
+    /// Heart rate in beats per minute, from the Watch (nil for sessions recorded on the phone alone).
+    var avgHeartRate: Double?
+    var maxHeartRate: Double?
 
     init(
         id: UUID = UUID(),
@@ -18,7 +23,10 @@ final class Session {
         distanceKm: Double = 0,
         maxSpeedMph: Double = 0,
         trailIDs: [String] = [],
-        trackPoints: [TrackPoint] = []
+        trackPoints: [TrackPoint] = [],
+        name: String? = nil,
+        avgHeartRate: Double? = nil,
+        maxHeartRate: Double? = nil
     ) {
         self.id = id
         self.date = date
@@ -26,11 +34,20 @@ final class Session {
         self.distanceKm = distanceKm
         self.maxSpeedMph = maxSpeedMph
         self.trailIDs = trailIDs
+        self.name = name
+        self.avgHeartRate = avgHeartRate
+        self.maxHeartRate = maxHeartRate
         self.trackPointsData = (try? JSONEncoder().encode(trackPoints)) ?? Data()
     }
 
     var trackPoints: [TrackPoint] {
         (try? JSONDecoder().decode([TrackPoint].self, from: trackPointsData)) ?? []
+    }
+
+    /// The name to show: what the user typed, or nil when there is none.
+    var customName: String? {
+        let trimmed = name?.trimmingCharacters(in: .whitespacesAndNewlines) ?? ""
+        return trimmed.isEmpty ? nil : trimmed
     }
 
     var distanceMi: Double { distanceKm * 0.621371 }

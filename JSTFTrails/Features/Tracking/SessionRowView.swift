@@ -7,9 +7,15 @@ struct SessionRowView: View {
     var body: some View {
         HStack {
             VStack(alignment: .leading, spacing: 3) {
-                Text(session.date, style: .date).font(.subheadline.bold())
+                if let name = session.customName {
+                    Text(name).font(.subheadline.bold()).lineLimit(1)
+                } else {
+                    Text(session.date, style: .date).font(.subheadline.bold())
+                }
                 let trailCount = TrailDataService.shared.namedTrails(forSegmentIDs: session.trailIDs).count
-                Text("\(trailCount) trail\(trailCount == 1 ? "" : "s")")
+                let trails = "\(trailCount) trail\(trailCount == 1 ? "" : "s")"
+                // A named session shows its date here, since the name took the title's place.
+                Text(session.customName == nil ? trails : "\(session.date.formatted(date: .abbreviated, time: .omitted)) · \(trails)")
                     .font(.caption).foregroundStyle(.secondary)
             }
             Spacer()

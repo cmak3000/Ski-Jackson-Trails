@@ -109,7 +109,7 @@ struct SessionMapView: View {
                 .padding(.bottom, 16)
                 .transition(.move(edge: .bottom).combined(with: .opacity))
         } else {
-            Text("Tap a trail to check its name")
+            Text("Tap a trail to see its name and skied status")
                 .font(.footnote.weight(.medium))
                 .padding(.horizontal, 14)
                 .padding(.vertical, 8)
