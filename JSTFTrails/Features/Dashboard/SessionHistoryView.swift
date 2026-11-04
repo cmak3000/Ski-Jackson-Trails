@@ -9,6 +9,7 @@ struct SessionHistoryView: View {
     @State private var confirmingRedetect = false
     @State private var isRedetecting = false
     @State private var redetectMessage: String?
+    @State private var mergeMessage: String?
 
     /// Sessions grouped by season, newest season first (each group is already newest-first).
     private var groups: [(season: Season, sessions: [Session])] {
@@ -50,6 +51,14 @@ struct SessionHistoryView: View {
                     } label: {
                         Label("Re-detect Trails…", systemImage: "arrow.triangle.2.circlepath")
                     }
+                    Button {
+                        let removed = SessionMerge.mergeSavedDuplicates(in: modelContext)
+                        mergeMessage = removed == 0
+                            ? "No duplicate sessions found."
+                            : "Merged \(removed) duplicate session\(removed == 1 ? "" : "s") (the same ski recorded on the iPhone and the Watch)."
+                    } label: {
+                        Label("Merge Duplicate Sessions", systemImage: "rectangle.on.rectangle")
+                    }
                 } label: {
                     Image(systemName: "ellipsis.circle")
                 }
@@ -69,6 +78,14 @@ struct SessionHistoryView: View {
             Button("Cancel", role: .cancel) {}
         } message: {
             Text("Recomputes which trails each saved session covered, from its recorded GPS track, using the current rules. Your manual adjustments aren't changed, and sessions without a track are skipped.")
+        }
+        .alert("Merge Duplicate Sessions", isPresented: Binding(
+            get: { mergeMessage != nil },
+            set: { if !$0 { mergeMessage = nil } }
+        )) {
+            Button("OK", role: .cancel) {}
+        } message: {
+            Text(mergeMessage ?? "")
         }
         .alert("Re-detect Trails", isPresented: Binding(
             get: { redetectMessage != nil },

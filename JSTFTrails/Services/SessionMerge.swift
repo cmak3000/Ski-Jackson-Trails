@@ -25,6 +25,59 @@ enum SessionMerge {
         return first...last
     }
 
+    /// One saved recording, reduced to what deciding "same ski?" needs.
+    struct Candidate: Equatable {
+        let id: UUID
+        let span: ClosedRange<Date>
+        let hasHeartRate: Bool
+        let pointCount: Int
+    }
+
+    /// Groups recordings of the same ski. In each group the first id is the one to keep (the one with
+    /// heart rate, else the one with more points); the rest are the duplicates to remove.
+    static func duplicateGroups(_ candidates: [Candidate]) -> [(keep: UUID, remove: [UUID])] {
+        // Best first, so the first of each group is the keeper.
+        let ordered = candidates.sorted {
+            ($0.hasHeartRate ? 1 : 0, $0.pointCount) > ($1.hasHeartRate ? 1 : 0, $1.pointCount)
+        }
+        var groups: [[Candidate]] = []
+        for candidate in ordered {
+            if let index = groups.firstIndex(where: { isSameSki($0[0].span, candidate.span) }) {
+                groups[index].append(candidate)
+            } else {
+                groups.append([candidate])
+            }
+        }
+        return groups.filter { $0.count > 1 }.map { (keep: $0[0].id, remove: $0.dropFirst().map(\.id)) }
+    }
+
+    /// Merges recordings of the same ski that are already saved (from before duplicates were merged
+    /// automatically). Returns how many sessions were removed.
+    @MainActor
+    @discardableResult
+    static func mergeSavedDuplicates(in context: ModelContext) -> Int {
+        let all = (try? context.fetch(FetchDescriptor<Session>())) ?? []
+        let byID = Dictionary(uniqueKeysWithValues: all.map { ($0.id, $0) })
+        let candidates = all.compactMap { session -> Candidate? in
+            let points = session.trackPoints
+            guard let span = span(of: points) else { return nil }
+            return Candidate(id: session.id, span: span, hasHeartRate: session.avgHeartRate != nil,
+                             pointCount: points.count)
+        }
+        var removed = 0
+        for group in duplicateGroups(candidates) {
+            guard let keeper = byID[group.keep] else { continue }
+            for id in group.remove {
+                guard let duplicate = byID[id] else { continue }
+                if keeper.customName == nil { keeper.name = duplicate.customName }
+                context.delete(duplicate)
+                removed += 1
+            }
+        }
+        if removed > 0 { try? context.save() }
+        return removed
+    }
+
     /// Saved sessions that cover the same time as `span`.
     @MainActor
     static func sessions(overlapping span: ClosedRange<Date>, in context: ModelContext) -> [Session] {

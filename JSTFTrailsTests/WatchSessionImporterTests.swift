@@ -290,3 +290,50 @@ struct SessionMergeTests {
         #expect(found.map(\.id) == [watch.id])
     }
 }
+
+@Suite("Finding duplicate recordings")
+struct DuplicateGroupsTests {
+    private func range(_ start: Double, _ end: Double) -> ClosedRange<Date> {
+        Date(timeIntervalSince1970: start)...Date(timeIntervalSince1970: end)
+    }
+
+    private func candidate(_ span: ClosedRange<Date>, heartRate: Bool = false, points: Int = 100) -> SessionMerge.Candidate {
+        SessionMerge.Candidate(id: UUID(), span: span, hasHeartRate: heartRate, pointCount: points)
+    }
+
+    @Test("two recordings of the same ski: the one with heart rate is kept")
+    func keepsHeartRate() {
+        let phone = candidate(range(0, 1000), points: 900)
+        let watch = candidate(range(20, 1010), heartRate: true, points: 400)
+        let groups = SessionMerge.duplicateGroups([phone, watch])
+        #expect(groups.count == 1)
+        #expect(groups[0].keep == watch.id)
+        #expect(groups[0].remove == [phone.id])
+    }
+
+    @Test("without heart rate, the recording with more points is kept")
+    func keepsMorePoints() {
+        let sparse = candidate(range(0, 1000), points: 100)
+        let dense = candidate(range(0, 1000), points: 500)
+        let groups = SessionMerge.duplicateGroups([sparse, dense])
+        #expect(groups.first?.keep == dense.id)
+    }
+
+    @Test("separate skis are left alone")
+    func separate() {
+        let morning = candidate(range(0, 1000))
+        let afternoon = candidate(range(50_000, 51_000))
+        #expect(SessionMerge.duplicateGroups([morning, afternoon]).isEmpty)
+    }
+
+    @Test("three recordings of one ski collapse to one")
+    func three() {
+        let a = candidate(range(0, 1000), heartRate: true)
+        let b = candidate(range(10, 1000))
+        let c = candidate(range(30, 990))
+        let groups = SessionMerge.duplicateGroups([b, a, c])
+        #expect(groups.count == 1)
+        #expect(groups[0].keep == a.id)
+        #expect(Set(groups[0].remove) == [b.id, c.id])
+    }
+}

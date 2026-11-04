@@ -29,6 +29,12 @@ struct TrailCountPoint: Identifiable, Equatable {
 }
 
 enum SeasonStats {
+    /// How many different calendar days have at least one session (a day with three sessions, or a
+    /// phone and a Watch recording of the same ski, is one day).
+    static func daysSkied(_ dates: [Date], calendar: Calendar = .current) -> Int {
+        Set(dates.map { calendar.startOfDay(for: $0) }).count
+    }
+
     /// Totals for every week from the first session's week through the week of `through`, including
     /// weeks with no skiing (so gaps show as gaps). Empty when there are no sessions.
     static func weeklyTotals(_ sessions: [SessionStat], through: Date,

@@ -106,3 +106,26 @@ struct SeasonStatsTests {
         #expect(points.map(\.date) == points.map(\.date).sorted())
     }
 }
+
+struct DaysSkiedTests {
+    private var calendar: Calendar {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: "UTC")!
+        return calendar
+    }
+
+    private func date(_ day: Int, hour: Int) -> Date {
+        calendar.date(from: DateComponents(year: 2026, month: 12, day: day, hour: hour))!
+    }
+
+    @Test("several sessions on one day are one day")
+    func sameDay() {
+        let dates = [date(5, hour: 9), date(5, hour: 10), date(5, hour: 14), date(6, hour: 11)]
+        #expect(SeasonStats.daysSkied(dates, calendar: calendar) == 2)
+    }
+
+    @Test("no sessions is zero days")
+    func none() {
+        #expect(SeasonStats.daysSkied([], calendar: calendar) == 0)
+    }
+}

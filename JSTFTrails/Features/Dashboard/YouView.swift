@@ -61,6 +61,7 @@ struct YouView: View {
         let counts = SeasonProgress.counts(sessions: allSessions, marks: allMarks, season: season)
         let trailCount = counts.filter { !excluded.contains($0.key) && $0.value > 0 }.count
         let distanceKm = seasonSessions.reduce(0) { $0 + $1.distanceKm }
+        let daysSkied = SeasonStats.daysSkied(seasonSessions.map(\.date))
         let topSpeedMph = seasonSessions.map(\.maxSpeedMph).max() ?? 0
         let climbMeters = seasonSessions.reduce(0) { $0 + (climbBySession[$1.id] ?? 0) }
         let stats = seasonSessions.map { session in
@@ -73,12 +74,12 @@ struct YouView: View {
 
         NavigationStack {
             List {
-                statsSection(trailCount: trailCount, distanceKm: distanceKm,
+                statsSection(trailCount: trailCount, distanceKm: distanceKm, days: daysSkied,
                              topSpeedMph: topSpeedMph, climbMeters: climbMeters)
                 SeasonGoalsSection(
                     progress: GoalProgress.all(
                         goals: goals, trails: trailCount, distanceKm: distanceKm,
-                        climbMeters: climbMeters, sessions: seasonSessions.count),
+                        climbMeters: climbMeters, sessions: daysSkied),
                     onEdit: { editingGoals = true })
                 SeasonChartsSection(
                     weeks: SeasonStats.weeklyTotals(
@@ -110,18 +111,19 @@ struct YouView: View {
 
     // MARK: - Totals
 
-    private func statsSection(trailCount: Int, distanceKm: Double, topSpeedMph: Double,
+    private func statsSection(trailCount: Int, distanceKm: Double, days: Int, topSpeedMph: Double,
                               climbMeters: Double) -> some View {
         Section(season == .current ? "This Season" : "Season \(season.label)") {
             let units = UnitSettings.shared.system
             let tiles = [
+                miniStat(value: "\(days)", label: "Days Skied"),
                 miniStat(value: "\(seasonSessions.count)", label: "Sessions"),
                 miniStat(value: units.distanceText(km: distanceKm, decimals: 1), label: "Distance"),
                 miniStat(value: units.elevationText(meters: climbMeters), label: "Climb"),
                 miniStat(value: units.speedText(mph: topSpeedMph), label: "Top Speed"),
                 miniStat(value: "\(trailCount)", label: "Trails Skied"),
             ]
-            // Five tiles don't fit on one row; a grid of two or three columns reads better.
+            // Six tiles: two rows of three (or one column at large text sizes).
             LazyVGrid(columns: Array(repeating: GridItem(.flexible()),
                                      count: dynamicTypeSize.isAccessibilitySize ? 1 : 3),
                       spacing: 16) {
