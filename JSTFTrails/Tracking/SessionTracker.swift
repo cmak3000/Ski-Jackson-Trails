@@ -80,6 +80,7 @@ final class SessionTracker {
 
         beginLocationUpdates()
         if let startDate { liveActivity.start(liveActivityState, startDate: startDate) }
+        WatchBridge.shared.publishPhoneRecording(since: startDate)
 
         timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
             Task { @MainActor [weak self] in
@@ -192,6 +193,13 @@ final class SessionTracker {
         }
         let started = startDate ?? Date().addingTimeInterval(-elapsedSeconds)
         let session = await stop()
+        // If the Watch recorded this same ski and its session is already here, keep that one (it has
+        // heart rate) instead of saving a second copy.
+        if let span = SessionMerge.span(of: session.trackPoints),
+           let existing = SessionMerge.sessions(overlapping: span, in: context).first {
+            SessionCheckpoint.clear()
+            return existing
+        }
         context.insert(session)
         try? context.save()
         // Also record it in Apple Health (best effort; nothing waits on it).
@@ -218,6 +226,7 @@ final class SessionTracker {
         timer = nil
         endLocationUpdates()
         liveActivity.end()
+        WatchBridge.shared.publishPhoneRecording(since: nil)
     }
 
     func stop() async -> Session {

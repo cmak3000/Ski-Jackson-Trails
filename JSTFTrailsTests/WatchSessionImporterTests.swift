@@ -122,14 +122,17 @@ struct WatchSessionImporterTests {
 
     @Test("sessions are imported oldest first")
     func oldestFirst() async throws {
-        let (_, track) = try TestSupport.realTrailAndTrack()
+        let newerStart = Date(timeIntervalSince1970: 1_700_100_000)
+        let olderStart = Date(timeIntervalSince1970: 1_700_000_000)
+        let (_, newerTrack) = try TestSupport.realTrailAndTrack(startingAt: newerStart)
+        let (_, olderTrack) = try TestSupport.realTrailAndTrack(startingAt: olderStart)
         let inbox = try makeInbox()
         defer { try? FileManager.default.removeItem(at: inbox) }
         let container = try TestSupport.makeInMemoryContainer()
         let context = container.mainContext
 
-        let newer = payload(start: Date(timeIntervalSince1970: 1_700_100_000), points: track)
-        let older = payload(start: Date(timeIntervalSince1970: 1_700_000_000), points: track)
+        let newer = payload(start: newerStart, points: newerTrack)
+        let older = payload(start: olderStart, points: olderTrack)
         try write(newer, to: inbox, name: "a")
         try write(older, to: inbox, name: "b")
 
@@ -216,5 +219,74 @@ struct WatchHeartRateTests {
         let old = #"{"id":"6E1F5E2A-0C7A-4D58-9C0E-3A6B2D5F1A11","startDate":0,"endDate":600,"elapsedSeconds":600,"distanceKm":1,"maxSpeedMph":5,"points":[]}"#
         let decodedOld = try JSONDecoder().decode(WatchSessionPayload.self, from: Data(old.utf8))
         #expect(decodedOld.avgHeartRate == nil)
+    }
+}
+
+@MainActor
+@Suite("Merging the same ski recorded twice")
+struct SessionMergeTests {
+    private func range(_ start: Double, _ end: Double) -> ClosedRange<Date> {
+        Date(timeIntervalSince1970: start)...Date(timeIntervalSince1970: end)
+    }
+
+    @Test("recordings that cover mostly the same time are the same ski")
+    func sameSki() {
+        #expect(SessionMerge.isSameSki(range(0, 1000), range(30, 1050)))
+        #expect(SessionMerge.isSameSki(range(0, 1000), range(200, 700)))    // one inside the other
+    }
+
+    @Test("recordings that barely touch, or don't, are different skis")
+    func differentSki() {
+        #expect(!SessionMerge.isSameSki(range(0, 1000), range(900, 2000)))
+        #expect(!SessionMerge.isSameSki(range(0, 1000), range(5000, 6000)))
+    }
+
+    @Test("a Watch session replaces the phone's overlapping one and keeps its name")
+    func importReplacesPhoneSession() async throws {
+        let (_, track) = try TestSupport.realTrailAndTrack()
+        let container = try TestSupport.makeInMemoryContainer()
+        let context = container.mainContext
+        let phone = Session(date: track.last!.timestamp, durationSeconds: 1100, distanceKm: 2.3,
+                            trailIDs: [], trackPoints: track, name: "Morning loop")
+        let elsewhere = Session(date: Date(timeIntervalSince1970: 1_600_000_000), durationSeconds: 600,
+                                distanceKm: 1, trailIDs: [], trackPoints: TestSupport.eastwardTrack(
+                                    toMeter: 100, startingAt: Date(timeIntervalSince1970: 1_600_000_000)))
+        context.insert(phone)
+        context.insert(elsewhere)
+        try context.save()
+
+        let inbox = FileManager.default.temporaryDirectory.appending(path: "inbox-\(UUID().uuidString)")
+        try FileManager.default.createDirectory(at: inbox, withIntermediateDirectories: true)
+        defer { try? FileManager.default.removeItem(at: inbox) }
+        var watch = WatchSessionPayload(
+            id: UUID(), startDate: track.first!.timestamp, endDate: track.last!.timestamp,
+            elapsedSeconds: 1150, distanceKm: 2.4, maxSpeedMph: 8, points: track)
+        watch.avgHeartRate = 140
+        try JSONEncoder().encode(watch).write(to: inbox.appending(path: "w.json"))
+
+        let imported = await WatchSessionImporter.importPending(into: context, inbox: inbox)
+
+        let kept = try #require(imported.first)
+        let all = try context.fetch(FetchDescriptor<Session>())
+        #expect(all.count == 2, "the phone's copy is replaced; the unrelated session stays")
+        #expect(all.contains { $0.id == kept.id })
+        #expect(!all.contains { $0.id == phone.id })
+        #expect(kept.customName == "Morning loop")
+        #expect(kept.avgHeartRate == 140)
+    }
+
+    @Test("a phone session that overlaps a saved Watch session is not saved a second time")
+    func finishKeepsWatchSession() async throws {
+        let (_, track) = try TestSupport.realTrailAndTrack()
+        let container = try TestSupport.makeInMemoryContainer()
+        let context = container.mainContext
+        let watch = Session(date: track.first!.timestamp, durationSeconds: 1100, distanceKm: 2.4,
+                            trailIDs: [], trackPoints: track, avgHeartRate: 150)
+        context.insert(watch)
+        try context.save()
+
+        let span = try #require(SessionMerge.span(of: track))
+        let found = SessionMerge.sessions(overlapping: span, in: context)
+        #expect(found.map(\.id) == [watch.id])
     }
 }

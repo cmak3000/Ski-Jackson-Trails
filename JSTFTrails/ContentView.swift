@@ -20,6 +20,7 @@ struct ContentView: View {
     @State private var completedSession: Session?
     @State private var summarySession: Session?
     @State private var recoveryDeferred = false
+    @State private var confirmingStartWhileWatchRecords = false
 
     /// Offer recovery only while idle. Recover/Discard clear the checkpoint, which hides
     /// the alert; "Not Now" hides it for this launch.
@@ -37,7 +38,9 @@ struct ContentView: View {
                 .tag(0)
                 .overlay(alignment: .bottom) {
                     if !tracker.isActive {
-                        StartSessionButton(tracker: tracker, showingSession: $showingSession)
+                        StartSessionButton(tracker: tracker, showingSession: $showingSession,
+                                           watchIsRecording: WatchBridge.shared.watchRecordingSince != nil,
+                                           confirmingStart: $confirmingStartWhileWatchRecords)
                             // The overlay already sits above the tab bar (safe area); no magic offset.
                             .padding(.bottom, 24)
                     }
@@ -102,11 +105,19 @@ struct ContentView: View {
 private struct StartSessionButton: View {
     let tracker: SessionTracker
     @Binding var showingSession: Bool
+    /// True while the Apple Watch is recording its own session.
+    let watchIsRecording: Bool
+    @Binding var confirmingStart: Bool
+
+    private func start() {
+        tracker.start()
+        showingSession = true
+    }
 
     var body: some View {
         Button {
-            tracker.start()
-            showingSession = true
+            // Two recordings of the same ski are merged afterwards, but ask first.
+            if watchIsRecording { confirmingStart = true } else { start() }
         } label: {
             HStack {
                 Image(systemName: "play.fill")
@@ -122,5 +133,12 @@ private struct StartSessionButton: View {
         }
         // A floating map control: let it grow, but not so far it covers the locate button.
         .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
+        .confirmationDialog("Your Apple Watch is recording", isPresented: $confirmingStart,
+                            titleVisibility: .visible) {
+            Button("Start on iPhone Too") { start() }
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("Recording on both is fine: afterwards the two are merged into one session, keeping the Watch's heart rate.")
+        }
     }
 }

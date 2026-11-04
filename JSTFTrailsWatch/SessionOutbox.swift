@@ -15,6 +15,8 @@ final class SessionOutbox: NSObject, WCSessionDelegate {
 
     /// Sessions saved on the Watch that the iPhone hasn't confirmed yet.
     private(set) var pendingCount = 0
+    /// When the iPhone started a session that is still running, or nil (kept up to date by the phone).
+    private(set) var phoneRecordingSince: Date?
 
     @ObservationIgnored private let folder = URL.documentsDirectory
         .appending(path: "Outbox", directoryHint: .isDirectory)
@@ -62,6 +64,18 @@ final class SessionOutbox: NSObject, WCSessionDelegate {
 
     nonisolated func session(_ session: WCSession, activationDidCompleteWith state: WCSessionActivationState, error: Error?) {
         Task { @MainActor in self.sendPending() }
+    }
+
+    nonisolated func session(_ session: WCSession, didReceiveApplicationContext applicationContext: [String: Any]) {
+        let since = PeerRecording.recordingSince(in: applicationContext, key: PeerRecording.phoneKey)
+        Task { @MainActor in self.phoneRecordingSince = since }
+    }
+
+    /// Tells the iPhone that the Watch started (or stopped) recording a session.
+    func publishWatchRecording(since start: Date?) {
+        guard WCSession.isSupported(), WCSession.default.activationState == .activated else { return }
+        try? WCSession.default.updateApplicationContext(
+            PeerRecording.context(key: PeerRecording.watchKey, recordingSince: start))
     }
 
     nonisolated func sessionReachabilityDidChange(_ session: WCSession) {

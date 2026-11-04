@@ -7,6 +7,7 @@ struct ActiveSessionWatchView: View {
 
     @State private var confirmingEnd = false
     @State private var confirmingDiscard = false
+    @State private var confirmingStartWhilePhoneRecords = false
     /// True while the wrist is down and the display is dimmed (always-on).
     @Environment(\.isLuminanceReduced) private var dimmed
     /// While locked the Pause/End buttons are hidden, so a sleeve or a glove can't press them. It
@@ -153,12 +154,29 @@ struct ActiveSessionWatchView: View {
                 Text("Ski Jackson Trails").font(.headline).multilineTextAlignment(.center)
 
                 Button {
-                    Task { await manager.start() }
+                    // Two recordings of the same ski are merged afterwards, but ask first.
+                    if outbox.phoneRecordingSince != nil {
+                        confirmingStartWhilePhoneRecords = true
+                    } else {
+                        Task { await manager.start() }
+                    }
                 } label: {
                     Label("Start", systemImage: "play.fill").font(.body.bold())
                 }
                 .tint(.green)
                 .disabled(manager.phase == .starting)
+                .confirmationDialog("iPhone is recording", isPresented: $confirmingStartWhilePhoneRecords,
+                                    titleVisibility: .visible) {
+                    Button("Start on Watch Too") { Task { await manager.start() } }
+                    Button("Cancel", role: .cancel) {}
+                } message: {
+                    Text("The two are merged into one session afterwards.")
+                }
+                if outbox.phoneRecordingSince != nil {
+                    Label("iPhone is recording", systemImage: "iphone")
+                        .font(.caption2)
+                        .foregroundStyle(.orange)
+                }
 
                 if let result = manager.lastResult {
                     Text(result).font(.caption2).foregroundStyle(.secondary).multilineTextAlignment(.center)

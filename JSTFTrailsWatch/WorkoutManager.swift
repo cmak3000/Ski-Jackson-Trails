@@ -76,6 +76,7 @@ final class WorkoutManager: NSObject {
         startDate = now
         resumeDate = now
         phase = .running
+        SessionOutbox.shared.publishWatchRecording(since: now)
         locationManager.startUpdatingLocation()
         timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
             Task { @MainActor [weak self] in self?.tick() }
@@ -111,6 +112,7 @@ final class WorkoutManager: NSObject {
         }
         elapsedSeconds = accumulatedSeconds
         phase = .ending
+        SessionOutbox.shared.publishWatchRecording(since: nil)
         timer?.invalidate()
         timer = nil
         locationManager.stopUpdatingLocation()

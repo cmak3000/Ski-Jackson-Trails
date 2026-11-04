@@ -55,6 +55,11 @@ enum WatchSessionImporter {
             }
 
             let trailIDs = await TrailDataService.shared.detectSkiedTrails(from: payload.points)
+            // The same ski may already be saved from the iPhone running at the same time. The Watch
+            // recording is richer (heart rate, barometer), so it replaces the phone's, and keeps
+            // any name the user already gave that one.
+            let duplicates = SessionMerge.span(of: payload.points)
+                .map { SessionMerge.sessions(overlapping: $0, in: context) } ?? []
             let session = Session(
                 id: payload.id,
                 date: payload.startDate,
@@ -63,16 +68,18 @@ enum WatchSessionImporter {
                 maxSpeedMph: payload.maxSpeedMph,
                 trailIDs: trailIDs,
                 trackPoints: payload.points,
+                name: duplicates.compactMap(\.customName).first,
                 avgHeartRate: payload.avgHeartRate,
                 maxHeartRate: payload.maxHeartRate
             )
             context.insert(session)
+            duplicates.forEach(context.delete)
             do {
                 try context.save()
                 try? fileManager.removeItem(at: file)   // only once it's safely stored
                 imported.append(session)
             } catch {
-                context.delete(session)   // leave the file in place; it will be retried
+                context.rollback()   // leave the file in place (and the old sessions); it will be retried
             }
         }
         return imported

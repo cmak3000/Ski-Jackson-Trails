@@ -110,6 +110,13 @@ Leave the iPhone at home or switch it to airplane mode with Bluetooth off for th
 
 ## 5. Watch to iPhone
 
+- [ ] **Recording on both at once:** start on the Watch, then tap Start on the iPhone: it asks "Your Apple
+      Watch is recording" with *Start on iPhone Too*. Do the same the other way (Watch Start while the
+      phone records): "iPhone is recording". Ski a short loop with both, end both. You should end up with
+      **one** session (the Watch's, with heart rate), named as you named the phone's, not two.
+- [ ] The Live Activity appears on the Watch's Smart Stack when the iPhone records (system behavior;
+      its "continue on iPhone" tap just opens the phone app).
+
 - [ ] With both devices near each other, the session arrives on the iPhone without opening the
       Watch app, and the iPhone shows its summary the next time it opens.
 - [ ] Record a session with the iPhone **away** (airplane mode). The Watch idle screen shows
