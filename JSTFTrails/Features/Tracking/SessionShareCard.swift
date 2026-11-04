@@ -134,9 +134,12 @@ enum SessionShareCardRenderer {
             snapshot.image.draw(at: .zero)
 
             let path = UIBezierPath()
-            for (index, coordinate) in coordinates.enumerated() {
-                let point = snapshot.point(for: coordinate)
-                index == 0 ? path.move(to: point) : path.addLine(to: point)
+            // One stretch at a time, so a pause in the recording is a gap, not a straight line.
+            for stretch in TrackPoint.segments(points) {
+                for (index, point) in stretch.enumerated() {
+                    let position = snapshot.point(for: point.coordinate)
+                    index == 0 ? path.move(to: position) : path.addLine(to: position)
+                }
             }
             path.lineWidth = 4
             path.lineCapStyle = .round

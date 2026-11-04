@@ -105,3 +105,42 @@ struct TrailMatcherTests {
         #expect(TrailMatcher.detect(trails: TrailDataService.shared.trails, track: points).contains(real.id))
     }
 }
+
+struct TrackSegmentsTests {
+    private func point(_ seconds: Double, east meters: Double) -> TrackPoint {
+        // About 1.11 m per 0.00001° of latitude, so use latitude for distance.
+        TrackPoint(latitude: 44.2 + meters / 111_000, longitude: -71.2, altitude: 300, speed: 2,
+                   timestamp: Date(timeIntervalSince1970: 1_700_000_000 + seconds))
+    }
+
+    @Test("a continuous track is one stretch")
+    func continuous() {
+        let points = (0..<10).map { point(Double($0) * 5, east: Double($0) * 10) }
+        #expect(TrackPoint.segments(points).count == 1)
+    }
+
+    @Test("a pause with a position jump splits the route")
+    func pauseAndJump() {
+        let points = [point(0, east: 0), point(5, east: 10), point(300, east: 400), point(305, east: 410)]
+        let stretches = TrackPoint.segments(points)
+        #expect(stretches.count == 2)
+        #expect(stretches.map(\.count) == [2, 2])
+    }
+
+    @Test("standing still for a while does not split the route")
+    func standingStill() {
+        let points = [point(0, east: 0), point(5, east: 10), point(120, east: 12), point(125, east: 22)]
+        #expect(TrackPoint.segments(points).count == 1)
+    }
+
+    @Test("a quick jump with no time gap is kept (GPS hiccup, not a pause)")
+    func fastJump() {
+        let points = [point(0, east: 0), point(5, east: 200)]
+        #expect(TrackPoint.segments(points).count == 1)
+    }
+
+    @Test("no points means no stretches")
+    func empty() {
+        #expect(TrackPoint.segments([]).isEmpty)
+    }
+}

@@ -5,7 +5,8 @@ import MapKit
 /// along the track and see the time, speed and elevation at that point.
 struct SessionReplayView: View {
     let points: [TrackPoint]
-    private let coordinates: [CLLocationCoordinate2D]
+    /// The route in continuous stretches, so a pause in the recording is a gap, not a straight line.
+    private let routeSegments: [[CLLocationCoordinate2D]]
 
     @State private var position = 0.0
     @State private var isPlaying = false
@@ -16,7 +17,7 @@ struct SessionReplayView: View {
 
     init(points: [TrackPoint]) {
         self.points = points
-        self.coordinates = points.map(\.coordinate)
+        self.routeSegments = TrackPoint.segments(points).map { $0.map(\.coordinate) }
     }
 
     private var lastIndex: Double { Double(max(points.count - 1, 1)) }
@@ -28,8 +29,10 @@ struct SessionReplayView: View {
     var body: some View {
         VStack(spacing: 10) {
             Map {
-                MapPolyline(coordinates: coordinates)
-                    .stroke(.blue, lineWidth: 3)
+                ForEach(routeSegments.indices, id: \.self) { index in
+                    MapPolyline(coordinates: routeSegments[index])
+                        .stroke(.blue, lineWidth: 3)
+                }
                 Annotation("", coordinate: current.coordinate) {
                     Circle()
                         .fill(.orange)
