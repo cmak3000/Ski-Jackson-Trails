@@ -1,4 +1,5 @@
 import SwiftUI
+import WatchKit
 
 struct ActiveSessionWatchView: View {
     let manager: WorkoutManager
@@ -6,6 +7,12 @@ struct ActiveSessionWatchView: View {
 
     @State private var confirmingEnd = false
     @State private var confirmingDiscard = false
+    /// True while the wrist is down and the display is dimmed (always-on).
+    @Environment(\.isLuminanceReduced) private var dimmed
+    /// While locked the Pause/End buttons are hidden, so a sleeve or a glove can't press them. It
+    /// locks when the wrist goes down and after a few idle seconds; press and hold to unlock.
+    @State private var locked = false
+    @State private var lastTouch = Date()
 
     var body: some View {
         if manager.isActive || manager.phase == .ending {
@@ -62,22 +69,57 @@ struct ActiveSessionWatchView: View {
                     Text("PAUSED").font(.caption2.weight(.semibold)).foregroundStyle(.orange)
                 }
 
-                Button {
-                    if manager.phase == .paused { manager.resume() } else { manager.pause() }
-                } label: {
-                    Label(manager.phase == .paused ? "Resume" : "Pause",
-                          systemImage: manager.phase == .paused ? "play.fill" : "pause.fill")
-                }
-                .disabled(manager.phase == .ending)
+                if locked || dimmed {
+                    if !dimmed {
+                        Label("Hold to unlock", systemImage: "lock.fill")
+                            .font(.caption2)
+                            .foregroundStyle(.secondary)
+                            .padding(.top, 6)
+                    }
+                } else {
+                    Button {
+                        touched()
+                        if manager.phase == .paused { manager.resume() } else { manager.pause() }
+                    } label: {
+                        Label(manager.phase == .paused ? "Resume" : "Pause",
+                              systemImage: manager.phase == .paused ? "play.fill" : "pause.fill")
+                    }
+                    .disabled(manager.phase == .ending)
 
-                Button(role: .destructive) {
-                    confirmingEnd = true
-                } label: {
-                    Text("End")
+                    Button(role: .destructive) {
+                        touched()
+                        confirmingEnd = true
+                    } label: {
+                        Text("End")
+                    }
+                    .disabled(manager.phase == .ending)
+
+                    Button {
+                        locked = true
+                    } label: {
+                        Label("Lock", systemImage: "lock.fill")
+                    }
                 }
-                .disabled(manager.phase == .ending)
             }
             .padding(.horizontal, 4)
+            // Dim everything (and drop the red) while the wrist is down: fewer lit pixels, less power.
+            .opacity(dimmed ? 0.65 : 1)
+            .contentShape(Rectangle())
+            // A long press anywhere on the locked screen unlocks it.
+            .onLongPressGesture(minimumDuration: 0.8) {
+                guard locked || dimmed else { return }
+                locked = false
+                touched()
+                WKInterfaceDevice.current().play(.click)
+            }
+        }
+        // Lock as soon as the wrist goes down, and after 15 idle seconds with it up.
+        .onChange(of: dimmed) { _, isDim in
+            if isDim { locked = true }
+        }
+        .task(id: lastTouch) {
+            try? await Task.sleep(for: .seconds(15))
+            if !Task.isCancelled, !confirmingEnd, !confirmingDiscard { locked = true }
         }
         .confirmationDialog("End session?", isPresented: $confirmingEnd, titleVisibility: .visible) {
             if manager.hasMovement {
@@ -97,6 +139,8 @@ struct ActiveSessionWatchView: View {
             Text("\(clock(manager.elapsedSeconds)) and \(UnitSettings.shared.system.distanceText(km: manager.distanceKm)) will be lost.")
         }
     }
+
+    private func touched() { lastTouch = Date() }
 
     // MARK: - Idle
 

@@ -93,6 +93,10 @@ Leave the iPhone at home or switch it to airplane mode with Bluetooth off for th
       arrives (until then "--"). Check you can read the heart rate at a glance while moving.
 - [ ] Lower your wrist and wait a minute, then raise it: the time and distance kept counting
       (the workout keeps the app alive with the screen off).
+- [ ] **Lock / sleep:** lower your wrist: the screen dims to just the numbers and the Pause/End
+      buttons disappear. Raise it: the numbers show with "Hold to unlock"; press and hold (about a
+      second) to unlock and get Pause/End/Lock back. It locks again after 15 idle seconds, and the
+      Lock button locks at once. A sleeve or glove brushing the screen can't pause or end the session.
 - [ ] **Pause / Resume** work. **End** asks for confirmation: **Save & End** or **Discard**
       (Discard asks again).
 - [ ] After a saved session the idle screen shows the distance and a list of **trails credited**
