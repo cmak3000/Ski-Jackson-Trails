@@ -5,7 +5,8 @@ struct SessionRowView: View {
     let session: Session
 
     var body: some View {
-        HStack {
+        HStack(spacing: 12) {
+            RouteThumbnailView(session: session)
             VStack(alignment: .leading, spacing: 3) {
                 if let name = session.customName {
                     Text(name).font(.subheadline.bold()).lineLimit(1)

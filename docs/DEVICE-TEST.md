@@ -62,6 +62,9 @@ real JSTF trail (at least 25% of it, or 500 m).
       write workouts to Health. Allow it. In Health/Fitness a *Cross Country Skiing* workout appears
       with the route (no heart rate, since the phone has none). Sessions that came from the Watch are
       not duplicated by the phone.
+- [ ] **Route thumbnails:** each row in Recent Sessions / All Sessions shows a small picture of the route
+      over the faint trail network, with a green start dot and a red end dot. It works in airplane mode, scrolls
+      smoothly, and a session with no route shows a skier icon.
 - [ ] Season tab: the session appears under recent sessions; counts per trail went up.
 - [ ] Open the session: replay, share image, GPX export all work. Open the GPX in another app
       (for example Files, Strava's upload page): the track is complete.
