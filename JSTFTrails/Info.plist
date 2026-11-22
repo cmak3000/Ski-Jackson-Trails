@@ -26,6 +26,10 @@
 	<string>Ski Jackson Trails reads heart rate data from Apple Watch during ski sessions.</string>
 	<key>NSHealthUpdateUsageDescription</key>
 	<string>Ski Jackson Trails saves ski sessions as workouts to Health.</string>
+	<key>StravaClientID</key>
+	<string>$(STRAVA_CLIENT_ID)</string>
+	<key>StravaClientSecret</key>
+	<string>$(STRAVA_CLIENT_SECRET)</string>
 	<key>NSSupportsLiveActivities</key>
 	<true/>
 	<key>UIBackgroundModes</key>

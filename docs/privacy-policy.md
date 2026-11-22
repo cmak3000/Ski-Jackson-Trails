@@ -39,6 +39,14 @@ it is provided by Apple Maps, which handles map requests under
 You can export a session as a GPX file or share a summary image. These only leave your device when you
 choose to share them, and only to the app or person you choose.
 
+## Strava (optional)
+
+If you choose to connect Strava, the app sends the session you choose to upload (its route, times and
+altitude, its name, and the names of the trails you skied) to Strava, and stores your Strava login in the
+iPhone's Keychain. Nothing is sent unless you tap Upload. Strava handles that data under
+[Strava's privacy policy](https://www.strava.com/legal/privacy). You can disconnect at any time in the app
+(About → Strava), which also revokes the app's access.
+
 ## Children
 
 The app does not collect personal information from anyone, including children.

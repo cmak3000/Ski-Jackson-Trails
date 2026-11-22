@@ -15,6 +15,8 @@ final class Session {
     /// Heart rate in beats per minute, from the Watch (nil for sessions recorded on the phone alone).
     var avgHeartRate: Double?
     var maxHeartRate: Double?
+    /// The Strava activity this session was uploaded as, so it isn't uploaded twice.
+    var stravaActivityID: Int?
 
     init(
         id: UUID = UUID(),

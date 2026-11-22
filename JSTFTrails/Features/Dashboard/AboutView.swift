@@ -16,6 +16,9 @@ struct AboutView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var units = UnitSettings.shared
     @AppStorage("alsoRecordOnWatch") private var alsoRecordOnWatch = true
+    @Environment(\.webAuthenticationSession) private var webAuthenticationSession
+    @State private var strava = StravaClient.shared
+    @State private var stravaMessage: String?
 
     private var version: String {
         let info = Bundle.main.infoDictionary
@@ -43,6 +46,37 @@ struct AboutView: View {
                     Text("Starting a session on the iPhone also starts one on your Watch for heart rate. Afterwards the two are merged into one session.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
+                }
+
+                if StravaConfig.isConfigured {
+                    Section("Strava") {
+                        if strava.isConnected {
+                            LabeledContent("Connected", value: strava.athleteName ?? "Strava account")
+                            Button("Disconnect from Strava", role: .destructive) {
+                                Task { await strava.disconnect() }
+                            }
+                        } else {
+                            Button("Connect to Strava") {
+                                Task {
+                                    do {
+                                        try await strava.connect { url in
+                                            try await webAuthenticationSession.authenticate(
+                                                using: url, callbackURLScheme: StravaConfig.callbackScheme)
+                                        }
+                                        stravaMessage = nil
+                                    } catch {
+                                        stravaMessage = error.localizedDescription
+                                    }
+                                }
+                            }
+                        }
+                        if let stravaMessage {
+                            Text(stravaMessage).font(.footnote).foregroundStyle(.red)
+                        }
+                        Text("Upload a session to Strava from its summary screen. The track is sent as a Nordic Ski activity.")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
                 }
 
                 Section {

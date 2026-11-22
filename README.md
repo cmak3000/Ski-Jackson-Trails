@@ -22,6 +22,8 @@ skied each season.
 - **Session history** with a route replay, GPX export and a shareable summary card.
 - **Watch without an iPhone.** The Watch credits trails itself and keeps its own season checklist, so a
   child with only a Watch can still track the season.
+- **Strava upload** (optional): one tap on a session sends it to Strava as a Nordic Ski activity; see
+  [docs/STRAVA.md](docs/STRAVA.md) for setup. The Strava keys stay out of the repository.
 - **Apple Health.** Sessions recorded on the Watch are saved as cross-country-skiing workouts.
 
 ## Requirements

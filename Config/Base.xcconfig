@@ -1,0 +1,7 @@
+// Build settings shared by the iPhone app. The Strava keys are NOT stored here: put them in
+// Config/Secrets.xcconfig, which is git-ignored (copy Secrets.example.xcconfig to start).
+STRAVA_CLIENT_ID =
+STRAVA_CLIENT_SECRET =
+
+// Optional file; when it exists its values replace the empty ones above.
+#include? "Secrets.xcconfig"

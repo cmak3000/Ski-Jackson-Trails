@@ -54,6 +54,9 @@ struct SessionSummaryView: View {
                     }
                     .padding(.horizontal)
 
+                    // Send the track to Strava (shown only when this build has Strava keys).
+                    StravaUploadButton(session: session, gpx: gpxFile, trailNames: skiedTrails.map(\.name))
+
                     // Trails skied — one row per named trail, however many segments it has
                     if !skiedTrails.isEmpty {
                         VStack(alignment: .leading, spacing: 8) {
