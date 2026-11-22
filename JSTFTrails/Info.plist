@@ -2,39 +2,40 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
-	<key>ITSAppUsesNonExemptEncryption</key>
-	<false/>
-	<key>CFBundleExecutable</key>
-	<string>$(EXECUTABLE_NAME)</string>
-	<key>CFBundleName</key>
-	<string>Ski Jackson Trails</string>
 	<key>CFBundleDisplayName</key>
 	<string>Ski Jackson Trails</string>
+	<key>CFBundleExecutable</key>
+	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
 	<string>com.kleinc.JSTFTrails</string>
+	<key>CFBundleName</key>
+	<string>Ski Jackson Trails</string>
 	<key>CFBundleShortVersionString</key>
 	<string>1.0</string>
 	<key>CFBundleVersion</key>
 	<string>1</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<key>LSRequiresIPhoneOS</key>
 	<true/>
-	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
-	<string>Ski Jackson Trails tracks your location in the background to record your ski session distance and speed.</string>
-	<key>NSLocationWhenInUseUsageDescription</key>
-	<string>Ski Jackson Trails uses your location to show your position on the trail map.</string>
 	<key>NSHealthShareUsageDescription</key>
 	<string>Ski Jackson Trails reads heart rate data from Apple Watch during ski sessions.</string>
 	<key>NSHealthUpdateUsageDescription</key>
 	<string>Ski Jackson Trails saves ski sessions as workouts to Health.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>Ski Jackson Trails tracks your location in the background to record your ski session distance and speed.</string>
+	<key>NSLocationWhenInUseUsageDescription</key>
+	<string>Ski Jackson Trails uses your location to show your position on the trail map.</string>
+	<key>NSSupportsLiveActivities</key>
+	<true/>
 	<key>StravaClientID</key>
 	<string>$(STRAVA_CLIENT_ID)</string>
 	<key>StravaClientSecret</key>
 	<string>$(STRAVA_CLIENT_SECRET)</string>
-	<key>NSSupportsLiveActivities</key>
-	<true/>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>location</string>
+		<string>remote-notification</string>
 	</array>
 	<key>UILaunchScreen</key>
 	<dict>
