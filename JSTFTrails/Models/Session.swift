@@ -3,13 +3,16 @@ import SwiftData
 
 @Model
 final class Session {
-    var id: UUID
-    var date: Date
-    var durationSeconds: Double
-    var distanceKm: Double
-    var maxSpeedMph: Double
-    var trailIDs: [String]
-    var trackPointsData: Data  // encoded [TrackPoint]
+    // Every stored property has a default value: iCloud (CloudKit) sync requires it.
+    var id: UUID = UUID()
+    var date: Date = Date()
+    var durationSeconds: Double = 0
+    var distanceKm: Double = 0
+    var maxSpeedMph: Double = 0
+    var trailIDs: [String] = []
+    /// The encoded route ([TrackPoint]). Kept outside the database record, which is also how iCloud
+    /// carries it (a route can be larger than a record is allowed to be).
+    @Attribute(.externalStorage) var trackPointsData: Data = Data()
     /// A name the user gave the session (optional, so existing sessions need no migration).
     var name: String?
     /// Heart rate in beats per minute, from the Watch (nil for sessions recorded on the phone alone).

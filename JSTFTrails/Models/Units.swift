@@ -80,7 +80,12 @@ final class UnitSettings {
 
     /// Defaults to imperial: the trails are in the United States.
     var system: UnitSystem {
-        didSet { UserDefaults.standard.set(system.rawValue, forKey: Self.key) }
+        didSet {
+            UserDefaults.standard.set(system.rawValue, forKey: Self.key)
+            #if !os(watchOS)
+            CloudSettings.mirror?.push(key: Self.key, value: system.rawValue)   // iCloud settings sync (phone only)
+            #endif
+        }
     }
 
     private init() {

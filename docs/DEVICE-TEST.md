@@ -89,6 +89,16 @@ real JSTF trail (at least 25% of it, or 500 m).
 - [ ] **Units:** About → Units switches between miles/mph/feet and km/km/h/meters; the Season stats,
       session screen, history, trail sheets, share card and the elevation chart all follow.
 
+## 3b. iCloud sync (only after the setup in `docs/ICLOUD.md`)
+
+- [ ] About → iCloud shows "Off" by default. Switch it on, reopen the app: the line says it is syncing (or
+      says why not). A folder `Backups/before-icloud-…` now exists in the app's data (a safety copy).
+- [ ] On a second device signed in to the same Apple Account (with sync on), your sessions, their routes and
+      trail counts appear after a few minutes. A new session on one shows on the other.
+- [ ] Change the units on one device: the other follows. Set a season goal on one: it shows on the other.
+- [ ] Delete a session on one: it disappears from the other. Switching sync off leaves the data in place.
+- [ ] With no network, recording and everything else still works; changes upload later.
+
 ## 4. Apple Watch: recording on its own
 
 Leave the iPhone at home or switch it to airplane mode with Bluetooth off for the best test of

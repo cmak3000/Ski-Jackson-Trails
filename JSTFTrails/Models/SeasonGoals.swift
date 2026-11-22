@@ -48,16 +48,20 @@ struct SeasonGoals: Codable, Equatable {
 
     private static func key(_ season: Season) -> String { "seasonGoals-\(season.startYear)" }
 
+    /// Stored as JSON text (not binary), so it can also be mirrored through iCloud's key-value store.
     static func load(for season: Season, defaults: UserDefaults = .standard) -> SeasonGoals {
-        defaults.data(forKey: key(season)).flatMap { try? JSONDecoder().decode(SeasonGoals.self, from: $0) }
-            ?? SeasonGoals()
+        let stored = defaults.string(forKey: key(season)).map { Data($0.utf8) } ?? defaults.data(forKey: key(season))
+        return stored.flatMap { try? JSONDecoder().decode(SeasonGoals.self, from: $0) } ?? SeasonGoals()
     }
 
     func save(for season: Season, defaults: UserDefaults = .standard) {
+        let key = Self.key(season)
         if isEmpty {
-            defaults.removeObject(forKey: Self.key(season))
-        } else if let data = try? JSONEncoder().encode(self) {
-            defaults.set(data, forKey: Self.key(season))
+            defaults.removeObject(forKey: key)
+            CloudSettings.mirror?.push(key: key, value: nil)
+        } else if let data = try? JSONEncoder().encode(self), let text = String(data: data, encoding: .utf8) {
+            defaults.set(text, forKey: key)
+            CloudSettings.mirror?.push(key: key, value: text)
         }
     }
 }

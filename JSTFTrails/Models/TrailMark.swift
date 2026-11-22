@@ -6,11 +6,12 @@ import SwiftData
 /// be negative to cancel out an auto-detected session).
 @Model
 final class TrailMark {
-    var trailName: String
-    var seasonStartYear: Int
-    var manualCount: Int
+    // Every stored property has a default value: iCloud (CloudKit) sync requires it.
+    var trailName: String = ""
+    var seasonStartYear: Int = 0
+    var manualCount: Int = 0
     /// Trail removed from this season (e.g. not open to ski that winter).
-    var excluded: Bool
+    var excluded: Bool = false
 
     init(trailName: String, seasonStartYear: Int, manualCount: Int = 0, excluded: Bool = false) {
         self.trailName = trailName

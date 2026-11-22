@@ -129,3 +129,93 @@ struct DaysSkiedTests {
         #expect(SeasonStats.daysSkied([], calendar: calendar) == 0)
     }
 }
+
+@Suite("iCloud settings and status")
+struct CloudSyncTests {
+    /// A pretend iCloud key-value store.
+    final class FakeStore: SettingsStore {
+        var values: [String: String] = [:]
+        func string(forKey key: String) -> String? { values[key] }
+        func set(_ value: String?, forKey key: String) { values[key] = value }
+        func allKeys() -> [String] { Array(values.keys) }
+    }
+
+    private func defaults() -> UserDefaults {
+        let name = "CloudSyncTests-\(UUID().uuidString)"
+        let defaults = UserDefaults(suiteName: name)!
+        defaults.removePersistentDomain(forName: name)
+        return defaults
+    }
+
+    @Test("only the unit choice and the season goals are synced")
+    func whatSyncs() {
+        #expect(SettingsMirror.isSynced("unitSystem"))
+        #expect(SettingsMirror.isSynced("seasonGoals-2026"))
+        #expect(!SettingsMirror.isSynced("showTopoMap"))
+        #expect(!SettingsMirror.isSynced("alsoRecordOnWatch"))
+    }
+
+    @Test("a setting changed here is sent to iCloud, but only if it is a synced one")
+    func push() {
+        let remote = FakeStore()
+        let mirror = SettingsMirror(local: defaults(), remote: remote)
+        mirror.push(key: "unitSystem", value: "metric")
+        mirror.push(key: "showTopoMap", value: "true")
+        #expect(remote.values == ["unitSystem": "metric"])
+    }
+
+    @Test("a value from another device replaces the local one and is reported")
+    func remoteWins() {
+        let local = defaults()
+        local.set("imperial", forKey: "unitSystem")
+        let remote = FakeStore()
+        remote.values["unitSystem"] = "metric"
+        let mirror = SettingsMirror(local: local, remote: remote)
+        var changed: [String] = []
+        mirror.onRemoteChange = { changed.append($0) }
+        mirror.reconcile()
+        #expect(local.string(forKey: "unitSystem") == "metric")
+        #expect(changed == ["unitSystem"])
+    }
+
+    @Test("a setting only this device has is uploaded so other devices get it")
+    func localUploaded() {
+        let local = defaults()
+        local.set(#"{"trails":30}"#, forKey: "seasonGoals-2026")
+        local.set("x", forKey: "showTopoMap")
+        let remote = FakeStore()
+        SettingsMirror(local: local, remote: remote).reconcile()
+        #expect(remote.values == ["seasonGoals-2026": #"{"trails":30}"#])
+    }
+
+    @Test("goals are stored as text, and goals saved the old way (binary) still load")
+    func goalsStorage() throws {
+        let store = defaults()
+        let season = Season(startYear: 2026)
+        SeasonGoals(trails: 12).save(for: season, defaults: store)
+        #expect(store.string(forKey: "seasonGoals-2026") != nil)
+        #expect(SeasonGoals.load(for: season, defaults: store).trails == 12)
+
+        let old = defaults()
+        old.set(try JSONEncoder().encode(SeasonGoals(distanceKm: 100)), forKey: "seasonGoals-2026")
+        #expect(SeasonGoals.load(for: season, defaults: old).distanceKm == 100)
+    }
+
+    @Test("the status line says what is going on")
+    func status() {
+        #expect(CloudSync.statusText(enabled: false, active: false, error: nil, signedIn: true).hasPrefix("Off"))
+        #expect(CloudSync.statusText(enabled: true, active: false, error: nil, signedIn: false).contains("Sign in"))
+        #expect(CloudSync.statusText(enabled: true, active: true, error: nil, signedIn: true).hasPrefix("On"))
+        #expect(CloudSync.statusText(enabled: true, active: false, error: "no container", signedIn: true).contains("no container"))
+        #expect(CloudSync.statusText(enabled: true, active: false, error: nil, signedIn: true).contains("next time"))
+    }
+
+    @Test("the models have defaults for every property, which CloudKit requires")
+    func defaultsExist() {
+        // A no-argument session and mark build without any values supplied.
+        let session = Session()
+        #expect(session.trailIDs.isEmpty && session.distanceKm == 0)
+        let mark = TrailMark(trailName: "x", seasonStartYear: 2026)
+        #expect(mark.manualCount == 0 && !mark.excluded)
+    }
+}

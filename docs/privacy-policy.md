@@ -28,6 +28,13 @@ are no accounts, no advertising, no analytics and no tracking.
   paired devices.
 - The app has no server and sends none of this to us or to any third party.
 
+## iCloud (optional)
+
+If you switch on "Sync with iCloud" in the app, your sessions, routes and settings are stored in **your own
+private iCloud account** so they appear on your other devices. They are protected by Apple and are not
+accessible to us. Turn it off in the app at any time; you can delete the data from iCloud in your Apple
+Account settings.
+
 ## Maps
 
 The offline topographic map is built into the app and needs no connection. If you use the standard map,

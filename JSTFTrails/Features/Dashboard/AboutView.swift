@@ -16,6 +16,9 @@ struct AboutView: View {
     @Environment(\.dismiss) private var dismiss
     @State private var units = UnitSettings.shared
     @AppStorage("alsoRecordOnWatch") private var alsoRecordOnWatch = true
+    @AppStorage(CloudSync.enabledKey) private var iCloudEnabled = false
+    @AppStorage(CloudSync.activeKey) private var iCloudActive = false
+    @AppStorage(CloudSync.errorKey) private var iCloudError = ""
     @Environment(\.webAuthenticationSession) private var webAuthenticationSession
     @State private var strava = StravaClient.shared
     @State private var stravaMessage: String?
@@ -39,6 +42,20 @@ struct AboutView: View {
                     Text("Applies to distance, speed and elevation on the iPhone. The Watch has its own setting.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
+                }
+
+                Section("iCloud") {
+                    Toggle("Sync with iCloud", isOn: $iCloudEnabled)
+                    Text(CloudSync.statusText(enabled: iCloudEnabled, active: iCloudActive,
+                                              error: iCloudError.isEmpty ? nil : iCloudError,
+                                              signedIn: CloudSync.isSignedIn))
+                        .font(.footnote)
+                        .foregroundStyle(.secondary)
+                    if iCloudEnabled != iCloudActive {
+                        Text("Changing this takes effect the next time you open the app. A backup of this device's data is made first.")
+                            .font(.footnote)
+                            .foregroundStyle(.secondary)
+                    }
                 }
 
                 Section("Apple Watch") {

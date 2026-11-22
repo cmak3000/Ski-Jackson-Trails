@@ -5,10 +5,10 @@ import SwiftData
 struct JSTFTrailsApp: App {
     var sharedModelContainer: ModelContainer = {
         let schema = Schema([Session.self, TrailMark.self])
-        // Local storage only — add CloudKit entitlements + Team ID before enabling .automatic
+        // Local storage, or the person's private iCloud when they have switched sync on in About.
         let config = ModelConfiguration(schema: schema, cloudKitDatabase: .none)
         do {
-            return try ModelContainer(for: schema, configurations: [config])
+            return try CloudSync.openContainer(schema: schema)
         } catch {
             // The store couldn't be opened (e.g. a failed schema migration). Never delete
             // it: move it aside, with its -wal/-shm companions, so the data can be
@@ -36,6 +36,7 @@ struct JSTFTrailsApp: App {
         // The Live Activity's Pause/Resume button runs inside the app, even when it was started in
         // the background, so this is wired up at launch rather than when a screen appears.
         SessionControl.handler = { SessionTracker.shared.togglePause() }
+        CloudSettings.startIfActive()
     }
 
     var body: some Scene {

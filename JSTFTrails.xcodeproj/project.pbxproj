@@ -94,6 +94,7 @@
 		D0C0FFEE0000000000000122 /* WatchCheckpoint.swift in Sources (Watch) */ = {isa = PBXBuildFile; fileRef = D0C0FFEE0000000000000120 /* WatchCheckpoint.swift */; };
 		D0C0FFEE0000000000000131 /* RouteThumbnail.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0C0FFEE0000000000000130 /* RouteThumbnail.swift */; };
 		D0C0FFEE0000000000000133 /* RouteThumbnailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0C0FFEE0000000000000132 /* RouteThumbnailView.swift */; };
+		D0C0FFEE0000000000000141 /* CloudSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0C0FFEE0000000000000140 /* CloudSync.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -222,6 +223,7 @@
 		D0C0FFEE0000000000000120 /* WatchCheckpoint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchCheckpoint.swift; sourceTree = "<group>"; };
 		D0C0FFEE0000000000000130 /* RouteThumbnail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RouteThumbnail.swift; sourceTree = "<group>"; };
 		D0C0FFEE0000000000000132 /* RouteThumbnailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RouteThumbnailView.swift; sourceTree = "<group>"; };
+		D0C0FFEE0000000000000140 /* CloudSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudSync.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -283,6 +285,7 @@
 				D0C0FFEE0000000000000022 /* SessionLiveActivity.swift */,
 				D0C0FFEE0000000000000023 /* HealthWorkoutSaver.swift */,
 				D0C0FFEE00000000000000A0 /* SessionMerge.swift */,
+				D0C0FFEE0000000000000140 /* CloudSync.swift */,
 				D0C0FFEE0000000000000130 /* RouteThumbnail.swift */,
 				D0C0FFEE00000000000000E0 /* StravaAPI.swift */,
 				D0C0FFEE00000000000000E2 /* StravaClient.swift */,
@@ -657,6 +660,7 @@
 				D0C0FFEE0000000000000031 /* SessionLiveActivity.swift in Sources */,
 				D0C0FFEE0000000000000032 /* HealthWorkoutSaver.swift in Sources */,
 				D0C0FFEE00000000000000A1 /* SessionMerge.swift in Sources */,
+				D0C0FFEE0000000000000141 /* CloudSync.swift in Sources */,
 				D0C0FFEE0000000000000131 /* RouteThumbnail.swift in Sources */,
 				D0C0FFEE0000000000000133 /* RouteThumbnailView.swift in Sources */,
 				D0C0FFEE00000000000000E1 /* StravaAPI.swift in Sources */,
