@@ -38,8 +38,8 @@ struct WatchSessionImporterTests {
 
     @Test("the JSON the Watch sends decodes (this pins the format both apps share)")
     func decodesWatchFormat() throws {
-        // Hand-written to look exactly like the Watch app's output; if the Watch's
-        // `WatchSessionPayload` changes, this is where the mismatch shows up.
+        // Hand-written to look like the Watch app's output (both apps compile the same
+        // `WatchSessionPayload`); if that definition changes, this is where the change shows up.
         let json = """
         {
           "id": "6F1C0D9E-5B1A-4B6E-9C57-0A4F1C3D2E10",

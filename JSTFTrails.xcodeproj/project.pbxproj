@@ -36,7 +36,6 @@
 		ABC77E813097AF0D00633399 /* SessionMapView.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC77E803097AF0D00633399 /* SessionMapView.swift */; };
 		ABC77E833097B32D00633399 /* WatchSessionPayload.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC77E823097B32D00633399 /* WatchSessionPayload.swift */; };
 		ABC77E853097B33600633399 /* WatchSessionImporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC77E843097B33600633399 /* WatchSessionImporter.swift */; };
-		ABC77E893097B41500633399 /* WatchSessionPayload.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC77E883097B41500633399 /* WatchSessionPayload.swift */; };
 		ABC77E8B3097B41A00633399 /* SessionOutbox.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC77E8A3097B41A00633399 /* SessionOutbox.swift */; };
 		ABC77E8D3097B42E00633399 /* WorkoutManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = ABC77E8C3097B42E00633399 /* WorkoutManager.swift */; };
 		B1C2D3E4F5A60718293A4B5C /* Assets.xcassets in Resources */ = {isa = PBXBuildFile; fileRef = B1C2D3E4F5A60718293A4B5D /* Assets.xcassets */; };
@@ -90,6 +89,9 @@
 		D0C0FFEE00000000000000E1 /* StravaAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0C0FFEE00000000000000E0 /* StravaAPI.swift */; };
 		D0C0FFEE00000000000000E3 /* StravaClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0C0FFEE00000000000000E2 /* StravaClient.swift */; };
 		D0C0FFEE0000000000000101 /* StravaUploadButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0C0FFEE0000000000000100 /* StravaUploadButton.swift */; };
+		D0C0FFEE0000000000000110 /* WatchSessionPayload.swift in Sources (Watch) */ = {isa = PBXBuildFile; fileRef = ABC77E823097B32D00633399 /* WatchSessionPayload.swift */; };
+		D0C0FFEE0000000000000121 /* WatchCheckpoint.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0C0FFEE0000000000000120 /* WatchCheckpoint.swift */; };
+		D0C0FFEE0000000000000122 /* WatchCheckpoint.swift in Sources (Watch) */ = {isa = PBXBuildFile; fileRef = D0C0FFEE0000000000000120 /* WatchCheckpoint.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -173,7 +175,6 @@
 		ABC77E803097AF0D00633399 /* SessionMapView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionMapView.swift; sourceTree = "<group>"; };
 		ABC77E823097B32D00633399 /* WatchSessionPayload.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchSessionPayload.swift; sourceTree = "<group>"; };
 		ABC77E843097B33600633399 /* WatchSessionImporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchSessionImporter.swift; sourceTree = "<group>"; };
-		ABC77E883097B41500633399 /* WatchSessionPayload.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchSessionPayload.swift; sourceTree = "<group>"; };
 		ABC77E8A3097B41A00633399 /* SessionOutbox.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionOutbox.swift; sourceTree = "<group>"; };
 		ABC77E8C3097B42E00633399 /* WorkoutManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WorkoutManager.swift; sourceTree = "<group>"; };
 		B1C2D3E4F5A60718293A4B5D /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
@@ -216,6 +217,7 @@
 		D0C0FFEE00000000000000E2 /* StravaClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StravaClient.swift; sourceTree = "<group>"; };
 		D0C0FFEE00000000000000F0 /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Base.xcconfig; path = Config/Base.xcconfig; sourceTree = "<group>"; };
 		D0C0FFEE0000000000000100 /* StravaUploadButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StravaUploadButton.swift; sourceTree = "<group>"; };
+		D0C0FFEE0000000000000120 /* WatchCheckpoint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchCheckpoint.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -288,7 +290,6 @@
 			children = (
 				B75889467E8BFAFDE756C968 /* ActiveSessionWatchView.swift */,
 				70FB5BFA25569D4B30520CD5 /* WatchApp.swift */,
-				ABC77E883097B41500633399 /* WatchSessionPayload.swift */,
 				ABC77E8A3097B41A00633399 /* SessionOutbox.swift */,
 				ABC77E8C3097B42E00633399 /* WorkoutManager.swift */,
 				D0C0FFEE0000000000000003 /* PrivacyInfo.xcprivacy */,
@@ -414,6 +415,7 @@
 				D0C0FFEE0000000000000072 /* SeasonStats.swift */,
 				D0C0FFEE0000000000000011 /* Units.swift */,
 				D0C0FFEE00000000000000B0 /* PeerRecording.swift */,
+				D0C0FFEE0000000000000120 /* WatchCheckpoint.swift */,
 				D0C0FFEE00000000000000C0 /* PeerLink.swift */,
 				C0DE00000000000000000002 /* Season.swift */,
 				C0DE00000000000000000004 /* SeasonLog.swift */,
@@ -605,11 +607,12 @@
 			files = (
 				A1BACA7AFF057E84F4D31AA9 /* ActiveSessionWatchView.swift in Sources */,
 				ABC77E8B3097B41A00633399 /* SessionOutbox.swift in Sources */,
-				ABC77E893097B41500633399 /* WatchSessionPayload.swift in Sources */,
 				8D9A15CD2B2FF35BA818FCEF /* WatchApp.swift in Sources */,
 				ABC77E8D3097B42E00633399 /* WorkoutManager.swift in Sources */,
 				D0C0FFEE0000000000000013 /* Units.swift in Sources */,
 				D0C0FFEE00000000000000B2 /* PeerRecording.swift in Sources (Watch) */,
+				D0C0FFEE0000000000000122 /* WatchCheckpoint.swift in Sources (Watch) */,
+				D0C0FFEE0000000000000110 /* WatchSessionPayload.swift in Sources (Watch) */,
 				D0C0FFEE00000000000000C2 /* PeerLink.swift in Sources (Watch) */,
 				C0DE00000000000000000065 /* Season.swift in Sources */,
 				C0DE00000000000000000067 /* SeasonLog.swift in Sources */,
@@ -652,6 +655,7 @@
 				D0C0FFEE00000000000000E3 /* StravaClient.swift in Sources */,
 				D0C0FFEE0000000000000012 /* Units.swift in Sources */,
 				D0C0FFEE00000000000000B1 /* PeerRecording.swift in Sources */,
+				D0C0FFEE0000000000000121 /* WatchCheckpoint.swift in Sources */,
 				D0C0FFEE00000000000000C1 /* PeerLink.swift in Sources */,
 				D0C0FFEE00000000000000C4 /* WatchRecordingCard.swift in Sources */,
 				D0C0FFEE0000000000000101 /* StravaUploadButton.swift in Sources */,

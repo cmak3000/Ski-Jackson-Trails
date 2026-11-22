@@ -69,6 +69,11 @@ struct ActiveSessionWatchView: View {
                 if manager.phase == .paused {
                     Text("PAUSED").font(.caption2.weight(.semibold)).foregroundStyle(.orange)
                 }
+                if manager.recoveredNotice {
+                    Text("Recovered after a restart")
+                        .font(.caption2)
+                        .foregroundStyle(.secondary)
+                }
 
                 if locked || dimmed {
                     if !dimmed {
@@ -164,7 +169,7 @@ struct ActiveSessionWatchView: View {
                     Label("Start", systemImage: "play.fill").font(.body.bold())
                 }
                 .tint(.green)
-                .disabled(manager.phase == .starting)
+                .disabled(manager.phase == .starting || manager.recoverable != nil)
                 .confirmationDialog("iPhone is recording", isPresented: $confirmingStartWhilePhoneRecords,
                                     titleVisibility: .visible) {
                     Button("Start on Watch Too") { Task { await manager.start() } }
@@ -178,6 +183,19 @@ struct ActiveSessionWatchView: View {
                         .foregroundStyle(.orange)
                 }
 
+                if let unfinished = manager.recoverable {
+                    // The app stopped mid-session and the workout couldn't be resumed.
+                    VStack(spacing: 6) {
+                        Text("Unfinished session")
+                            .font(.caption.weight(.semibold))
+                            .foregroundStyle(.orange)
+                        Text("\(UnitSettings.shared.system.distanceText(km: unfinished.distanceKm)) · \(clock(unfinished.accumulatedSeconds))")
+                            .font(.caption2)
+                        Button("Save") { Task { await manager.saveRecovered() } }
+                            .tint(.green)
+                        Button("Discard", role: .destructive) { manager.discardRecovered() }
+                    }
+                }
                 if let result = manager.lastResult {
                     Text(result).font(.caption2).foregroundStyle(.secondary).multilineTextAlignment(.center)
                 }

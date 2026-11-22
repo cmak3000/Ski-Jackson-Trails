@@ -4,6 +4,11 @@ import HealthKit
 
 /// Receives the iPhone's request to start a workout (it launches this app in the background).
 final class WatchAppDelegate: NSObject, WKApplicationDelegate {
+    /// The app was relaunched after it stopped unexpectedly during a workout: pick the session back up.
+    func handleActiveWorkoutRecovery() {
+        Task { @MainActor in await WorkoutManager.shared.recoverIfNeeded() }
+    }
+
     func handle(_ workoutConfiguration: HKWorkoutConfiguration) {
         Task { @MainActor in
             // Already recording here? Then there is nothing to start.
@@ -32,6 +37,8 @@ struct JSTFTrailsWatchApp: App {
                         }
                     }
                     SessionOutbox.shared.activate()
+                    // Also on a normal launch: the system doesn't always call the recovery hook.
+                    await manager.recoverIfNeeded()
                 }
         }
     }

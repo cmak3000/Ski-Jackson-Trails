@@ -109,6 +109,12 @@ Leave the iPhone at home or switch it to airplane mode with Bluetooth off for th
 - [ ] In the iPhone **Health** app (or Fitness): the session is saved as a *Cross Country Skiing*
       workout with a route map and heart rate.
 - [ ] The **Units** button on the Watch start screen switches miles/km (speed, distance, saved message).
+- [ ] **Crash recovery:** start a session on the Watch, walk for a minute, then force-quit the app (hold
+      the side button, then use the app's switcher) or let it be killed. Reopen the app: it should reconnect
+      to the running workout, show the same time and distance (still counting) with "Recovered after a
+      restart", and ending it should save one session with the whole route. If the workout can't be resumed,
+      the start screen shows "Unfinished session" with Save / Discard; Save sends what was recorded to the
+      iPhone (no Health workout).
 - [ ] The location permission being denied shows "Location is off" during a session.
 
 ## 5. Watch to iPhone

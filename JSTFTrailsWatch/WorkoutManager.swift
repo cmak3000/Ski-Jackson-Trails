@@ -32,6 +32,20 @@ final class WorkoutManager: NSObject {
     private(set) var errorMessage: String?
     /// True when the user has turned off location for this app, so nothing can be recorded.
     private(set) var locationDenied = false
+    /// A session the app was recording when it last stopped unexpectedly, which couldn't be resumed
+    /// (its Health workout is gone): the idle screen offers to save or discard what was recorded.
+    private(set) var recoverable: WatchCheckpoint?
+    /// True after a crashed session was picked up again, for a note on the recording screen.
+    private(set) var recoveredNotice = false
+    @ObservationIgnored private var isRecovering = false
+    @ObservationIgnored private var sessionID = UUID()
+
+    /// Where the session in progress is saved to disk (see `WatchCheckpoint`).
+    nonisolated static var checkpointURL: URL {
+        URL.applicationSupportDirectory.appending(path: "ActiveSession.json")
+    }
+    /// Writes and clears of the checkpoint go through one queue, so a late write can't undo a clear.
+    private static let checkpointQueue = DispatchQueue(label: "checkpoint", qos: .utility)
 
     var isActive: Bool { phase == .running || phase == .paused }
     /// Sessions with less movement than this aren't worth saving (matches the phone).
@@ -42,7 +56,7 @@ final class WorkoutManager: NSObject {
     @ObservationIgnored private var builder: HKLiveWorkoutBuilder?
     @ObservationIgnored private var routeBuilder: HKWorkoutRouteBuilder?
     @ObservationIgnored private let locationManager = CLLocationManager()
-    @ObservationIgnored private var points: [WatchTrackPoint] = []
+    @ObservationIgnored private var points: [TrackPoint] = []
     @ObservationIgnored private var lastLocation: CLLocation?
     @ObservationIgnored private var startDate: Date?
     /// Moving time banked before `resumeDate`; elapsed = accumulated + time since `resumeDate`.
@@ -60,6 +74,7 @@ final class WorkoutManager: NSObject {
         locationManager.desiredAccuracy = kCLLocationAccuracyBest
         locationManager.distanceFilter = 5
         locationManager.activityType = .fitness
+        recoverable = WatchCheckpoint.load(from: Self.checkpointURL)
     }
 
     // MARK: - Controls
@@ -70,7 +85,10 @@ final class WorkoutManager: NSObject {
         errorMessage = nil
         lastResult = nil
         lastSkiedTrails = []
+        recoverable = nil
+        recoveredNotice = false
         resetStats()
+        sessionID = UUID()
 
         locationManager.requestWhenInUseAuthorization()
         updateLocationAuthorization()
@@ -82,6 +100,12 @@ final class WorkoutManager: NSObject {
         phase = .running
         SessionOutbox.shared.publishWatchRecording(since: now)
         locationManager.startUpdatingLocation()
+        startTimer()
+        writeCheckpoint()
+    }
+
+    private func startTimer() {
+        timer?.invalidate()
         timer = Timer.scheduledTimer(withTimeInterval: 1, repeats: true) { [weak self] _ in
             Task { @MainActor [weak self] in self?.tick() }
         }
@@ -98,6 +122,7 @@ final class WorkoutManager: NSObject {
         currentSpeedMph = 0
         session?.pause()
         locationManager.stopUpdatingLocation()
+        writeCheckpoint()
     }
 
     func resume(notifyPeer: Bool = true) {
@@ -108,6 +133,7 @@ final class WorkoutManager: NSObject {
         phase = .running
         session?.resume()
         locationManager.startUpdatingLocation()
+        writeCheckpoint()
     }
 
     /// Ends the session. When `save` is true and there was movement, the workout is saved to Health
@@ -133,9 +159,8 @@ final class WorkoutManager: NSObject {
         await finishWorkout(keep: keep, from: startDate, to: endDate)
 
         if keep {
-            let sessionID = UUID()
             // Credit trails right here, so the season checklist works with no iPhone around.
-            let trailNames = await creditTrails()
+            let trailNames = await creditTrails(for: points)
             lastSkiedTrails = trailNames
             WatchSeasonStore.shared.record(SkiRecord(
                 id: sessionID, date: startDate, distanceKm: distanceKm, trailNames: trailNames))
@@ -162,16 +187,125 @@ final class WorkoutManager: NSObject {
         builder = nil
         routeBuilder = nil
         resetStats()
+        recoveredNotice = false
         phase = .idle
+        // Only now that the session is safely handed on does the crash-recovery copy go.
+        clearCheckpoint()
     }
 
-    /// Names of the trails this session's track earned credit for.
-    private func creditTrails() async -> [String] {
-        let track = points.map {
-            TrackPoint(latitude: $0.latitude, longitude: $0.longitude, altitude: $0.altitude,
-                       speed: $0.speed, timestamp: $0.timestamp, heartRate: $0.heartRate)
+    // MARK: - Crash recovery
+
+    /// Saves the running session to disk so it can be picked up after a crash.
+    private func writeCheckpoint() {
+        guard let startDate else { return }
+        let checkpoint = WatchCheckpoint(
+            sessionID: sessionID, startDate: startDate, isPaused: phase == .paused,
+            accumulatedSeconds: accumulatedSeconds, resumeDate: resumeDate,
+            distanceKm: distanceKm, maxSpeedMph: maxSpeedMph,
+            heartRateSum: heartRateSum, heartRateCount: heartRateCount, heartRateMax: heartRateMax,
+            points: points, writtenAt: Date())
+        let url = Self.checkpointURL
+        Self.checkpointQueue.async { checkpoint.write(to: url) }
+    }
+
+    private func clearCheckpoint() {
+        let url = Self.checkpointURL
+        Self.checkpointQueue.async { WatchCheckpoint.clear(at: url) }
+    }
+
+    /// Called when the app starts (and by the system after a crash during a workout): if a session was
+    /// in progress, reconnect to its Health workout, restore what was recorded, and carry on. If the
+    /// workout is gone, keep what was recorded so the user can save or discard it.
+    func recoverIfNeeded() async {
+        guard phase == .idle, !isRecovering,
+              let checkpoint = WatchCheckpoint.load(from: Self.checkpointURL) else { return }
+        isRecovering = true
+        defer { isRecovering = false }
+
+        guard HKHealthStore.isHealthDataAvailable(),
+              let recovered = try? await healthStore.recoverActiveWorkoutSession(),
+              recovered.state == .running || recovered.state == .paused
+        else {
+            recoverable = checkpoint
+            return
         }
-        let segmentIDs = await TrailDataService.shared.detectSkiedTrails(from: track)
+
+        // Reconnect to the workout that carried on while the app was gone.
+        let builder = recovered.associatedWorkoutBuilder()
+        if builder.dataSource == nil {
+            builder.dataSource = HKLiveWorkoutDataSource(
+                healthStore: healthStore, workoutConfiguration: recovered.workoutConfiguration)
+        }
+        recovered.delegate = self
+        builder.delegate = self
+        session = recovered
+        self.builder = builder
+
+        // Restore what the app had recorded.
+        sessionID = checkpoint.sessionID
+        startDate = checkpoint.startDate
+        points = checkpoint.points
+        distanceKm = checkpoint.distanceKm
+        maxSpeedMph = checkpoint.maxSpeedMph
+        heartRateSum = checkpoint.heartRateSum
+        heartRateCount = checkpoint.heartRateCount
+        heartRateMax = checkpoint.heartRateMax
+        accumulatedSeconds = checkpoint.accumulatedSeconds
+        resumeDate = checkpoint.isPaused ? nil : checkpoint.resumeDate
+        lastLocation = nil   // the gap while the app was gone isn't a straight line
+        elapsedSeconds = checkpoint.elapsedSeconds(at: Date())
+
+        // The Health route can't be recovered, so rebuild it from the saved points.
+        routeBuilder = HKWorkoutRouteBuilder(healthStore: healthStore, device: nil)
+        let locations = checkpoint.points.map {
+            CLLocation(coordinate: $0.coordinate, altitude: $0.altitude, horizontalAccuracy: 10,
+                       verticalAccuracy: 10, course: -1, speed: $0.speed, timestamp: $0.timestamp)
+        }
+        if !locations.isEmpty { routeBuilder?.insertRouteData(locations) { _, _ in } }
+
+        recoverable = nil
+        recoveredNotice = true
+        errorMessage = nil
+        phase = checkpoint.isPaused ? .paused : .running
+        locationManager.requestWhenInUseAuthorization()
+        updateLocationAuthorization()
+        if phase == .running { locationManager.startUpdatingLocation() }
+        SessionOutbox.shared.publishWatchRecording(since: checkpoint.startDate)
+        startTimer()
+        writeCheckpoint()
+    }
+
+    /// Sends a session that couldn't be resumed to the iPhone (the Health workout is not saved).
+    func saveRecovered() async {
+        guard let checkpoint = recoverable else { return }
+        recoverable = nil
+        guard checkpoint.hasMovement else {
+            lastResult = "The unfinished session had no movement — discarded"
+            clearCheckpoint()
+            return
+        }
+        let trailNames = await creditTrails(for: checkpoint.points)
+        lastSkiedTrails = trailNames
+        WatchSeasonStore.shared.record(SkiRecord(
+            id: checkpoint.sessionID, date: checkpoint.startDate,
+            distanceKm: checkpoint.distanceKm, trailNames: trailNames))
+        do {
+            try SessionOutbox.shared.enqueue(checkpoint.payload(endDate: checkpoint.writtenAt))
+            lastResult = "\(UnitSettings.shared.system.distanceText(km: checkpoint.distanceKm)) recovered and saved"
+        } catch {
+            errorMessage = "Couldn't queue the session for your iPhone."
+        }
+        clearCheckpoint()
+    }
+
+    func discardRecovered() {
+        recoverable = nil
+        clearCheckpoint()
+    }
+
+    /// Names of the trails a track earned credit for.
+    private func creditTrails(for points: [TrackPoint]) async -> [String] {
+        let segmentIDs = await TrailDataService.shared.detectSkiedTrails(from: points)
         return TrailDataService.shared.namedTrails(forSegmentIDs: segmentIDs).map(\.name)
     }
 
@@ -277,6 +411,7 @@ final class WorkoutManager: NSObject {
         elapsedSeconds = accumulatedSeconds + Date().timeIntervalSince(resume)
         ticks += 1
         if ticks % 5 == 0 { sendLive() }
+        if ticks % 30 == 0 { writeCheckpoint() }
     }
 
     /// Every few seconds, tells the iPhone how the session is going (for its "Watch is recording" card).
@@ -297,14 +432,9 @@ final class WorkoutManager: NSObject {
             return
         }
 
-        points.append(WatchTrackPoint(
-            latitude: location.coordinate.latitude,
-            longitude: location.coordinate.longitude,
-            altitude: location.altitude,
-            speed: location.speed,
-            timestamp: location.timestamp,
-            heartRate: heartRate > 0 ? heartRate : nil
-        ))
+        var point = TrackPoint(location: location)
+        point.heartRate = heartRate > 0 ? heartRate : nil
+        points.append(point)
         let speedMph = max(0, location.speed) * 2.23694
         currentSpeedMph = speedMph
         maxSpeedMph = max(maxSpeedMph, speedMph)
