@@ -75,6 +75,9 @@ real JSTF trail (at least 25% of it, or 500 m).
 - [ ] **Season Charts:** the Distance, Climb and Trails tabs show weekly bars and the trail count
       line for your recorded sessions; weeks with no skiing show as gaps. Climb for old sessions
       fills in after a moment. Everything follows the Units setting.
+- [ ] **Strava with heart rate:** record a short session on the Watch (iPhone nearby), then Upload to
+      Strava from the summary. On Strava the activity is *Nordic Ski* and shows a heart-rate graph. (A
+      session recorded on the phone alone has none.)
 - [ ] A trail's count can be adjusted by hand (+/−) and excluded for the season.
 - [ ] **Re-detect Trails** (History menu) runs and reports a summary.
 - [ ] About (info button, top left of Season): version, credits, links open; donation link opens

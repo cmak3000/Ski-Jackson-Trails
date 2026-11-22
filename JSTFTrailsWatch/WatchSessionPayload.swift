@@ -7,6 +7,8 @@ struct WatchTrackPoint: Codable, Equatable {
     let altitude: Double
     let speed: Double       // m/s, negative means invalid
     let timestamp: Date
+    /// The heart rate (beats per minute) when this fix was taken, if the Watch had a reading.
+    var heartRate: Double? = nil
 }
 
 /// A finished session, as sent to the phone.

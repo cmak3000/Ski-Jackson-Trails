@@ -10,7 +10,7 @@ Needs a Strava account with a subscription (Strava requires one to create an app
 
 1. Sign in at <https://www.strava.com/settings/api> and choose to create an app.
 2. Fill in:
-   - **Application Name:** Ski Jackson Trails
+         - **Application Name:** Ski Jackson Trails
    - **Category:** Training (or similar)
    - **Website:** the GitHub repository address, or any page you own
    - **Application Description:** Records cross-country ski sessions on the Jackson, NH trail network and
@@ -48,5 +48,8 @@ Without that file the app builds normally and the Strava buttons are hidden.
   inspects the app. That is acceptable for a small group of family and friends. **Before a public release**,
   move the two steps that need the secret (login code exchange and token refresh) to a small serverless
   function so the secret never ships in the app; see the discussion in the project's task list.
-- Heart rate is not included in the upload (the uploaded GPX has the route, time and altitude).
+- Heart rate **is** included for sessions recorded on the Watch (a reading on each point of the track, in the
+  `gpxtpx:hr` format Strava reads). Sessions recorded on the iPhone alone, and sessions saved before this was
+  added, have none. Strava rejects re-uploading an activity it already has, so an old session can't be
+  re-sent to add heart rate.
 - The privacy policy mentions the Strava connection; keep it in step if the feature changes.

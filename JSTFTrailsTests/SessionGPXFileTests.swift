@@ -42,6 +42,34 @@ struct SessionGPXFileTests {
         #expect(gpx.xml.contains("<time>"))
     }
 
+    @Test("heart rate is written per point in the format Strava reads, and only where there is one")
+    func heartRate() {
+        let base = track(count: 3, startingAt: start)
+        let points = [
+            TrackPoint(latitude: base[0].latitude, longitude: base[0].longitude, altitude: base[0].altitude,
+                       speed: 2, timestamp: base[0].timestamp, heartRate: 142.4),
+            base[1],
+            TrackPoint(latitude: base[2].latitude, longitude: base[2].longitude, altitude: base[2].altitude,
+                       speed: 2, timestamp: base[2].timestamp, heartRate: 150),
+        ]
+        let gpx = SessionGPXFile(date: start, points: points)
+        #expect(gpx.xml.contains(#"xmlns:gpxtpx="http://www.garmin.com/xmlschemas/TrackPointExtension/v1""#))
+        #expect(gpx.xml.contains("<gpxtpx:hr>142</gpxtpx:hr>"))
+        #expect(gpx.xml.contains("<gpxtpx:hr>150</gpxtpx:hr>"))
+        #expect(occurrences(of: "<gpxtpx:hr>", in: gpx.xml) == 2)
+        #expect(XMLParser(data: Data(gpx.xml.utf8)).parse())
+    }
+
+    @Test("a point's heart rate survives saving and loading, and old data without it still loads")
+    func heartRateRoundTrip() throws {
+        let point = TrackPoint(latitude: 44.2, longitude: -71.2, altitude: 500, speed: 2,
+                               timestamp: start, heartRate: 133)
+        let decoded = try JSONDecoder().decode(TrackPoint.self, from: JSONEncoder().encode(point))
+        #expect(decoded.heartRate == 133)
+        let old = #"{"latitude":44.2,"longitude":-71.2,"altitude":500,"speed":2,"timestamp":0}"#
+        #expect(try JSONDecoder().decode(TrackPoint.self, from: Data(old.utf8)).heartRate == nil)
+    }
+
     @Test("a continuous track is one segment")
     func singleSegment() {
         let gpx = SessionGPXFile(date: start, points: track(count: 20, startingAt: start))

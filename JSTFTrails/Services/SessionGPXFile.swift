@@ -39,7 +39,7 @@ struct SessionGPXFile: Transferable {
     private static func makeGPX(name: String, date: Date, points: [TrackPoint]) -> String {
         var lines = [
             #"<?xml version="1.0" encoding="UTF-8"?>"#,
-            #"<gpx version="1.1" creator="Ski Jackson Trails" xmlns="http://www.topografix.com/GPX/1/1">"#,
+            #"<gpx version="1.1" creator="Ski Jackson Trails" xmlns="http://www.topografix.com/GPX/1/1" xmlns:gpxtpx="http://www.garmin.com/xmlschemas/TrackPointExtension/v1">"#,
             "  <metadata><name>\(name)</name><time>\(date.formatted(.iso8601))</time></metadata>",
             "  <trk>",
             "    <name>\(name)</name>",
@@ -54,7 +54,12 @@ struct SessionGPXFile: Transferable {
             lines.append(
                 #"      <trkpt lat="\#(point.latitude)" lon="\#(point.longitude)">"#
                 + "<ele>\(String(format: "%.1f", point.altitude))</ele>"
-                + "<time>\(point.timestamp.formatted(.iso8601))</time></trkpt>"
+                + "<time>\(point.timestamp.formatted(.iso8601))</time>"
+                // Heart rate in the format Strava, Garmin and others read.
+                + (point.heartRate.map {
+                    "<extensions><gpxtpx:TrackPointExtension><gpxtpx:hr>\(Int($0.rounded()))</gpxtpx:hr></gpxtpx:TrackPointExtension></extensions>"
+                } ?? "")
+                + "</trkpt>"
             )
             previous = point
         }

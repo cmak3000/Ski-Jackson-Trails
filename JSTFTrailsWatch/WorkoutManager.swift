@@ -169,7 +169,7 @@ final class WorkoutManager: NSObject {
     private func creditTrails() async -> [String] {
         let track = points.map {
             TrackPoint(latitude: $0.latitude, longitude: $0.longitude, altitude: $0.altitude,
-                       speed: $0.speed, timestamp: $0.timestamp)
+                       speed: $0.speed, timestamp: $0.timestamp, heartRate: $0.heartRate)
         }
         let segmentIDs = await TrailDataService.shared.detectSkiedTrails(from: track)
         return TrailDataService.shared.namedTrails(forSegmentIDs: segmentIDs).map(\.name)
@@ -302,7 +302,8 @@ final class WorkoutManager: NSObject {
             longitude: location.coordinate.longitude,
             altitude: location.altitude,
             speed: location.speed,
-            timestamp: location.timestamp
+            timestamp: location.timestamp,
+            heartRate: heartRate > 0 ? heartRate : nil
         ))
         let speedMph = max(0, location.speed) * 2.23694
         currentSpeedMph = speedMph

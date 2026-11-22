@@ -26,6 +26,6 @@ extension TrackPoint: Equatable {
     static func == (lhs: TrackPoint, rhs: TrackPoint) -> Bool {
         lhs.latitude == rhs.latitude && lhs.longitude == rhs.longitude
             && lhs.altitude == rhs.altitude && lhs.speed == rhs.speed
-            && lhs.timestamp == rhs.timestamp
+            && lhs.timestamp == rhs.timestamp && lhs.heartRate == rhs.heartRate
     }
 }

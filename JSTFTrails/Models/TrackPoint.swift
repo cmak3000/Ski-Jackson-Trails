@@ -7,6 +7,9 @@ struct TrackPoint: Codable {
     let altitude: Double
     let speed: Double       // m/s, negative means invalid
     let timestamp: Date
+    /// Heart rate in beats per minute when this fix was taken (from the Watch; nil otherwise, and
+    /// absent in sessions saved before it was recorded).
+    var heartRate: Double? = nil
 
     var coordinate: CLLocationCoordinate2D {
         CLLocationCoordinate2D(latitude: latitude, longitude: longitude)
@@ -35,12 +38,14 @@ struct TrackPoint: Codable {
         return result
     }
 
-    init(latitude: Double, longitude: Double, altitude: Double, speed: Double, timestamp: Date) {
+    init(latitude: Double, longitude: Double, altitude: Double, speed: Double, timestamp: Date,
+         heartRate: Double? = nil) {
         self.latitude = latitude
         self.longitude = longitude
         self.altitude = altitude
         self.speed = speed
         self.timestamp = timestamp
+        self.heartRate = heartRate
     }
 
     init(location: CLLocation) {
