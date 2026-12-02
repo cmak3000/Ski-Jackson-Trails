@@ -14,7 +14,7 @@ Store. Tick items as they are done. Drafts of the two required web pages are in 
       category (suggested: Health & Fitness, or Sports).
 - [ ] **Free, paid or donation?** (A paid app needs the Paid Apps agreement and tax/bank details in
       App Store Connect.)
-- [ ] **Make the GitHub repository public** before release (planned). That also enables GitHub Pages
+- [x] **Make the GitHub repository public** (done; history checked: no secrets, no map PDF). That also enables GitHub Pages
       (below). Re-check the data and map rights first (see README, "Data and credits"); the JSTF map
       PDF stays out of the repo.
 
@@ -22,10 +22,10 @@ Store. Tick items as they are done. Drafts of the two required web pages are in 
 
 Both must be public URLs that load without a login.
 
-- [ ] **Privacy policy** — draft: [`privacy-policy.md`](privacy-policy.md). Fill in the contact
+- [x] **Privacy policy** — live at <https://cmak3000.github.io/Ski-Jackson-Trails/privacy-policy> (from [`privacy-policy.md`](privacy-policy.md). Fill in the contact
       email and date, then publish. Required for every app, and especially one using location and
       Health data.
-- [ ] **Support page** — draft: [`support.md`](support.md). Needs a way to contact you.
+- [x] **Support page** — live at <https://cmak3000.github.io/Ski-Jackson-Trails/support> (from [`support.md`](support.md). Needs a way to contact you.
 - [ ] Optional: a marketing page (not required).
 
 **Where to host them (free):** turn on GitHub Pages for this repository (Settings → Pages → deploy
@@ -94,7 +94,7 @@ Paste something like this into "App Review Information → Notes":
 
 - [x] Attribution in the app: the About screen (info button, top left of the Season tab) shows the
       OpenStreetMap (ODbL) and USGS credits and the "not affiliated with JSTF" notice
-- [ ] Link the privacy policy and support pages from the About screen: set `AppLinks.privacyPolicy`
+- [x] Link the privacy policy and support pages from the About screen (done): set `AppLinks.privacyPolicy`
       and `AppLinks.support` in `AboutView.swift` once the pages are hosted (the links stay hidden
       until then)
 - [ ] **Donation link (App Review risk).** The About screen links to the JSTF's own donation page

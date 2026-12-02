@@ -69,4 +69,4 @@ date above will change and the new policy will be published at this address.
 
 ## Contact
 
-[YOUR NAME / EMAIL ADDRESS]
+Christian Klein — <kleinc@duck.com>
