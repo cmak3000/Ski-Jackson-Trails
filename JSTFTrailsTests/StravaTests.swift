@@ -216,3 +216,43 @@ struct StravaClientTests {
         #expect(store.tokens == nil)
     }
 }
+
+@MainActor
+@Suite("Strava through the token service")
+struct StravaTokenServiceTests {
+    private let service = URL(string: "https://strava.example.workers.dev")!
+
+    @Test("with a token service, login and refresh go there and never carry the secret")
+    func usesService() async throws {
+        let script = ScriptedHTTP([
+            (200, #"{"access_token":"a","refresh_token":"r1","expires_at":1,"athlete":{"firstname":"C","lastname":"K"}}"#),
+            (200, #"{"access_token":"b","refresh_token":"r2","expires_at":4102444800}"#),
+            (201, #"{"id":1,"status":"ready","error":null,"activity_id":9}"#),
+        ])
+        let strava = StravaClient(store: MemoryTokenStore(), http: script.http, sleep: { _ in },
+                                  clientID: "123", clientSecret: "", tokenService: service)
+        try await strava.connect { url in
+            let state = URLComponents(url: url, resolvingAgainstBaseURL: false)!.queryItems!.first { $0.name == "state" }!.value!
+            return URL(string: "skijacksontrails://localhost/strava?state=\(state)&code=CODE&scope=activity:write")!
+        }
+        // The token from login has already expired (expires_at 1), so the upload refreshes first.
+        _ = try await strava.upload(gpx: Data(), name: "n", description: "d", externalID: "x")
+
+        #expect(script.urls[0] == "https://strava.example.workers.dev/token")
+        #expect(script.urls[1] == "https://strava.example.workers.dev/refresh")
+        let login = try #require(JSONSerialization.jsonObject(with: script.requests[0].httpBody ?? Data()) as? [String: String])
+        #expect(login == ["code": "CODE"])
+        let refresh = try #require(JSONSerialization.jsonObject(with: script.requests[1].httpBody ?? Data()) as? [String: String])
+        #expect(refresh == ["refresh_token": "r1"])
+        #expect(script.requests.allSatisfy { !String(decoding: $0.httpBody ?? Data(), as: UTF8.self).contains("client_secret") })
+    }
+
+    @Test("with neither a token service nor a secret, connecting is refused as not set up")
+    func notConfigured() async {
+        let strava = StravaClient(store: MemoryTokenStore(), http: ScriptedHTTP([]).http, sleep: { _ in },
+                                  clientID: "123", clientSecret: "", tokenService: nil)
+        await #expect(throws: StravaError.notConfigured) {
+            try await strava.connect { $0 }
+        }
+    }
+}

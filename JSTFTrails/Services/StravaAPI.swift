@@ -1,13 +1,22 @@
 import Foundation
 
-/// Settings for the Strava connection. The app's Client ID and Secret come from the git-ignored
-/// `Config/Secrets.xcconfig` (see `Config/Secrets.example.xcconfig`) through Info.plist, so they are
-/// never in the repository. Without them the Strava features simply stay hidden.
+/// Settings for the Strava connection, from the build settings through Info.plist.
+///
+/// The two login steps that need the app's Client Secret (trading the login code for tokens, and refreshing
+/// them) go through a small token service (`server/strava-token-worker.js`) that holds the secret, so it never
+/// ships inside the app. For development only, a secret in the git-ignored `Config/Secrets.xcconfig` can be used
+/// instead. Without a Client ID and one of the two, the Strava features stay hidden.
 enum StravaConfig {
     static var clientID: String { value(for: "StravaClientID") }
     static var clientSecret: String { value(for: "StravaClientSecret") }
 
-    static var isConfigured: Bool { !clientID.isEmpty && !clientSecret.isEmpty }
+    /// The token service's base address, built from its host name.
+    static var tokenServiceURL: URL? {
+        let host = value(for: "StravaTokenServiceHost")
+        return host.isEmpty ? nil : URL(string: "https://\(host)")
+    }
+
+    static var isConfigured: Bool { !clientID.isEmpty && (tokenServiceURL != nil || !clientSecret.isEmpty) }
 
     /// Where Strava sends the browser back after the user approves (the app catches this scheme).
     static let callbackScheme = "skijacksontrails"
@@ -129,6 +138,16 @@ enum StravaAPI {
         ])
     }
 
+    /// Asks the token service to trade the code for tokens (it adds the secret).
+    static func serviceTokenRequest(service: URL, code: String) -> URLRequest {
+        jsonRequest(service.appending(path: "token"), ["code": code])
+    }
+
+    /// Asks the token service to refresh the tokens (it adds the secret).
+    static func serviceRefreshRequest(service: URL, refreshToken: String) -> URLRequest {
+        jsonRequest(service.appending(path: "refresh"), ["refresh_token": refreshToken])
+    }
+
     static func deauthorizeRequest(accessToken: String) -> URLRequest {
         formRequest(deauthorizeURL, ["access_token": accessToken])
     }
@@ -204,6 +223,14 @@ enum StravaAPI {
     }
 
     // MARK: -
+
+    private static func jsonRequest(_ url: URL, _ fields: [String: String]) -> URLRequest {
+        var request = URLRequest(url: url)
+        request.httpMethod = "POST"
+        request.setValue("application/json", forHTTPHeaderField: "Content-Type")
+        request.httpBody = try? JSONSerialization.data(withJSONObject: fields, options: [.sortedKeys])
+        return request
+    }
 
     private static func formRequest(_ url: URL, _ fields: [String: String]) -> URLRequest {
         var request = URLRequest(url: url)

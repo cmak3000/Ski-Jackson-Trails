@@ -2,6 +2,10 @@
 // Config/Secrets.xcconfig, which is git-ignored (copy Secrets.example.xcconfig to start).
 STRAVA_CLIENT_ID =
 STRAVA_CLIENT_SECRET =
+// Host name of the Strava token service (server/strava-token-worker.js), e.g. name.account.workers.dev.
+// Not a secret. With it set, the app never needs STRAVA_CLIENT_SECRET (leave that empty for releases).
+// (Host only: "//" starts a comment in this file, so a full https:// address would be cut off.)
+STRAVA_TOKEN_SERVICE_HOST =
 
 // Optional file; when it exists its values replace the empty ones above.
 #include? "Secrets.xcconfig"

@@ -60,6 +60,8 @@ final class StravaClient {
     @ObservationIgnored private let sleep: @Sendable (Duration) async throws -> Void
     @ObservationIgnored private let clientID: String
     @ObservationIgnored private let clientSecret: String
+    /// The token service holding the secret; when nil, the secret above is used directly (development only).
+    @ObservationIgnored private let tokenService: URL?
 
     init(
         store: StravaTokenStore = KeychainTokenStore(),
@@ -69,13 +71,15 @@ final class StravaClient {
         },
         sleep: @escaping @Sendable (Duration) async throws -> Void = { try await Task.sleep(for: $0) },
         clientID: String = StravaConfig.clientID,
-        clientSecret: String = StravaConfig.clientSecret
+        clientSecret: String = StravaConfig.clientSecret,
+        tokenService: URL? = StravaConfig.tokenServiceURL
     ) {
         self.store = store
         self.http = http
         self.sleep = sleep
         self.clientID = clientID
         self.clientSecret = clientSecret
+        self.tokenService = tokenService
         tokens = store.load()
     }
 
@@ -84,12 +88,13 @@ final class StravaClient {
     /// Logs in to Strava. `authenticate` opens the address in a browser sheet and returns the address
     /// Strava sends it back to (the view supplies it, from `WebAuthenticationSession`).
     func connect(authenticate: (URL) async throws -> URL) async throws {
-        guard !clientID.isEmpty, !clientSecret.isEmpty else { throw StravaError.notConfigured }
+        guard !clientID.isEmpty, tokenService != nil || !clientSecret.isEmpty else { throw StravaError.notConfigured }
         let state = UUID().uuidString
         let callback = try await authenticate(StravaAPI.authorizeURL(clientID: clientID, state: state))
         let code = try StravaAPI.code(fromCallback: callback, expectedState: state)
-        let (data, status) = try await http(
-            StravaAPI.tokenRequest(code: code, clientID: clientID, clientSecret: clientSecret))
+        let request = tokenService.map { StravaAPI.serviceTokenRequest(service: $0, code: code) }
+            ?? StravaAPI.tokenRequest(code: code, clientID: clientID, clientSecret: clientSecret)
+        let (data, status) = try await http(request)
         try check(status, data)
         let newTokens = try StravaAPI.tokens(from: data)
         store.save(newTokens)
@@ -153,8 +158,9 @@ final class StravaClient {
     }
 
     private func refresh(_ old: StravaTokens) async throws -> StravaTokens {
-        let (data, status) = try await http(
-            StravaAPI.refreshRequest(refreshToken: old.refreshToken, clientID: clientID, clientSecret: clientSecret))
+        let request = tokenService.map { StravaAPI.serviceRefreshRequest(service: $0, refreshToken: old.refreshToken) }
+            ?? StravaAPI.refreshRequest(refreshToken: old.refreshToken, clientID: clientID, clientSecret: clientSecret)
+        let (data, status) = try await http(request)
         guard status == 200 else {
             // Strava no longer accepts this login (revoked, or the app was removed): start over.
             if status == 400 || status == 401 { store.clear(); tokens = nil }

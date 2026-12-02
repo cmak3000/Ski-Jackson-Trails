@@ -32,6 +32,8 @@
 	<string>$(STRAVA_CLIENT_ID)</string>
 	<key>StravaClientSecret</key>
 	<string>$(STRAVA_CLIENT_SECRET)</string>
+	<key>StravaTokenServiceHost</key>
+	<string>$(STRAVA_TOKEN_SERVICE_HOST)</string>
 	<key>UIBackgroundModes</key>
 	<array>
 		<string>location</string>
