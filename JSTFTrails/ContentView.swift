@@ -85,6 +85,9 @@ struct ContentView: View {
             if phase == .active { importWatchSessions() }
         }
         .onAppear {
+            #if DEBUG
+            if ScreenshotMode.isActive { openScreenshotScreen(); return }
+            #endif
             if locationService.authorizationStatus == .notDetermined {
                 locationService.requestPermission()
             }
@@ -95,6 +98,25 @@ struct ContentView: View {
             importWatchSessions()
         }
     }
+
+    #if DEBUG
+    /// Screenshot mode: go straight to the screen named on the command line.
+    private func openScreenshotScreen() {
+        recoveryDeferred = true
+        switch ScreenshotMode.screen {
+        case "season": router.selectedTab = 1
+        case "you": router.selectedTab = 2
+        case "summary":
+            var newest = FetchDescriptor<Session>(sortBy: [SortDescriptor(\.date, order: .reverse)])
+            newest.fetchLimit = 1
+            summarySession = try? modelContext.fetch(newest).first
+        case "recording":
+            tracker.loadDemoRecording()
+            showingSession = true
+        default: break
+        }
+    }
+    #endif
 
     /// The Watch asked this phone to pause, resume, end or discard its running session.
     private func handlePeer(_ command: PeerCommand) {

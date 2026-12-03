@@ -101,6 +101,21 @@ final class SessionTracker {
         }
     }
 
+    #if DEBUG
+    /// Screenshot mode: look like a session in full swing, without GPS or a Live Activity.
+    func loadDemoRecording() {
+        isActive = true
+        isPaused = false
+        startDate = Date().addingTimeInterval(-2843)
+        elapsedSeconds = 2843
+        distanceKm = 8.42
+        currentSpeedMph = 7.3
+        maxSpeedMph = 14.1
+        elevation = ElevationGain(threshold: 1)
+        for altitude in [300.0, 330, 310, 355, 340, 372] { elevation.add(altitude: altitude) }
+    }
+    #endif
+
     /// Freezes the clock and stops recording movement (e.g. while riding a lift or at a break).
     /// `notifyPeer` is false when the Watch asked for this, so the request isn't echoed back.
     func pause(notifyPeer: Bool = true) {

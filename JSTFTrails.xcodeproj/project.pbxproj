@@ -95,6 +95,7 @@
 		D0C0FFEE0000000000000131 /* RouteThumbnail.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0C0FFEE0000000000000130 /* RouteThumbnail.swift */; };
 		D0C0FFEE0000000000000133 /* RouteThumbnailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0C0FFEE0000000000000132 /* RouteThumbnailView.swift */; };
 		D0C0FFEE0000000000000141 /* CloudSync.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0C0FFEE0000000000000140 /* CloudSync.swift */; };
+		D0C0FFEE0000000000000151 /* ScreenshotMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0C0FFEE0000000000000150 /* ScreenshotMode.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -224,6 +225,7 @@
 		D0C0FFEE0000000000000130 /* RouteThumbnail.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RouteThumbnail.swift; sourceTree = "<group>"; };
 		D0C0FFEE0000000000000132 /* RouteThumbnailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = RouteThumbnailView.swift; sourceTree = "<group>"; };
 		D0C0FFEE0000000000000140 /* CloudSync.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CloudSync.swift; sourceTree = "<group>"; };
+		D0C0FFEE0000000000000150 /* ScreenshotMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Features/Debug/ScreenshotMode.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFileSystemSynchronizedBuildFileExceptionSet section */
@@ -387,6 +389,7 @@
 			isa = PBXGroup;
 			children = (
 				BCC4ED853F33B19C1147B186 /* ContentView.swift */,
+				D0C0FFEE0000000000000150 /* ScreenshotMode.swift */,
 				3345D530F85A9527EC9102F5 /* JSTFTrailsApp.swift */,
 				4C8177606196D91B1525DE71 /* Features */,
 				FE63F2BD879BEDA8E4CB1C46 /* Models */,
@@ -641,6 +644,7 @@
 				ABC77E5C309653C700633399 /* SessionShareCard.swift in Sources */,
 				D939D87A6ACE3A579EF9E57D /* ActiveSessionView.swift in Sources */,
 				055C8670029DEB5FF81DAA31 /* ContentView.swift in Sources */,
+				D0C0FFEE0000000000000151 /* ScreenshotMode.swift in Sources */,
 				F801DF8C029C502688DAC6FB /* DashboardView.swift in Sources */,
 				ABC77E813097AF0D00633399 /* SessionMapView.swift in Sources */,
 				C9683C24CF01C3EB90187E14 /* JSTFTrailsApp.swift in Sources */,

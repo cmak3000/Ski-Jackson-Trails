@@ -4,6 +4,10 @@ import SwiftData
 @main
 struct JSTFTrailsApp: App {
     var sharedModelContainer: ModelContainer = {
+        #if DEBUG
+        // App Store screenshots: demo data in a throwaway store, the real store untouched.
+        if ScreenshotMode.isActive { return ScreenshotMode.makeContainer() }
+        #endif
         let schema = Schema([Session.self, TrailMark.self])
         // Local storage, or the person's private iCloud when they have switched sync on in About.
         let config = ModelConfiguration(schema: schema, cloudKitDatabase: .none)
