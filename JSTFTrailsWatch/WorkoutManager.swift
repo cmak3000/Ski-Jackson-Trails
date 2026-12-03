@@ -111,6 +111,18 @@ final class WorkoutManager: NSObject {
         }
     }
 
+    #if DEBUG
+    /// Screenshot mode: look like a session in full swing, without a workout or GPS.
+    func loadDemoRecording() {
+        phase = .running
+        elapsedSeconds = 2843
+        distanceKm = 8.42
+        currentSpeedMph = 7.3
+        maxSpeedMph = 14.1
+        heartRate = 146
+    }
+    #endif
+
     /// `notifyPeer` is false when the iPhone asked for this, so the request isn't echoed back.
     func pause(notifyPeer: Bool = true) {
         guard phase == .running, let resume = resumeDate else { return }

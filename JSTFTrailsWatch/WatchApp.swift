@@ -24,22 +24,53 @@ struct JSTFTrailsWatchApp: App {
 
     var body: some Scene {
         WindowGroup {
-            ActiveSessionWatchView(manager: manager, outbox: SessionOutbox.shared)
-                // Starts the phone link, and re-sends any session the iPhone hasn't confirmed yet.
-                .task {
-                    SessionOutbox.shared.onCommand = { command in
-                        // The iPhone's controls act here without echoing the request back.
-                        switch command {
-                        case .pause: manager.pause(notifyPeer: false)
-                        case .resume: manager.resume(notifyPeer: false)
-                        case .end: Task { await manager.end(save: true, notifyPeer: false) }
-                        case .discard: Task { await manager.end(save: false, notifyPeer: false) }
-                        }
-                    }
-                    SessionOutbox.shared.activate()
-                    // Also on a normal launch: the system doesn't always call the recovery hook.
-                    await manager.recoverIfNeeded()
-                }
+            #if DEBUG
+            if let screen = Self.screenshotScreen {
+                screenshotRoot(screen)
+            } else {
+                mainView
+            }
+            #else
+            mainView
+            #endif
         }
+    }
+
+    #if DEBUG
+    /// App Store screenshots: launch with `-screenshots -screen recording|season`.
+    private static var screenshotScreen: String? {
+        let args = ProcessInfo.processInfo.arguments
+        guard args.contains("-screenshots") else { return nil }
+        return UserDefaults.standard.string(forKey: "screen") ?? "recording"
+    }
+
+    @ViewBuilder
+    private func screenshotRoot(_ screen: String) -> some View {
+        if screen == "season" {
+            NavigationStack { WatchSeasonView(store: WatchSeasonStore.demo()) }
+        } else {
+            ActiveSessionWatchView(manager: manager, outbox: SessionOutbox.shared)
+                .onAppear { manager.loadDemoRecording() }
+        }
+    }
+    #endif
+
+    private var mainView: some View {
+        ActiveSessionWatchView(manager: manager, outbox: SessionOutbox.shared)
+            // Starts the phone link, and re-sends any session the iPhone hasn't confirmed yet.
+            .task {
+                SessionOutbox.shared.onCommand = { command in
+                    // The iPhone's controls act here without echoing the request back.
+                    switch command {
+                    case .pause: manager.pause(notifyPeer: false)
+                    case .resume: manager.resume(notifyPeer: false)
+                    case .end: Task { await manager.end(save: true, notifyPeer: false) }
+                    case .discard: Task { await manager.end(save: false, notifyPeer: false) }
+                    }
+                }
+                SessionOutbox.shared.activate()
+                // Also on a normal launch: the system doesn't always call the recovery hook.
+                await manager.recoverIfNeeded()
+            }
     }
 }
