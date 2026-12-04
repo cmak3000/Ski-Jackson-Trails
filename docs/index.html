@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ski Jackson Trails — cross-country ski tracker for Jackson, NH</title>
+<meta name="description" content="An iPhone and Apple Watch app for cross-country skiing in Jackson, New Hampshire: offline trail map, automatic trail check-off, season goals, Strava and Apple Health.">
+<meta property="og:title" content="Ski Jackson Trails">
+<meta property="og:description" content="Track your cross-country ski sessions in Jackson, NH and check off every trail this season.">
+<meta property="og:image" content="images/map.jpg">
+<link rel="icon" href="images/icon.png">
+<link rel="apple-touch-icon" href="images/icon.png">
+<style>
+  :root {
+    --green: #2fa84f; --ink: #1d1d1f; --muted: #6e6e73; --bg: #f5f5f7; --card: #fff;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #f5f5f7; --muted: #a1a1a6; --bg: #000; --card: #1c1c1e; }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 17px/1.5 -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  }
+  a { color: var(--green); }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+  header { text-align: center; padding: 64px 0 32px; }
+  header img { width: 112px; height: 112px; border-radius: 25px; box-shadow: 0 8px 24px rgba(0,0,0,.18); }
+  h1 { font-size: 44px; line-height: 1.1; margin: 24px 0 8px; letter-spacing: -0.5px; }
+  .tagline { font-size: 21px; color: var(--muted); margin: 0 auto; max-width: 620px; }
+  .badge {
+    display: inline-block; margin-top: 28px; padding: 12px 24px; border-radius: 999px;
+    background: var(--green); color: #fff; font-weight: 600; text-decoration: none;
+  }
+  .note { color: var(--muted); font-size: 14px; margin-top: 10px; }
+  .shots {
+    display: flex; gap: 20px; overflow-x: auto; padding: 24px 20px 32px;
+  }
+  /* Centered when they all fit, scrollable from the first one when they don't. */
+  .shots img:first-child { margin-left: auto; }
+  .shots img:last-child { margin-right: auto; }
+  .shots img {
+    height: 520px; border-radius: 28px; flex: none;
+    box-shadow: 0 10px 30px rgba(0,0,0,.15);
+  }
+  .shots img.watch { height: 260px; align-self: center; border-radius: 48px; }
+  .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin: 16px 0 48px; }
+  .feature { background: var(--card); border-radius: 18px; padding: 22px; }
+  .feature h3 { margin: 0 0 6px; font-size: 18px; }
+  .feature p { margin: 0; color: var(--muted); font-size: 15px; }
+  .support { background: var(--card); border-radius: 18px; padding: 28px; text-align: center; margin-bottom: 48px; }
+  .support h2 { margin: 0 0 8px; }
+  footer { color: var(--muted); font-size: 14px; text-align: center; padding: 0 0 48px; }
+  footer nav a { margin: 0 10px; }
+  @media (max-width: 600px) {
+    h1 { font-size: 34px; }
+    .shots img { height: 420px; }
+    .shots img.watch { height: 210px; }
+  }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <img src="images/icon.png" alt="Ski Jackson Trails app icon">
+  <h1>Ski Jackson Trails</h1>
+  <p class="tagline">Track your cross-country ski sessions in Jackson, New Hampshire, and check off every trail this season.</p>
+  <a class="badge" href="support">Coming soon to the App Store</a>
+  <p class="note">For iPhone and Apple Watch</p>
+</header>
+
+<div class="shots" aria-label="Screenshots">
+  <img src="images/map.jpg" alt="Trail map with skied trails faded">
+  <img src="images/recording.jpg" alt="A ski session in progress">
+  <img class="watch" src="images/watch.jpg" alt="Apple Watch recording a session">
+  <img src="images/season.jpg" alt="Season trail checklist">
+  <img src="images/you.jpg" alt="Season stats and goals">
+  <img src="images/summary.jpg" alt="Session summary with route replay">
+</div>
+
+<main class="wrap">
+  <section class="features">
+    <div class="feature">
+      <h3>Works without signal</h3>
+      <p>The whole trail network, a topographic map and elevation data are built in, so the map works deep in the woods.</p>
+    </div>
+    <div class="feature">
+      <h3>Trails check themselves off</h3>
+      <p>Ski a trail and it's ticked off your season checklist. See at a glance what you haven't skied yet.</p>
+    </div>
+    <div class="feature">
+      <h3>Live stats</h3>
+      <p>Speed, distance, time, climb and heart rate, on your Lock Screen and in the Dynamic Island.</p>
+    </div>
+    <div class="feature">
+      <h3>Apple Watch</h3>
+      <p>Record from your wrist, with or without your iPhone. Sessions sync back when you're in range.</p>
+    </div>
+    <div class="feature">
+      <h3>Season goals</h3>
+      <p>Set goals for trails, distance, climb and days on snow, and follow your progress week by week.</p>
+    </div>
+    <div class="feature">
+      <h3>Strava, Health and iCloud</h3>
+      <p>Optional upload to Strava, workouts in Apple Health, and sync across your devices with your own iCloud.</p>
+    </div>
+  </section>
+
+  <section class="support">
+    <h2>Support the trails</h2>
+    <p>The trails are groomed and maintained by the Jackson Ski Touring Foundation, a non-profit.<br>
+      Buy a trail pass and consider a donation: <a href="https://www.jacksonxc.org/give-now/">jacksonxc.org</a></p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <nav>
+    <a href="privacy-policy">Privacy</a>
+    <a href="support">Support</a>
+    <a href="https://github.com/cmak3000/Ski-Jackson-Trails">Source code</a>
+  </nav>
+  <p>Ski Jackson Trails is an independent app and is not affiliated with the Jackson Ski Touring Foundation.<br>
+    Trail data © OpenStreetMap contributors. Topographic map and elevation: USGS.</p>
+  <p>© 2026 Christian Klein</p>
+</footer>
+</body>
+</html>
