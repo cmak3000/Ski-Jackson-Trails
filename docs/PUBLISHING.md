@@ -22,16 +22,16 @@ Store. Tick items as they are done. Drafts of the two required web pages are in 
 
 Both must be public URLs that load without a login.
 
-- [x] **Privacy policy** — live at <https://cmak3000.github.io/Ski-Jackson-Trails/privacy-policy> (from [`privacy-policy.md`](privacy-policy.md). Fill in the contact
+- [x] **Privacy policy** — live at <https://klein.ski/privacy-policy> (from [`privacy-policy.md`](privacy-policy.md). Fill in the contact
       email and date, then publish. Required for every app, and especially one using location and
       Health data.
-- [x] **Support page** — live at <https://cmak3000.github.io/Ski-Jackson-Trails/support> (from [`support.md`](support.md). Needs a way to contact you.
+- [x] **Support page** — live at <https://klein.ski/support> (from [`support.md`](support.md). Needs a way to contact you.
 - [ ] Optional: a marketing page (not required).
 
 **Where to host them (free):** turn on GitHub Pages for this repository (Settings → Pages → deploy
 from the `main` branch, `/docs` folder). That needs the repo to be public (private repos need a paid
 GitHub plan). The URLs would look like
-`https://cmak3000.github.io/Ski-Jackson-Trails/privacy-policy` and `.../support`. Alternatives: any
+`https://klein.ski/privacy-policy` and `.../support`. Alternatives: any
 web host, a Notion/Google Sites page, or a GitHub Gist.
 
 ## 3. App Store Connect record

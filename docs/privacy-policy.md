@@ -1,6 +1,6 @@
 # Privacy Policy — Ski Jackson Trails
 
-_Last updated: December 1, 2026_
+_Last updated: December 3, 2026_
 
 Ski Jackson Trails ("the app") is an independent app, not affiliated with the Jackson Ski Touring
 Foundation. This policy explains what the app does with your information.
@@ -69,4 +69,4 @@ date above will change and the new policy will be published at this address.
 
 ## Contact
 
-Christian Klein — <kleinc@duck.com>
+Christian Klein — <support@klein.ski>

@@ -6,7 +6,7 @@ affiliated with the JSTF**; for official trail conditions, maps and information,
 
 ## Contact
 
-Questions, problems or suggestions: <kleinc@duck.com>
+Questions, problems or suggestions: <support@klein.ski>
 Bug reports can also be filed at <https://github.com/cmak3000/Ski-Jackson-Trails/issues>.
 
 ## Common questions

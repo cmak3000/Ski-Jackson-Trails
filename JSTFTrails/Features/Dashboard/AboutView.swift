@@ -3,8 +3,8 @@ import SwiftUI
 /// Where the privacy policy and support pages live, once they are hosted (see docs/PUBLISHING.md).
 /// While a link is nil the About screen simply leaves it out.
 enum AppLinks {
-    static let privacyPolicy = URL(string: "https://cmak3000.github.io/Ski-Jackson-Trails/privacy-policy")
-    static let support = URL(string: "https://cmak3000.github.io/Ski-Jackson-Trails/support")
+    static let privacyPolicy = URL(string: "https://klein.ski/privacy-policy")
+    static let support = URL(string: "https://klein.ski/support")
     static let donateToJSTF = URL(string: "https://www.jacksonxc.org/give-now/")!
     static let source = URL(string: "https://github.com/cmak3000/Ski-Jackson-Trails")
     static let openStreetMapCopyright = URL(string: "https://www.openstreetmap.org/copyright")!
