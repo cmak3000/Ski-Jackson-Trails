@@ -1,4 +1,5 @@
 import SwiftUI
+import AuthenticationServices
 
 /// Where the privacy policy and support pages live, once they are hosted (see docs/PUBLISHING.md).
 /// While a link is nil the About screen simply leaves it out.
@@ -22,6 +23,7 @@ struct AboutView: View {
     @Environment(\.webAuthenticationSession) private var webAuthenticationSession
     @State private var strava = StravaClient.shared
     @State private var stravaMessage: String?
+    @AppStorage(StravaSessionUpload.autoUploadKey) private var stravaAutoUpload = false
 
     private var version: String {
         let info = Bundle.main.infoDictionary
@@ -69,6 +71,11 @@ struct AboutView: View {
                     Section("Strava") {
                         if strava.isConnected {
                             LabeledContent("Connected", value: strava.athleteName ?? "Strava account")
+                            Toggle("Upload automatically", isOn: $stravaAutoUpload)
+                                .onChange(of: stravaAutoUpload) { _, on in
+                                    // Only sessions from now on go up, not the whole history.
+                                    if on { UserDefaults.standard.set(Date(), forKey: StravaSessionUpload.autoUploadSinceKey) }
+                                }
                             Button("Disconnect from Strava", role: .destructive) {
                                 Task { await strava.disconnect() }
                             }
@@ -90,7 +97,9 @@ struct AboutView: View {
                         if let stravaMessage {
                             Text(stravaMessage).font(.footnote).foregroundStyle(.red)
                         }
-                        Text("Upload a session to Strava from its summary screen. The track is sent as a Nordic Ski activity.")
+                        Text(stravaAutoUpload && strava.isConnected
+                             ? "Each new session is uploaded as a Nordic Ski activity when you finish, or the next time you open the app if there's no signal. Earlier sessions can be uploaded from their summary."
+                             : "Upload a session from the top of its summary screen. The track is sent as a Nordic Ski activity.")
                             .font(.footnote)
                             .foregroundStyle(.secondary)
                     }

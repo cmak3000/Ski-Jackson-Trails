@@ -25,8 +25,8 @@ Settings → Ski Jackson Trails → Location, and keep Precise Location on.
 **Can I use the Apple Watch without my iPhone?** Yes. The Watch records the session, credits trails,
 and keeps its own season checklist. Sessions are sent to your iPhone when it is nearby.
 
-**Does it work with Strava?** Yes. Connect your Strava account under About → Strava, then upload a
-session from its summary. Sessions are also saved to Apple Health as workouts.
+**Does it work with Strava?** Yes. Connect your Strava account under About → Strava. Then either
+switch on **Upload automatically**, or tap **Upload to Strava** at the top of a session's summary. Sessions are also saved to Apple Health as workouts.
 
 **Where is my data?** On your devices, and in your own iCloud if you switch on iCloud sync under About.
 See the [privacy policy](privacy-policy.md).

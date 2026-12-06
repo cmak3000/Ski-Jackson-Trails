@@ -64,6 +64,7 @@ struct ContentView: View {
             // Present the summary only once the session screen has fully dismissed.
             summarySession = completedSession
             completedSession = nil
+            uploadToStrava()
         }) {
             ActiveSessionView(tracker: tracker, isPresented: $showingSession, completedSession: $completedSession)
         }
@@ -140,6 +141,17 @@ struct ContentView: View {
             if let newest = imported.last, !showingSession, summarySession == nil {
                 summarySession = newest
             }
+            uploadToStrava()
+        }
+    }
+
+    /// With automatic Strava upload on, sends new sessions. An iPhone recording first waits a few
+    /// minutes for the Watch's copy of the same ski, so this checks once more after that.
+    private func uploadToStrava() {
+        Task {
+            await StravaSessionUpload.uploadPending(in: modelContext)
+            try? await Task.sleep(for: .seconds(StravaSessionUpload.watchCopyWait + 15))
+            await StravaSessionUpload.uploadPending(in: modelContext)
         }
     }
 }

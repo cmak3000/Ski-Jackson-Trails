@@ -133,7 +133,7 @@ struct StravaClientTests {
 
     private func client(_ script: ScriptedHTTP, tokens: StravaTokens? = nil, store: MemoryTokenStore? = nil) -> StravaClient {
         StravaClient(store: store ?? MemoryTokenStore(tokens), http: script.http, sleep: { _ in },
-                     clientID: "123", clientSecret: "secret")
+                     clientID: "123", clientSecret: "secret", tokenService: nil)
     }
 
     @Test("connecting trades the code for tokens and remembers them")
@@ -254,5 +254,24 @@ struct StravaTokenServiceTests {
         await #expect(throws: StravaError.notConfigured) {
             try await strava.connect { $0 }
         }
+    }
+}
+
+struct StravaAutoUploadTests {
+    let now = Date(timeIntervalSince1970: 1_000_000)
+
+    @Test("a fresh iPhone recording waits for the Watch's copy")
+    func freshPhoneRecordingWaits() {
+        #expect(StravaSessionUpload.waitsForWatchCopy(
+            lastPointAt: now.addingTimeInterval(-60), hasHeartRate: false, watchMayRecord: true, now: now))
+    }
+
+    @Test("it goes up once the wait is over, or right away with no Watch or with heart rate")
+    func noWait() {
+        let old = now.addingTimeInterval(-StravaSessionUpload.watchCopyWait - 1)
+        #expect(!StravaSessionUpload.waitsForWatchCopy(lastPointAt: old, hasHeartRate: false, watchMayRecord: true, now: now))
+        let fresh = now.addingTimeInterval(-60)
+        #expect(!StravaSessionUpload.waitsForWatchCopy(lastPointAt: fresh, hasHeartRate: false, watchMayRecord: false, now: now))
+        #expect(!StravaSessionUpload.waitsForWatchCopy(lastPointAt: fresh, hasHeartRate: true, watchMayRecord: true, now: now))
     }
 }

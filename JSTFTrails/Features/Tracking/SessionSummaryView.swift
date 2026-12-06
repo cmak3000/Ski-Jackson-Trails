@@ -22,6 +22,8 @@ struct SessionSummaryView: View {
             ScrollView {
                 VStack(spacing: 20) {
                     titleHeader
+                    // Send the track to Strava (only once a Strava account is connected).
+                    StravaUploadButton(session: session)
                     // Route with a scrubber / play button (needs at least two fixes)
                     if points.count >= 2 {
                         SessionReplayView(points: points)
@@ -53,9 +55,6 @@ struct SessionSummaryView: View {
                                  value: "\(skiedTrails.count)")
                     }
                     .padding(.horizontal)
-
-                    // Send the track to Strava (shown only when this build has Strava keys).
-                    StravaUploadButton(session: session, gpx: gpxFile, trailNames: skiedTrails.map(\.name))
 
                     // Trails skied — one row per named trail, however many segments it has
                     if !skiedTrails.isEmpty {

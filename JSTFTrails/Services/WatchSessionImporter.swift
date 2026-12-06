@@ -57,7 +57,7 @@ enum WatchSessionImporter {
             let trailIDs = await TrailDataService.shared.detectSkiedTrails(from: payload.points)
             // The same ski may already be saved from the iPhone running at the same time. The Watch
             // recording is richer (heart rate, barometer), so it replaces the phone's, and keeps
-            // any name the user already gave that one.
+            // any name the user already gave that one (and its Strava link).
             let duplicates = SessionMerge.span(of: payload.points)
                 .map { SessionMerge.sessions(overlapping: $0, in: context) } ?? []
             let session = Session(
@@ -72,6 +72,8 @@ enum WatchSessionImporter {
                 avgHeartRate: payload.avgHeartRate,
                 maxHeartRate: payload.maxHeartRate
             )
+            // If the phone's copy already went to Strava, this one is the same activity.
+            session.stravaActivityID = duplicates.compactMap(\.stravaActivityID).first
             context.insert(session)
             duplicates.forEach(context.delete)
             do {

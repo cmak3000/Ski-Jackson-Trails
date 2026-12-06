@@ -70,6 +70,7 @@ enum SessionMerge {
             for id in group.remove {
                 guard let duplicate = byID[id] else { continue }
                 if keeper.customName == nil { keeper.name = duplicate.customName }
+                if keeper.stravaActivityID == nil { keeper.stravaActivityID = duplicate.stravaActivityID }
                 context.delete(duplicate)
                 removed += 1
             }

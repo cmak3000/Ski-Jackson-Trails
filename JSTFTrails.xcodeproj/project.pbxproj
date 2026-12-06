@@ -88,6 +88,7 @@
 		D0C0FFEE00000000000000D1 /* Assets.xcassets in Resources (Watch) */ = {isa = PBXBuildFile; fileRef = D0C0FFEE00000000000000D0 /* Assets.xcassets */; };
 		D0C0FFEE00000000000000E1 /* StravaAPI.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0C0FFEE00000000000000E0 /* StravaAPI.swift */; };
 		D0C0FFEE00000000000000E3 /* StravaClient.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0C0FFEE00000000000000E2 /* StravaClient.swift */; };
+		D0C0FFEE0000000000000153 /* StravaSessionUpload.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0C0FFEE0000000000000152 /* StravaSessionUpload.swift */; };
 		D0C0FFEE0000000000000101 /* StravaUploadButton.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0C0FFEE0000000000000100 /* StravaUploadButton.swift */; };
 		D0C0FFEE0000000000000110 /* WatchSessionPayload.swift in Sources (Watch) */ = {isa = PBXBuildFile; fileRef = ABC77E823097B32D00633399 /* WatchSessionPayload.swift */; };
 		D0C0FFEE0000000000000121 /* WatchCheckpoint.swift in Sources */ = {isa = PBXBuildFile; fileRef = D0C0FFEE0000000000000120 /* WatchCheckpoint.swift */; };
@@ -219,6 +220,7 @@
 		D0C0FFEE00000000000000D0 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		D0C0FFEE00000000000000E0 /* StravaAPI.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StravaAPI.swift; sourceTree = "<group>"; };
 		D0C0FFEE00000000000000E2 /* StravaClient.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StravaClient.swift; sourceTree = "<group>"; };
+		D0C0FFEE0000000000000152 /* StravaSessionUpload.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StravaSessionUpload.swift; sourceTree = "<group>"; };
 		D0C0FFEE00000000000000F0 /* Base.xcconfig */ = {isa = PBXFileReference; lastKnownFileType = text.xcconfig; name = Base.xcconfig; path = Config/Base.xcconfig; sourceTree = "<group>"; };
 		D0C0FFEE0000000000000100 /* StravaUploadButton.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StravaUploadButton.swift; sourceTree = "<group>"; };
 		D0C0FFEE0000000000000120 /* WatchCheckpoint.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatchCheckpoint.swift; sourceTree = "<group>"; };
@@ -291,6 +293,7 @@
 				D0C0FFEE0000000000000130 /* RouteThumbnail.swift */,
 				D0C0FFEE00000000000000E0 /* StravaAPI.swift */,
 				D0C0FFEE00000000000000E2 /* StravaClient.swift */,
+				D0C0FFEE0000000000000152 /* StravaSessionUpload.swift */,
 			);
 			path = Services;
 			sourceTree = "<group>";
@@ -669,6 +672,7 @@
 				D0C0FFEE0000000000000133 /* RouteThumbnailView.swift in Sources */,
 				D0C0FFEE00000000000000E1 /* StravaAPI.swift in Sources */,
 				D0C0FFEE00000000000000E3 /* StravaClient.swift in Sources */,
+				D0C0FFEE0000000000000153 /* StravaSessionUpload.swift in Sources */,
 				D0C0FFEE0000000000000012 /* Units.swift in Sources */,
 				D0C0FFEE00000000000000B1 /* PeerRecording.swift in Sources */,
 				D0C0FFEE0000000000000121 /* WatchCheckpoint.swift in Sources */,
