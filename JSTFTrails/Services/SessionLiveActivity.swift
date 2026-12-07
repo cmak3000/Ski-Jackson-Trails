@@ -31,6 +31,15 @@ final class SessionLiveActivity {
         Task { await activity.update(.init(state: state, staleDate: nil)) }
     }
 
+    /// Ends Live Activities left on the Lock Screen by a session whose app was closed (swiped away or
+    /// crashed). Call at launch, when no session is running: a recording is never resumed after the
+    /// app restarts (it is recovered as a saved session instead), so any activity still showing is stale.
+    static func endLeftovers() {
+        for activity in Activity<SessionActivityAttributes>.activities {
+            Task { await activity.end(nil, dismissalPolicy: .immediate) }
+        }
+    }
+
     func end() {
         guard let activity else { return }
         self.activity = nil

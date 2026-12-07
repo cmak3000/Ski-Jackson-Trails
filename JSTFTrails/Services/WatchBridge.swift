@@ -32,6 +32,10 @@ final class WatchBridge: NSObject, WCSessionDelegate {
         // The Watch's latest state may already be waiting.
         let context = session.receivedApplicationContext
         DispatchQueue.main.async { self.apply(context) }
+        // If the app was closed mid-session, the Watch still thinks this phone is recording: correct it.
+        Task { @MainActor in
+            if !SessionTracker.shared.isActive { self.publishPhoneRecording(since: nil) }
+        }
     }
 
     func session(_ session: WCSession, didReceiveMessage message: [String: Any]) {
@@ -58,11 +62,13 @@ final class WatchBridge: NSObject, WCSessionDelegate {
         return Date().timeIntervalSince(watchLive.sent) < PeerMessage.liveStaleAfter
     }
 
-    /// Asks the Watch to pause, resume, end or discard its session. Does nothing if the Watch
-    /// isn't reachable right now (the controls then just don't act, rather than act late).
-    func send(_ command: PeerCommand) {
-        guard WCSession.isSupported(), WCSession.default.isReachable else { return }
+    /// Asks the Watch to pause, resume, end or discard its session. Returns false (and does nothing)
+    /// if the Watch isn't reachable right now: the controls then don't act, rather than act late.
+    @discardableResult
+    func send(_ command: PeerCommand) -> Bool {
+        guard WCSession.isSupported(), WCSession.default.isReachable else { return false }
         WCSession.default.sendMessage(PeerMessage.message(for: command), replyHandler: nil, errorHandler: nil)
+        return true
     }
 
     /// Launches the Watch app and starts a cross-country-skiing workout there, so heart rate and the

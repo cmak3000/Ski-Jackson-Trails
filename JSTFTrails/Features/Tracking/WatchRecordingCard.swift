@@ -5,6 +5,8 @@ import SwiftUI
 struct WatchRecordingCard: View {
     let bridge: WatchBridge
     @State private var confirmingEnd = false
+    /// True after a command couldn't be delivered because the Watch wasn't reachable.
+    @State private var sendFailed = false
 
     var body: some View {
         // Redraw every second so the clock keeps moving between the Watch's updates.
@@ -24,34 +26,39 @@ struct WatchRecordingCard: View {
                     } else {
                         Text("Waiting for the Watch…").font(.caption).foregroundStyle(.secondary)
                     }
+                    if sendFailed {
+                        Text("Couldn't reach the Watch. End the session on the Watch.")
+                            .font(.caption).foregroundStyle(.orange)
+                    }
                 }
                 Spacer(minLength: 4)
                 if let live {
                     Button {
-                        bridge.send(live.isPaused ? .resume : .pause)
+                        sendFailed = !bridge.send(live.isPaused ? .resume : .pause)
                     } label: {
                         Image(systemName: live.isPaused ? "play.fill" : "pause.fill")
                             .frame(width: 40, height: 40)
                     }
                     .buttonStyle(.bordered)
                     .accessibilityLabel(live.isPaused ? "Resume Watch session" : "Pause Watch session")
-                    Button(role: .destructive) {
-                        confirmingEnd = true
-                    } label: {
-                        Image(systemName: "stop.fill")
-                            .frame(width: 40, height: 40)
-                    }
-                    .buttonStyle(.bordered)
-                    .accessibilityLabel("End Watch session")
                 }
+                // End is offered even before the Watch's numbers arrive, so the session can always be stopped.
+                Button(role: .destructive) {
+                    confirmingEnd = true
+                } label: {
+                    Image(systemName: "stop.fill")
+                        .frame(width: 40, height: 40)
+                }
+                .buttonStyle(.bordered)
+                .accessibilityLabel("End Watch session")
             }
             .padding(12)
             .background(.regularMaterial, in: RoundedRectangle(cornerRadius: 16))
             .padding(.horizontal, 16)
         }
         .confirmationDialog("End the Watch session?", isPresented: $confirmingEnd, titleVisibility: .visible) {
-            Button("Save & End") { bridge.send(.end) }
-            Button("Discard", role: .destructive) { bridge.send(.discard) }
+            Button("Save & End") { sendFailed = !bridge.send(.end) }
+            Button("Discard", role: .destructive) { sendFailed = !bridge.send(.discard) }
             Button("Cancel", role: .cancel) {}
         } message: {
             Text("The session is saved on the Watch and then appears here.")

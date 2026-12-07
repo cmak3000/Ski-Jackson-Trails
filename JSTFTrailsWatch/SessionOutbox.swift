@@ -65,7 +65,12 @@ final class SessionOutbox: NSObject, WCSessionDelegate {
     // MARK: - WCSessionDelegate
 
     nonisolated func session(_ session: WCSession, activationDidCompleteWith state: WCSessionActivationState, error: Error?) {
-        Task { @MainActor in self.sendPending() }
+        Task { @MainActor in
+            self.sendPending()
+            // A state set before the link was up (e.g. while recovering a workout at launch) was
+            // dropped; send the latest one now.
+            if let published = self.recordingState { self.publishWatchRecording(since: published) }
+        }
     }
 
     nonisolated func session(_ session: WCSession, didReceiveApplicationContext applicationContext: [String: Any]) {
@@ -91,8 +96,12 @@ final class SessionOutbox: NSObject, WCSessionDelegate {
         WCSession.default.sendMessage(PeerMessage.message(for: live), replyHandler: nil, errorHandler: nil)
     }
 
+    /// The latest recording state handed to `publishWatchRecording` (outer nil: none yet).
+    @ObservationIgnored private var recordingState: Date??
+
     /// Tells the iPhone that the Watch started (or stopped) recording a session.
     func publishWatchRecording(since start: Date?) {
+        recordingState = .some(start)
         guard WCSession.isSupported(), WCSession.default.activationState == .activated else { return }
         try? WCSession.default.updateApplicationContext(
             PeerRecording.context(key: PeerRecording.watchKey, recordingSince: start))
