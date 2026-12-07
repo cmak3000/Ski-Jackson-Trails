@@ -113,8 +113,8 @@ struct MapViewRepresentable: UIViewRepresentable {
         // MARK: Rendering
 
         func mapView(_ mapView: MKMapView, rendererFor overlay: MKOverlay) -> MKOverlayRenderer {
-            if let tile = overlay as? MKTileOverlay {
-                return MKTileOverlayRenderer(tileOverlay: tile)
+            if let topo = overlay as? TopoTileOverlay {
+                return TopoTileRenderer(overlay: topo)
             }
             if let line = overlay as? MKPolyline, let trail = trailForPolyline[line] {
                 let renderer = MKPolylineRenderer(polyline: line)
