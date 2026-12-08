@@ -132,9 +132,11 @@ struct MapViewRepresentable: UIViewRepresentable {
         private var skiedNames: Set<String> = []
         private var highlightUnskied = false
 
-        /// Traits used to resolve the dynamic colors: the SwiftUI color scheme when known
-        /// (it changes before the map's own traits do), otherwise the map's.
+        /// Traits used to resolve the dynamic colors: light over the topo map (it is drawn light even
+        /// in dark mode, so "black" trails must stay black), otherwise the SwiftUI color scheme when
+        /// known (it changes before the map's own traits do), otherwise the map's.
         private func currentTraits(for mapView: MKMapView) -> UITraitCollection {
+            if topoOverlay != nil { return UITraitCollection(userInterfaceStyle: .light) }
             guard let lastScheme else { return mapView.traitCollection }
             return UITraitCollection(userInterfaceStyle: lastScheme == .dark ? .dark : .light)
         }
@@ -165,7 +167,7 @@ struct MapViewRepresentable: UIViewRepresentable {
         }
 
         /// Re-resolves the dynamic trail colors when the appearance switches, so
-        /// "black" trails flip to white on the dark map.
+        /// "black" trails flip to white on the dark map (but not over the topo map).
         func refreshColors(on mapView: MKMapView, scheme: ColorScheme) {
             guard scheme != lastScheme else { return }
             lastScheme = scheme
@@ -289,10 +291,12 @@ struct MapViewRepresentable: UIViewRepresentable {
                 mapView.setCameraZoomRange(MKMapView.CameraZoomRange(minCenterCoordinateDistance: 300),
                                            animated: false)
                 keepInsideTopoCoverage(mapView)
+                restyleAll(on: mapView)
             } else if !show, let overlay = topoOverlay {
                 mapView.removeOverlay(overlay)
                 topoOverlay = nil
                 mapView.setCameraZoomRange(nil, animated: false)
+                restyleAll(on: mapView)
             }
         }
 

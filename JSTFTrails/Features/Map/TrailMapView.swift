@@ -13,6 +13,7 @@ struct TrailMapView: View {
     @AppStorage("highlightUnskiedTrails") private var highlightUnskied = true
     /// Offline USGS topo basemap instead of Apple Maps (off by default).
     @AppStorage("showTopoMap") private var showTopo = false
+    @Environment(\.colorScheme) private var colorScheme
 
     private let trails = TrailDataService.shared.trails
     private let labelProvider = TrailLabelProvider(trails: TrailDataService.shared.trails)
@@ -70,6 +71,8 @@ struct TrailMapView: View {
         .dynamicTypeSize(...DynamicTypeSize.xxxLarge)
         .padding(8)
         .background(.thinMaterial, in: RoundedRectangle(cornerRadius: 8))
+        // Over the topo map (always light) the legend stays light too, so its markers match the lines.
+        .environment(\.colorScheme, showTopo ? .light : colorScheme)
         .padding(12)
     }
 
