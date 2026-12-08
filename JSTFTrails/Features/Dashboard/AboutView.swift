@@ -7,6 +7,9 @@ enum AppLinks {
     static let privacyPolicy = URL(string: "https://klein.ski/privacy-policy")
     static let support = URL(string: "https://klein.ski/support")
     static let donateToJSTF = URL(string: "https://www.jacksonxc.org/give-now/")!
+    /// Forwards to the JSTF's current trail map PDF (docs/trailmap.html), so a new season's map
+    /// only needs that page updated, not the app.
+    static let jstfTrailMap = URL(string: "https://klein.ski/trailmap")!
     static let source = URL(string: "https://github.com/cmak3000/Ski-Jackson-Trails")
     static let openStreetMapCopyright = URL(string: "https://www.openstreetmap.org/copyright")!
     static let usgsNationalMap = URL(string: "https://www.usgs.gov/programs/national-geospatial-program/national-map")!
@@ -110,6 +113,9 @@ struct AboutView: View {
                     Text("An independent app. It is not made, endorsed or supported by the Jackson Ski Touring Foundation. For official trail conditions and maps, see the JSTF.")
                         .font(.footnote)
                         .foregroundStyle(.secondary)
+                    Link(destination: AppLinks.jstfTrailMap) {
+                        Label("Official JSTF trail map (PDF)", systemImage: "map")
+                    }
                 }
 
                 Section("Support the trails") {
